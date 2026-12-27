@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:mikat/app/router/app_router.dart';
 import 'package:mikat/app/theme/app_colors.dart';
 import 'package:mikat/app/theme/app_tokens.dart';
+import 'package:mikat/core/services/ads/ad_consent_service.dart';
 import 'package:mikat/core/services/location/location_controller.dart';
 import 'package:mikat/core/services/location/presentation/city_picker_screen.dart';
 import 'package:mikat/core/services/location/user_location.dart';
@@ -304,6 +307,75 @@ class SettingsScreen extends ConsumerWidget {
                         ],
                       ),
                     ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceLg),
+          Padding(
+            padding: const EdgeInsets.only(
+              left: AppTokens.spaceXs,
+              bottom: AppTokens.spaceSm,
+            ),
+            child: Text(
+              l10n.settingsPrivacySection,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: themeColors.mutedText,
+              ),
+            ),
+          ),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppTokens.minTouchTarget,
+                  ),
+                  child: ListTile(
+                    key: const Key('settings_privacy_policy_tile'),
+                    leading: Icon(
+                      Icons.privacy_tip_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: Text(l10n.privacyPolicyTitle),
+                    subtitle: Text(l10n.privacyPolicySubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.go(AppRoutes.settingsPrivacy),
+                  ),
+                ),
+                Divider(
+                  height: 1,
+                  indent: AppTokens.spaceMd,
+                  endIndent: AppTokens.spaceMd,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppTokens.minTouchTarget,
+                  ),
+                  child: ListTile(
+                    key: const Key('settings_ad_consent_tile'),
+                    leading: Icon(
+                      Icons.ads_click_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: Text(l10n.adConsentTitle),
+                    subtitle: Text(l10n.adConsentSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () async {
+                      final status = await ref
+                          .read(adConsentControllerProvider.notifier)
+                          .openPrivacyOptions();
+                      if (!context.mounted) return;
+                      final message = status.lastError == null
+                          ? l10n.adConsentUpdated
+                          : l10n.adConsentUnavailable;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(message)),
+                      );
+                    },
                   ),
                 ),
               ],

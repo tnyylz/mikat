@@ -1012,6 +1012,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maghrib has entered in {city}.'**
   String notifRamadanIftarBody(Object city);
+
+  /// No description provided for @settingsPrivacySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Ads'**
+  String get settingsPrivacySection;
+
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @privacyPolicySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary of data, location, and ad usage'**
+  String get privacyPolicySubtitle;
+
+  /// No description provided for @adConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad Consent Preferences'**
+  String get adConsentTitle;
+
+  /// No description provided for @adConsentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage GDPR / privacy consent choices'**
+  String get adConsentSubtitle;
+
+  /// No description provided for @adConsentUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy preferences updated.'**
+  String get adConsentUpdated;
+
+  /// No description provided for @adConsentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy options form is currently unavailable.'**
+  String get adConsentUnavailable;
+
+  /// No description provided for @privacySectionOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline & On-Device Storage'**
+  String get privacySectionOfflineTitle;
+
+  /// No description provided for @privacySectionOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mîkat requires no account and sends no personal data to developer servers. Preferences, dhikr counts, and bookmarks stay on your device.'**
+  String get privacySectionOfflineBody;
+
+  /// No description provided for @privacySectionLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Usage'**
+  String get privacySectionLocationTitle;
+
+  /// No description provided for @privacySectionLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate location is only used while the app is open to match the nearest bundled city offline. No background location tracking is performed.'**
+  String get privacySectionLocationBody;
+
+  /// No description provided for @privacySectionAdsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads & Consent (AdMob & UMP)'**
+  String get privacySectionAdsTitle;
+
+  /// No description provided for @privacySectionAdsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner ads appear only at the bottom of Home and Tools screens. There are no ads on Quran, Qibla, Dhikr, Calendar, Holy Days, or Travel screens.'**
+  String get privacySectionAdsBody;
+
+  /// No description provided for @privacySectionContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Control & Contact'**
+  String get privacySectionContactTitle;
+
+  /// No description provided for @privacySectionContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can clear local app data from device settings or update your ad consent preferences anytime from Settings.'**
+  String get privacySectionContactBody;
 }
 
 class _AppLocalizationsDelegate

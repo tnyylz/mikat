@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mikat/app/router/app_router.dart';
 import 'package:mikat/app/theme/app_colors.dart';
 import 'package:mikat/app/theme/app_tokens.dart';
+import 'package:mikat/core/services/ads/mikat_banner_ad.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
 /// Tools hub listing Dhikr counter, Monthly schedule, Holy Days, and Travel.
@@ -92,6 +93,7 @@ class ToolsScreen extends StatelessWidget {
           ],
         ],
       ),
+      bottomNavigationBar: const MikatBannerAd(),
     );
   }
 }

@@ -509,4 +509,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifRamadanIftarBody(Object city) {
     return 'Maghrib has entered in $city.';
   }
+
+  @override
+  String get settingsPrivacySection => 'Privacy & Ads';
+
+  @override
+  String get privacyPolicyTitle => 'Privacy Policy';
+
+  @override
+  String get privacyPolicySubtitle => 'Summary of data, location, and ad usage';
+
+  @override
+  String get adConsentTitle => 'Ad Consent Preferences';
+
+  @override
+  String get adConsentSubtitle => 'Manage GDPR / privacy consent choices';
+
+  @override
+  String get adConsentUpdated => 'Privacy preferences updated.';
+
+  @override
+  String get adConsentUnavailable =>
+      'Privacy options form is currently unavailable.';
+
+  @override
+  String get privacySectionOfflineTitle => 'Offline & On-Device Storage';
+
+  @override
+  String get privacySectionOfflineBody =>
+      'Mîkat requires no account and sends no personal data to developer servers. Preferences, dhikr counts, and bookmarks stay on your device.';
+
+  @override
+  String get privacySectionLocationTitle => 'Location Usage';
+
+  @override
+  String get privacySectionLocationBody =>
+      'Approximate location is only used while the app is open to match the nearest bundled city offline. No background location tracking is performed.';
+
+  @override
+  String get privacySectionAdsTitle => 'Ads & Consent (AdMob & UMP)';
+
+  @override
+  String get privacySectionAdsBody =>
+      'Banner ads appear only at the bottom of Home and Tools screens. There are no ads on Quran, Qibla, Dhikr, Calendar, Holy Days, or Travel screens.';
+
+  @override
+  String get privacySectionContactTitle => 'Data Control & Contact';
+
+  @override
+  String get privacySectionContactBody =>
+      'You can clear local app data from device settings or update your ad consent preferences anytime from Settings.';
 }

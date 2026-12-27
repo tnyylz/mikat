@@ -228,5 +228,20 @@
     }
   },
   "notifRamadanIftarTitle": "Iftar Time",
-  "notifRamadanIftarBody": "Maghrib has entered in {city}."
+  "notifRamadanIftarBody": "Maghrib has entered in {city}.",
+  "settingsPrivacySection": "Privacy & Ads",
+  "privacyPolicyTitle": "Privacy Policy",
+  "privacyPolicySubtitle": "Summary of data, location, and ad usage",
+  "adConsentTitle": "Ad Consent Preferences",
+  "adConsentSubtitle": "Manage GDPR / privacy consent choices",
+  "adConsentUpdated": "Privacy preferences updated.",
+  "adConsentUnavailable": "Privacy options form is currently unavailable.",
+  "privacySectionOfflineTitle": "Offline & On-Device Storage",
+  "privacySectionOfflineBody": "Mîkat requires no account and sends no personal data to developer servers. Preferences, dhikr counts, and bookmarks stay on your device.",
+  "privacySectionLocationTitle": "Location Usage",
+  "privacySectionLocationBody": "Approximate location is only used while the app is open to match the nearest bundled city offline. No background location tracking is performed.",
+  "privacySectionAdsTitle": "Ads & Consent (AdMob & UMP)",
+  "privacySectionAdsBody": "Banner ads appear only at the bottom of Home and Tools screens. There are no ads on Quran, Qibla, Dhikr, Calendar, Holy Days, or Travel screens.",
+  "privacySectionContactTitle": "Data Control & Contact",
+  "privacySectionContactBody": "You can clear local app data from device settings or update your ad consent preferences anytime from Settings."
 }

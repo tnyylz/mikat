@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:mikat/app/router/app_router.dart';
 import 'package:mikat/app/theme/app_theme.dart';
+import 'package:mikat/core/services/ads/ad_consent_service.dart';
 import 'package:mikat/core/services/location/location_controller.dart';
 import 'package:mikat/core/services/notification/notification_controller.dart';
 import 'package:mikat/core/services/notification/notification_planner.dart';
@@ -51,6 +52,7 @@ class _MikatAppState extends ConsumerState<MikatApp> {
       ref
           .read(notificationControllerProvider.notifier)
           .rescheduleFromCurrentState();
+      ref.read(adConsentControllerProvider.notifier).initialize();
       _syncHomeWidget();
     });
   }

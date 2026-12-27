@@ -228,5 +228,20 @@
     }
   },
   "notifRamadanIftarTitle": "İftar Vakti",
-  "notifRamadanIftarBody": "{city} için Akşam vakti girdi."
+  "notifRamadanIftarBody": "{city} için Akşam vakti girdi.",
+  "settingsPrivacySection": "Gizlilik ve Reklam",
+  "privacyPolicyTitle": "Gizlilik Politikası",
+  "privacyPolicySubtitle": "Veri kullanımı, konum ve reklam özeti",
+  "adConsentTitle": "Reklam İzni Tercihleri",
+  "adConsentSubtitle": "KVKK / GDPR onay formunu yönet",
+  "adConsentUpdated": "Gizlilik tercihleri güncellendi.",
+  "adConsentUnavailable": "Gizlilik tercih formu şu anda kullanılamıyor.",
+  "privacySectionOfflineTitle": "Cihaz İçi ve İnternetsiz Çalışma",
+  "privacySectionOfflineBody": "Mîkat üyelik gerektirmez ve geliştirici sunucusuna kişisel veri göndermez. Ayarlarınız, zikir sayacınız ve yer imleriniz yalnızca cihazınızda saklanır.",
+  "privacySectionLocationTitle": "Konum Kullanımı",
+  "privacySectionLocationBody": "Konum izni yalnızca uygulama açıkken en yakın şehri çevrimdışı bulmak için kullanılır. Arka planda konum takibi yapılmaz.",
+  "privacySectionAdsTitle": "Reklamlar ve Onay (AdMob & UMP)",
+  "privacySectionAdsBody": "Banner reklamları yalnızca Ana Sayfa ve Araçlar ekranlarının altında yer alır. Kur'an, Kıble, Zikirmatik, Takvim, Dini Günler ve Yolculuk ekranlarında reklam yoktur.",
+  "privacySectionContactTitle": "Veri Silme ve İletişim",
+  "privacySectionContactBody": "Uygulama verilerini cihaz ayarlarından temizleyebilir veya reklam onay tercihlerinizi Ayarlar ekranından istediğiniz zaman değiştirebilirsiniz."
 }

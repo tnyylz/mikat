@@ -510,4 +510,54 @@ class AppLocalizationsTr extends AppLocalizations {
   String notifRamadanIftarBody(Object city) {
     return '$city için Akşam vakti girdi.';
   }
+
+  @override
+  String get settingsPrivacySection => 'Gizlilik ve Reklam';
+
+  @override
+  String get privacyPolicyTitle => 'Gizlilik Politikası';
+
+  @override
+  String get privacyPolicySubtitle => 'Veri kullanımı, konum ve reklam özeti';
+
+  @override
+  String get adConsentTitle => 'Reklam İzni Tercihleri';
+
+  @override
+  String get adConsentSubtitle => 'KVKK / GDPR onay formunu yönet';
+
+  @override
+  String get adConsentUpdated => 'Gizlilik tercihleri güncellendi.';
+
+  @override
+  String get adConsentUnavailable =>
+      'Gizlilik tercih formu şu anda kullanılamıyor.';
+
+  @override
+  String get privacySectionOfflineTitle => 'Cihaz İçi ve İnternetsiz Çalışma';
+
+  @override
+  String get privacySectionOfflineBody =>
+      'Mîkat üyelik gerektirmez ve geliştirici sunucusuna kişisel veri göndermez. Ayarlarınız, zikir sayacınız ve yer imleriniz yalnızca cihazınızda saklanır.';
+
+  @override
+  String get privacySectionLocationTitle => 'Konum Kullanımı';
+
+  @override
+  String get privacySectionLocationBody =>
+      'Konum izni yalnızca uygulama açıkken en yakın şehri çevrimdışı bulmak için kullanılır. Arka planda konum takibi yapılmaz.';
+
+  @override
+  String get privacySectionAdsTitle => 'Reklamlar ve Onay (AdMob & UMP)';
+
+  @override
+  String get privacySectionAdsBody =>
+      'Banner reklamları yalnızca Ana Sayfa ve Araçlar ekranlarının altında yer alır. Kur\'an, Kıble, Zikirmatik, Takvim, Dini Günler ve Yolculuk ekranlarında reklam yoktur.';
+
+  @override
+  String get privacySectionContactTitle => 'Veri Silme ve İletişim';
+
+  @override
+  String get privacySectionContactBody =>
+      'Uygulama verilerini cihaz ayarlarından temizleyebilir veya reklam onay tercihlerinizi Ayarlar ekranından istediğiniz zaman değiştirebilirsiniz.';
 }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:mikat/app/theme/app_colors.dart';
 import 'package:mikat/app/theme/app_tokens.dart';
+import 'package:mikat/core/services/ads/mikat_banner_ad.dart';
 import 'package:mikat/core/services/location/location_controller.dart';
 import 'package:mikat/core/services/location/presentation/city_picker_screen.dart';
 import 'package:mikat/core/utils/date_formatters.dart';
@@ -125,6 +126,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
         ),
+        bottomNavigationBar: const MikatBannerAd(),
       );
     }
 
@@ -407,6 +409,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           ],
         ],
       ),
+      bottomNavigationBar: const MikatBannerAd(),
     );
   }
 }
