@@ -99,5 +99,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "qiblaNoLocationSubtitle": "Choose your city or approximate location to calculate the Qibla bearing.",
+  "qiblaBearingLabel": "Qibla angle (True North)",
+  "qiblaDeclinationLabel": "Magnetic declination",
+  "qiblaAlignedLabel": "Facing Qibla",
+  "qiblaCalibrationWarning": "Low compass accuracy. Calibrate by moving your phone in a figure-8.",
+  "qiblaNoSensorTitle": "Compass sensor unavailable",
+  "qiblaNoSensorSubtitle": "Showing Qibla angle from True North only.",
+  "qiblaNorthShort": "N"
 }

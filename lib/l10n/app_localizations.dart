@@ -610,6 +610,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min'**
   String calcMinutesShort(String minutes);
+
+  /// No description provided for @qiblaNoLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city or approximate location to calculate the Qibla bearing.'**
+  String get qiblaNoLocationSubtitle;
+
+  /// No description provided for @qiblaBearingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla angle (True North)'**
+  String get qiblaBearingLabel;
+
+  /// No description provided for @qiblaDeclinationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetic declination'**
+  String get qiblaDeclinationLabel;
+
+  /// No description provided for @qiblaAlignedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Facing Qibla'**
+  String get qiblaAlignedLabel;
+
+  /// No description provided for @qiblaCalibrationWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Low compass accuracy. Calibrate by moving your phone in a figure-8.'**
+  String get qiblaCalibrationWarning;
+
+  /// No description provided for @qiblaNoSensorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass sensor unavailable'**
+  String get qiblaNoSensorTitle;
+
+  /// No description provided for @qiblaNoSensorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing Qibla angle from True North only.'**
+  String get qiblaNoSensorSubtitle;
+
+  /// No description provided for @qiblaNorthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get qiblaNorthShort;
 }
 
 class _AppLocalizationsDelegate

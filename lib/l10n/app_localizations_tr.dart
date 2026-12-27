@@ -279,4 +279,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String calcMinutesShort(String minutes) {
     return '$minutes dk';
   }
+
+  @override
+  String get qiblaNoLocationSubtitle =>
+      'Kıble açısını hesaplamak için şehrinizi seçin veya yaklaşık konumunuzu kullanın.';
+
+  @override
+  String get qiblaBearingLabel => 'Kıble açısı (Gerçek kuzey)';
+
+  @override
+  String get qiblaDeclinationLabel => 'Manyetik sapma';
+
+  @override
+  String get qiblaAlignedLabel => 'Kıbleye dönük';
+
+  @override
+  String get qiblaCalibrationWarning =>
+      'Pusula doğruluğu düşük. Telefonu 8 çizerek kalibre edin.';
+
+  @override
+  String get qiblaNoSensorTitle => 'Pusula sensörü bulunamadı';
+
+  @override
+  String get qiblaNoSensorSubtitle =>
+      'Yalnızca gerçek kuzeye göre kıble açısı gösteriliyor.';
+
+  @override
+  String get qiblaNorthShort => 'K';
 }

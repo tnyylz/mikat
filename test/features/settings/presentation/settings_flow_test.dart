@@ -37,7 +37,7 @@ void main() {
 
     await tester.tap(find.text('Qibla'));
     await tester.pumpAndSettle();
-    expect(find.text('Qibla compass and bearing will appear here.'), findsOneWidget);
+    expect(find.byKey(const Key('qibla_select_location_button')), findsOneWidget);
 
     await tester.tap(find.text('Quran'));
     await tester.pumpAndSettle();

@@ -278,4 +278,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String calcMinutesShort(String minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get qiblaNoLocationSubtitle =>
+      'Choose your city or approximate location to calculate the Qibla bearing.';
+
+  @override
+  String get qiblaBearingLabel => 'Qibla angle (True North)';
+
+  @override
+  String get qiblaDeclinationLabel => 'Magnetic declination';
+
+  @override
+  String get qiblaAlignedLabel => 'Facing Qibla';
+
+  @override
+  String get qiblaCalibrationWarning =>
+      'Low compass accuracy. Calibrate by moving your phone in a figure-8.';
+
+  @override
+  String get qiblaNoSensorTitle => 'Compass sensor unavailable';
+
+  @override
+  String get qiblaNoSensorSubtitle =>
+      'Showing Qibla angle from True North only.';
+
+  @override
+  String get qiblaNorthShort => 'N';
 }

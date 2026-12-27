@@ -99,5 +99,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "qiblaNoLocationSubtitle": "Kıble açısını hesaplamak için şehrinizi seçin veya yaklaşık konumunuzu kullanın.",
+  "qiblaBearingLabel": "Kıble açısı (Gerçek kuzey)",
+  "qiblaDeclinationLabel": "Manyetik sapma",
+  "qiblaAlignedLabel": "Kıbleye dönük",
+  "qiblaCalibrationWarning": "Pusula doğruluğu düşük. Telefonu 8 çizerek kalibre edin.",
+  "qiblaNoSensorTitle": "Pusula sensörü bulunamadı",
+  "qiblaNoSensorSubtitle": "Yalnızca gerçek kuzeye göre kıble açısı gösteriliyor.",
+  "qiblaNorthShort": "K"
 }
