@@ -7,9 +7,14 @@ import 'package:mikat/core/services/location/location_controller.dart';
 import 'package:mikat/core/services/notification/notification_controller.dart';
 import 'package:mikat/core/services/notification/notification_planner.dart';
 import 'package:mikat/core/services/notification/notification_service.dart';
+import 'package:mikat/core/services/widget/home_widget_sync_service.dart';
+import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_settings_controller.dart';
+import 'package:mikat/features/settings/domain/app_preferences.dart';
 import 'package:mikat/features/settings/presentation/settings_controller.dart';
 import 'package:mikat/l10n/app_localizations.dart';
+import 'package:mikat/l10n/app_localizations_en.dart';
+import 'package:mikat/l10n/app_localizations_tr.dart';
 import 'package:mikat/l10n/locale_resolution.dart';
 
 /// Root widget for the Mîkat application.
@@ -46,7 +51,23 @@ class _MikatAppState extends ConsumerState<MikatApp> {
       ref
           .read(notificationControllerProvider.notifier)
           .rescheduleFromCurrentState();
+      _syncHomeWidget();
     });
+  }
+
+  void _syncHomeWidget() {
+    final location = ref.read(locationControllerProvider).activeLocation;
+    final calcSettings = ref.read(prayerSettingsControllerProvider);
+    final lang = ref.read(settingsControllerProvider).languagePreference;
+    final l10n = lang == AppLanguagePreference.en
+        ? AppLocalizationsEn()
+        : AppLocalizationsTr();
+    ref.read(homeWidgetSyncServiceProvider).sync(
+          location: location,
+          calculationSettings: calcSettings,
+          l10n: l10n,
+          nowInstant: ref.read(clockProvider)(),
+        );
   }
 
   @override
@@ -56,6 +77,7 @@ class _MikatAppState extends ConsumerState<MikatApp> {
         ref
             .read(notificationControllerProvider.notifier)
             .rescheduleFromCurrentState();
+        _syncHomeWidget();
       }
     });
     ref.listen(prayerSettingsControllerProvider, (previous, next) {
@@ -63,6 +85,12 @@ class _MikatAppState extends ConsumerState<MikatApp> {
         ref
             .read(notificationControllerProvider.notifier)
             .rescheduleFromCurrentState();
+        _syncHomeWidget();
+      }
+    });
+    ref.listen(settingsControllerProvider, (previous, next) {
+      if (previous?.languagePreference != next.languagePreference) {
+        _syncHomeWidget();
       }
     });
 
