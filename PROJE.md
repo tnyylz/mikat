@@ -1,4 +1,4 @@
-# Mîkat: Proje Şartnamesi (v1.1)
+# Mîkat: Proje Şartnamesi (v1.2)
 
 Bu belge projenin tek doğru kaynağıdır. Kararlar burada yazar; değişiklik gerekirse önce belge güncellenir.
 
@@ -70,24 +70,32 @@ Güneş doğuşu sonrası, öğle öncesi ve gün batımı öncesi aralıklar va
 ### 2.14 Ayet paylaşımı
 Günün ayetinden cihazda görsel kart üretilir (Arapça, anlam, sure ve ayet numarası, meal kaynağı, küçük Mîkat imzası) ve `share_plus` ile paylaşılır. Kartta reklam yok.
 
+### 2.15 Yakındaki camiler
+Seçili konum (veya GPS) koordinatıyla cihazın harita uygulamasını (`url_launcher` ile harita URI'si) açarak yakındaki camileri aratır. Uygulama içi harita SDK'sı, API anahtarı veya ücretli harita servisi kullanılmaz.
+
+### 2.16 Öğren (Abdest ve namaz rehberi)
+İnternetsiz, adım adım abdest ve vakit namazları rehberi sunar. Dinî içerik ve hükümler resmî/doğrulanmış Diyanet kaynağından alınır; doğrulanmadan uydurulmaz.
+
+### 2.17 Yerel profil
+Üyelik, giriş ve sunucu olmadan yalnızca cihazda (`shared_preferences`) saklanan yerel profil. İsteğe bağlı ad/hitap, okuma ve zikir özeti, çoklu yer imleri ve Ayarlar'a hızlı erişim içerir.
+
 ### Kapsam dışı (v2+)
 Yol planı, sessize alma hatırlatması, Esmaül Hüsna.
-
-
-Sesli tilavet, ezan sesi, kaza takibi, cami bulucu, reklamsız ücretli sürüm, ek diller, iOS.
+Tefsir, sesli okuma (sesli tilavet), ezan sesi, kaza takibi, reklamsız ücretli sürüm, ek diller, iOS.
 
 ## 3. Ekranlar ve akış
 İlk açılış: Karşılama → Konum → Bildirim → Ana Sayfa (her adım atlanabilir).
 
-Alt menü: **Ana Sayfa · Kıble · Kur'an · Araçlar · Ayarlar**
+Alt menü: **Ana Sayfa · Kur'an · + (Hızlı İşlemler) · Öğren · Profil**
 
 | Ekran | Yukarıdan aşağıya |
 |---|---|
-| Ana Sayfa | Şehir ve tarih (miladi, hicri) · geri sayım kartı · 6 vakit (sıradaki çerçeveli) · günün ayeti · banner |
-| Kıble | Pusula · açı · doğruluk uyarısı |
-| Kur'an | Devam et kartı · sure listesi → okuma ekranı |
-| Araçlar | Zikirmatik · Aylık çizelge · Dini günler · Yolculuk |
-| Ayarlar | Gruplanmış liste |
+| Ana Sayfa | Şehir ve tarih (miladi, hicri) · geri sayım kartı · hızlı erişim (Kıble, Araçlar, Yakındaki camiler) · 6 vakit (sıradaki çerçeveli) · kerahat · günün ayeti · banner |
+| Kur'an | Devam et kartı · çoklu yer imleri · sure listesi → okuma ekranı (sure bazlı kaldığı ayetten devam) |
+| `+` (Hızlı İşlemler) | Zikirmatik, Kıble, Yakındaki camiler, Aylık çizelge, Dini günler ve Yolculuk için tek dokunuşluk menü |
+| Öğren | Abdest rehberi · Namaz rehberi (adım adım, internetsiz) |
+| Profil | Üyeliksiz yerel profil özeti · yer imleri/okuma/zikir istatistikleri · Ayarlar (gruplanmış liste) |
+| Kıble & Araçlar | Alt menü sekmesi değil; Ana Sayfa hızlı erişiminden ve `+` menüsünden açılır |
 
 Her ekranda yükleniyor, hata, boş ve izin yok durumları tasarlanır.
 
@@ -108,7 +116,7 @@ Her ekranda yükleniyor, hata, boş ve izin yok durumları tasarlanır.
 ## 5. Mimari
 - Özellik bazlı klasörleme; katmanlar: `data` → `domain` → `presentation`.
 - Durum: `flutter_riverpod`. Yönlendirme: `go_router`. Saklama: `shared_preferences`.
-- Diğer paketler: `geolocator`, `flutter_local_notifications`, `timezone`, `flutter_timezone`, `home_widget`, `share_plus`, `google_mobile_ads`, `hijri`, `intl`. Pusula için bakımı süren bir paket seçilir. Her paket eklenmeden önce güncelliği ve lisansı kontrol edilir.
+- Diğer paketler: `geolocator`, `flutter_local_notifications`, `timezone`, `flutter_timezone`, `home_widget`, `share_plus`, `google_mobile_ads`, `hijri`, `intl`, `url_launcher`. Pusula için bakımı süren bir paket seçilir. Her paket eklenmeden önce güncelliği ve lisansı kontrol edilir.
 - Vakit ve kıble hesabı saf Dart'tır; arayüzden bağımsız test edilir.
 
 ```
@@ -126,13 +134,13 @@ mikat/
 │   ├── main.dart
 │   ├── app/       (router, theme)
 │   ├── core/      (services: location, notification, storage, ads; utils; widgets)
-│   ├── features/  (onboarding, home, prayer_times, qibla, quran, dhikr, calendar, travel, settings)
+│   ├── features/  (onboarding, home, prayer_times, qibla, quran, dhikr, calendar, travel, learn, profile, settings)
 │   └── l10n/      (app_tr.arb, app_en.arb)
 └── test/          (lib ile aynı yapı)
 ```
 
 ## 6. Reklam ve gizlilik
-- Yalnızca Ana Sayfa ve Araçlar'da altta banner. Kur'an, kıble, zikirmatik, dualar ve bildirimde reklam yok; tam ekran reklam yok.
+- Yalnızca Ana Sayfa ve Araçlar'da altta banner. Kur'an, kıble, zikirmatik, dualar, Öğren, Profil ve bildirimde reklam yok; tam ekran reklam yok.
 - Geliştirmede **yalnızca test reklam kimlikleri** (gerçek reklama kendi tıklaman hesabı kapattırabilir).
 - Uygunsuz kategoriler (kumar, alkol, flört vb.) AdMob'da engellenir.
 - Google UMP ile onay ekranı; KVKK/GDPR uyumlu gizlilik politikası (GitHub Pages'te ücretsiz), `app-ads.txt`.
@@ -158,11 +166,13 @@ Her faz bitince telefonda çalışan bir şey olmalı. Kabul koşulu sağlanmada
 | 6 Widget | Android widget | Vakit geçince güncellenir |
 | 7 Reklam ve gizlilik | Banner, onay, politika | Test reklamı görünür, onay çalışır |
 | 8 Yayın | İkon, ekran görüntüsü, imzalama, mağaza metni, kapalı test | En az 12 kişi, 14 gün kesintisiz; sonra üretim başvurusu |
+| 9 Yeni Gezinme & Özellikler | Yeni alt menü (`Ana Sayfa · Kur'an · + · Öğren · Profil`), Ana Sayfa hızlı erişim (`Kıble`, `Araçlar`), Yakındaki camiler (harita), Öğren (abdest ve namaz rehberi), Yerel Profil | Tüm sekmeler ve `+` çalışır; Kıble/Araçlar Ana Sayfa'dan açılır; harita açılır; Öğren ve Profil internetsiz çalışır; testler geçer |
 
 İmzalama anahtarı depoya konmaz, güvenli bir yerde yedeklenir. Play'in güncel hedef API seviyesi yayın öncesi kontrol edilir. Test kullanıcıları Faz 5'te bulunmaya başlanır.
 
 ### Yayın öncesi kontrol listesi
-- Kerahat süreleri Diyanet kaynağından doğrulanacak (doğrulanana kadar ayar dosyasında `null` ve arayüzde kapalı tutulur).
+- Kerahat süreleri Diyanet Din İşleri Yüksek Kurulu esas alınarak güncellendi (`45 / 10 / 45 dk`); il bazlı doğrulamalar yayın öncesi kontrol edilir.
+- Öğren (abdest ve namaz rehberi) metinleri Diyanet kaynağından doğrulanacak.
 
 ## 9. Proje yönetimi ve Git
 - GitHub Projects sütunları: Backlog → Yapılacak → Yapılıyor → Test → Bitti. Her faz bir Milestone, her iş bir Issue.
