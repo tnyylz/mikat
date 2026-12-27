@@ -243,5 +243,16 @@
   "privacySectionAdsTitle": "Reklamlar ve Onay (AdMob & UMP)",
   "privacySectionAdsBody": "Banner reklamları yalnızca Ana Sayfa ve Araçlar ekranlarının altında yer alır. Kur'an, Kıble, Zikirmatik, Takvim, Dini Günler ve Yolculuk ekranlarında reklam yoktur.",
   "privacySectionContactTitle": "Veri Silme ve İletişim",
-  "privacySectionContactBody": "Uygulama verilerini cihaz ayarlarından temizleyebilir veya reklam onay tercihlerinizi Ayarlar ekranından istediğiniz zaman değiştirebilirsiniz."
+  "privacySectionContactBody": "Uygulama verilerini cihaz ayarlarından temizleyebilir veya reklam onay tercihlerinizi Ayarlar ekranından istediğiniz zaman değiştirebilirsiniz.",
+  "sourcesLicensesTitle": "Kaynaklar ve Lisanslar",
+  "sourcesLicensesSubtitle": "Veri atıfları, açık kaynak lisanslar ve iletişim",
+  "sourcesGeoNamesTitle": "Şehir Veritabanı (GeoNames)",
+  "sourcesGeoNamesBody": "Çevrimdışı şehir eşleştirmesi için GeoNames (CC BY 4.0) şehir ve saat dilimi verileri kullanılmaktadır.",
+  "sourcesPrayerCalcTitle": "Vakit Hesabı ve Takvim",
+  "sourcesPrayerCalcBody": "Namaz vakitleri cihazda adhan_dart ile hesaplanır; hicri tarih dönüşümü ve zaman dilimi desteği açık kaynak Dart paketleriyle sağlanır.",
+  "sourcesQuranNoticeTitle": "Kur'an ve Dini Metinler",
+  "sourcesQuranNoticeBody": "Kur'an Arapça metni (Tanzil) ve mealler (Elmalılı özgün / Pickthall) yayın öncesi kaynak ve lisans doğrulaması tamamlandığında burada eksiksiz atıfla yer alacaktır.",
+  "sourcesContactTitle": "İletişim",
+  "sourcesContactBody": "Geri bildirim ve destek için Google Play mağaza sayfasındaki geliştirici iletişim e-postası yayın öncesi eklenecektir.",
+  "sourcesViewOpenSourceLicenses": "Açık Kaynak Lisanslarını Gör"
 }

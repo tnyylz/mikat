@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer gold ring inside adaptive icon safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C9A25E"
+        android:strokeWidth="2.2"
+        android:pathData="M54,24 A30,30 0 1,0 54,84 A30,30 0 1,0 54,24 Z" />
+    <!-- Cream geometric crescent -->
+    <path
+        android:fillColor="#F6F4EE"
+        android:pathData="M58,36 C47,36 39,44 39,54 C39,64 47,72 58,72 C51,69 47,62 47,54 C47,46 51,39 58,36 Z" />
+    <!-- Gold compass / star accent -->
+    <path
+        android:fillColor="#C9A25E"
+        android:pathData="M65,45 L67.5,51.5 L74,54 L67.5,56.5 L65,63 L62.5,56.5 L56,54 L62.5,51.5 Z" />
+</vector>

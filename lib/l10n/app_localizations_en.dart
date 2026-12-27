@@ -559,4 +559,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacySectionContactBody =>
       'You can clear local app data from device settings or update your ad consent preferences anytime from Settings.';
+
+  @override
+  String get sourcesLicensesTitle => 'Sources & Licenses';
+
+  @override
+  String get sourcesLicensesSubtitle =>
+      'Data attributions, open-source licenses, and contact';
+
+  @override
+  String get sourcesGeoNamesTitle => 'City Dataset (GeoNames)';
+
+  @override
+  String get sourcesGeoNamesBody =>
+      'Offline city matching uses city coordinates and IANA timezone data attributed to GeoNames (CC BY 4.0).';
+
+  @override
+  String get sourcesPrayerCalcTitle => 'Prayer Calculation & Calendar';
+
+  @override
+  String get sourcesPrayerCalcBody =>
+      'Prayer times are computed on-device using adhan_dart, with Hijri conversion and timezone support from open-source Dart packages.';
+
+  @override
+  String get sourcesQuranNoticeTitle => 'Quran & Religious Texts';
+
+  @override
+  String get sourcesQuranNoticeBody =>
+      'Verified Arabic text (Tanzil) and translations (Pickthall / original Elmalılı) will be attributed here in full once data verification is completed before release.';
+
+  @override
+  String get sourcesContactTitle => 'Contact';
+
+  @override
+  String get sourcesContactBody =>
+      'Developer support contact details will be published on the Google Play store listing prior to release.';
+
+  @override
+  String get sourcesViewOpenSourceLicenses => 'View Open-Source Licenses';
 }

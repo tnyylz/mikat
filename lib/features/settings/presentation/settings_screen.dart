@@ -378,6 +378,28 @@ class SettingsScreen extends ConsumerWidget {
                     },
                   ),
                 ),
+                Divider(
+                  height: 1,
+                  indent: AppTokens.spaceMd,
+                  endIndent: AppTokens.spaceMd,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppTokens.minTouchTarget,
+                  ),
+                  child: ListTile(
+                    key: const Key('settings_sources_licenses_tile'),
+                    leading: Icon(
+                      Icons.info_outline,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: Text(l10n.sourcesLicensesTitle),
+                    subtitle: Text(l10n.sourcesLicensesSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.go(AppRoutes.settingsSources),
+                  ),
+                ),
               ],
             ),
           ),

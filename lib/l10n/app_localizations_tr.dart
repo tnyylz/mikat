@@ -560,4 +560,42 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get privacySectionContactBody =>
       'Uygulama verilerini cihaz ayarlarından temizleyebilir veya reklam onay tercihlerinizi Ayarlar ekranından istediğiniz zaman değiştirebilirsiniz.';
+
+  @override
+  String get sourcesLicensesTitle => 'Kaynaklar ve Lisanslar';
+
+  @override
+  String get sourcesLicensesSubtitle =>
+      'Veri atıfları, açık kaynak lisanslar ve iletişim';
+
+  @override
+  String get sourcesGeoNamesTitle => 'Şehir Veritabanı (GeoNames)';
+
+  @override
+  String get sourcesGeoNamesBody =>
+      'Çevrimdışı şehir eşleştirmesi için GeoNames (CC BY 4.0) şehir ve saat dilimi verileri kullanılmaktadır.';
+
+  @override
+  String get sourcesPrayerCalcTitle => 'Vakit Hesabı ve Takvim';
+
+  @override
+  String get sourcesPrayerCalcBody =>
+      'Namaz vakitleri cihazda adhan_dart ile hesaplanır; hicri tarih dönüşümü ve zaman dilimi desteği açık kaynak Dart paketleriyle sağlanır.';
+
+  @override
+  String get sourcesQuranNoticeTitle => 'Kur\'an ve Dini Metinler';
+
+  @override
+  String get sourcesQuranNoticeBody =>
+      'Kur\'an Arapça metni (Tanzil) ve mealler (Elmalılı özgün / Pickthall) yayın öncesi kaynak ve lisans doğrulaması tamamlandığında burada eksiksiz atıfla yer alacaktır.';
+
+  @override
+  String get sourcesContactTitle => 'İletişim';
+
+  @override
+  String get sourcesContactBody =>
+      'Geri bildirim ve destek için Google Play mağaza sayfasındaki geliştirici iletişim e-postası yayın öncesi eklenecektir.';
+
+  @override
+  String get sourcesViewOpenSourceLicenses => 'Açık Kaynak Lisanslarını Gör';
 }

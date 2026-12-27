@@ -11,6 +11,7 @@ import 'package:mikat/features/quran/presentation/quran_screen.dart';
 import 'package:mikat/features/quran/presentation/quran_surah_screen.dart';
 import 'package:mikat/features/settings/presentation/privacy_policy_screen.dart';
 import 'package:mikat/features/settings/presentation/settings_screen.dart';
+import 'package:mikat/features/settings/presentation/sources_and_licenses_screen.dart';
 import 'package:mikat/features/tools/presentation/tools_screen.dart';
 import 'package:mikat/features/travel/presentation/travel_screen.dart';
 import 'package:mikat/l10n/app_localizations.dart';
@@ -27,6 +28,7 @@ abstract final class AppRoutes {
   static const String toolsTravel = '/tools/travel';
   static const String settings = '/settings';
   static const String settingsPrivacy = '/settings/privacy';
+  static const String settingsSources = '/settings/sources';
 
   static String quranSurah(int surahNumber) => '$quran/surah/$surahNumber';
 }
@@ -112,6 +114,11 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
                   GoRoute(
                     path: 'privacy',
                     builder: (context, state) => const PrivacyPolicyScreen(),
+                  ),
+                  GoRoute(
+                    path: 'sources',
+                    builder: (context, state) =>
+                        const SourcesAndLicensesScreen(),
                   ),
                 ],
               ),

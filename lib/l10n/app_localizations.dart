@@ -1102,6 +1102,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can clear local app data from device settings or update your ad consent preferences anytime from Settings.'**
   String get privacySectionContactBody;
+
+  /// No description provided for @sourcesLicensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources & Licenses'**
+  String get sourcesLicensesTitle;
+
+  /// No description provided for @sourcesLicensesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data attributions, open-source licenses, and contact'**
+  String get sourcesLicensesSubtitle;
+
+  /// No description provided for @sourcesGeoNamesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'City Dataset (GeoNames)'**
+  String get sourcesGeoNamesTitle;
+
+  /// No description provided for @sourcesGeoNamesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline city matching uses city coordinates and IANA timezone data attributed to GeoNames (CC BY 4.0).'**
+  String get sourcesGeoNamesBody;
+
+  /// No description provided for @sourcesPrayerCalcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Calculation & Calendar'**
+  String get sourcesPrayerCalcTitle;
+
+  /// No description provided for @sourcesPrayerCalcBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times are computed on-device using adhan_dart, with Hijri conversion and timezone support from open-source Dart packages.'**
+  String get sourcesPrayerCalcBody;
+
+  /// No description provided for @sourcesQuranNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran & Religious Texts'**
+  String get sourcesQuranNoticeTitle;
+
+  /// No description provided for @sourcesQuranNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Arabic text (Tanzil) and translations (Pickthall / original Elmalılı) will be attributed here in full once data verification is completed before release.'**
+  String get sourcesQuranNoticeBody;
+
+  /// No description provided for @sourcesContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get sourcesContactTitle;
+
+  /// No description provided for @sourcesContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer support contact details will be published on the Google Play store listing prior to release.'**
+  String get sourcesContactBody;
+
+  /// No description provided for @sourcesViewOpenSourceLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'View Open-Source Licenses'**
+  String get sourcesViewOpenSourceLicenses;
 }
 
 class _AppLocalizationsDelegate
