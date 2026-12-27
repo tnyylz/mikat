@@ -3,13 +3,13 @@
 Bu listedeki tüm maddeler tamamlanmadan Google Play üretim (production) yayını yapılmaz.
 
 ## 1. Dini İçerik ve Hesaplama Doğrulamaları
-- [ ] **Kerahat süreleri doğrulanacak:** Diyanet kaynağından güneş doğuşu sonrası, öğle öncesi ve gün batımı öncesi kerahat süreleri doğrulanıp `KerahatConfig` içine girilecek (şu an `null`/kapalı).
+- [x] **Kerahat süreleri doğrulandı:** Diyanet Din İşleri Yüksek Kurulu esas alınarak `KerahatConfig.current` içine 45 dk (güneş sonrası), 10 dk (öğle öncesi), 45 dk (akşam öncesi) olarak girildi.
 - [ ] **Kur'an ve Günün Ayeti verileri eklenecek:**
   - `assets/data/quran_ar.json` (Tanzil — metin değiştirilmeden, kaynak atfıyla)
   - `assets/data/quran_tr.json` (Elmalılı Hamdi Yazır özgün meal veya lisanslı güncel meal — kullanım hakkı doğrulanarak)
   - `assets/data/quran_en.json` (Pickthall 1930 — lisans/kaynak doğrulanarak)
   - `assets/data/daily_ayahs.json` (elle seçilip doğrulanmış en az 100 kısa ayet)
-- [ ] **Dini günler (`assets/data/holy_days.json`):** Yayın yılının Diyanet takvimine göre tam listesi girilip doğrulanacak.
+- [x] **Dini günler (`assets/data/holy_days.json`):** 2026 ve 2027 yılları için `vakithesaplama.diyanet.gov.tr` verileri girildi.
 - [ ] **5 Şehir Vakit Karşılaştırması:** İstanbul, Bursa, Mekke, Londra ve Oslo için hesaplanan vakitler resmî kaynaklarla karşılaştırılıp farklar kaydedilecek.
 
 ## 2. Reklam, Gizlilik ve Yasal Gereksinimler

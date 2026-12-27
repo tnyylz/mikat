@@ -73,7 +73,7 @@ void main() {
   });
 
   testWidgets(
-      'HomeScreen renders city, dates, countdown, 6 prayers with gold next frame, and hides kerahat',
+      'HomeScreen renders city, dates, countdown, 6 prayers with gold next frame, and kerahat section',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({
       SettingsRepository.languageKey: 'tr',
@@ -138,9 +138,13 @@ void main() {
     final fajrShape = fajrCard.shape! as RoundedRectangleBorder;
     expect(fajrShape.side, BorderSide.none);
 
-    // Kerahat remains completely hidden while KerahatConfig.current is null.
-    expect(find.byKey(const Key('kerahat_section')), findsNothing);
-    expect(find.textContaining('Kerahat'), findsNothing);
+    // Kerahat section is visible with Diyanet durations enabled.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('kerahat_section')),
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.byKey(const Key('kerahat_section')), findsOneWidget);
   });
 
   testWidgets(

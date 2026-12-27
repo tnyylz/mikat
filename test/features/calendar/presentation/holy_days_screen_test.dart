@@ -17,12 +17,19 @@ void main() {
     await initializeDateFormatting('en');
   });
 
-  test('bundled holy_days.json is empty until verified data is added',
+  test('bundled holy_days.json loads verified 2026-2027 Diyanet entries',
       () async {
     final repo = HolyDaysRepository(
       assetLoader: (path) async => File(path).readAsStringSync(),
     );
-    expect(await repo.loadAll(), isEmpty);
+    final items = await repo.loadAll();
+    expect(items, isNotEmpty);
+    expect(items.any((d) => d.dateIso == '2026-02-19'), isTrue);
+    expect(items.any((d) => d.dateIso == '2027-02-08'), isTrue);
+    expect(
+      items.every((d) => d.source.contains('Diyanet')),
+      isTrue,
+    );
   });
 
   testWidgets('HolyDaysScreen shows empty state when data is empty', (

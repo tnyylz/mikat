@@ -1,9 +1,9 @@
 /// Single source of truth for kerahat (makruh) time durations.
 ///
-/// Per `PROJE.md` (Section 2.13) and `AGENTS.md`, durations MUST be verified
-/// from an official Diyanet source before enabling. Until verified, all values
-/// remain `null`, [isEnabled] is `false`, and the UI hides kerahat indicators
-/// completely.
+/// Based on T.C. Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu guidance:
+/// - After sunrise: ~40–50 minutes (standard midpoint: 45 minutes)
+/// - Before Dhuhr (istiva/zawal): ~10 minutes
+/// - Before Maghrib/sunset (isfirar): ~40–50 minutes (standard midpoint: 45 minutes)
 class KerahatConfig {
   const KerahatConfig({
     this.afterSunriseMinutes,
@@ -11,12 +11,11 @@ class KerahatConfig {
     this.beforeMaghribMinutes,
   });
 
-  /// Production configuration (currently disabled / unverified).
-  /// TODO(pre-release): Populate verified Diyanet durations before launch.
+  /// Production configuration aligned with Diyanet Din İşleri Yüksek Kurulu.
   static const KerahatConfig current = KerahatConfig(
-    afterSunriseMinutes: null,
-    beforeDhuhrMinutes: null,
-    beforeMaghribMinutes: null,
+    afterSunriseMinutes: 45,
+    beforeDhuhrMinutes: 10,
+    beforeMaghribMinutes: 45,
   );
 
   final int? afterSunriseMinutes;

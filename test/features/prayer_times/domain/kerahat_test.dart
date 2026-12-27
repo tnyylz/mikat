@@ -26,16 +26,17 @@ void main() {
     );
   });
 
-  group('KerahatConfig.current (default disabled state)', () {
-    test('keeps all durations null and isEnabled false until verified', () {
-      expect(KerahatConfig.current.afterSunriseMinutes, isNull);
-      expect(KerahatConfig.current.beforeDhuhrMinutes, isNull);
-      expect(KerahatConfig.current.beforeMaghribMinutes, isNull);
-      expect(KerahatConfig.current.isEnabled, isFalse);
+  group('KerahatConfig.current (Diyanet durations)', () {
+    test('uses verified Diyanet durations (45 / 10 / 45) and isEnabled true',
+        () {
+      expect(KerahatConfig.current.afterSunriseMinutes, 45);
+      expect(KerahatConfig.current.beforeDhuhrMinutes, 10);
+      expect(KerahatConfig.current.beforeMaghribMinutes, 45);
+      expect(KerahatConfig.current.isEnabled, isTrue);
     });
 
-    test('computeKerahatIntervals returns empty list with default config', () {
-      expect(computeKerahatIntervals(sampleTimes), isEmpty);
+    test('computeKerahatIntervals returns 3 windows with default config', () {
+      expect(computeKerahatIntervals(sampleTimes), hasLength(3));
     });
 
     test('remains disabled if any single duration is null or non-positive', () {

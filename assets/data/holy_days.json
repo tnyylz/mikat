@@ -1,1 +1,218 @@
-[]
+[
+  {
+    "date": "2026-01-15",
+    "titleTr": "Mirac Kandili",
+    "titleEn": "Laylat al-Mi'raj",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-02-02",
+    "titleTr": "Berat Kandili",
+    "titleEn": "Laylat al-Bara'ah",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-02-19",
+    "titleTr": "Ramazan Başlangıcı",
+    "titleEn": "Start of Ramadan",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-03-16",
+    "titleTr": "Kadir Gecesi",
+    "titleEn": "Laylat al-Qadr",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-03-19",
+    "titleTr": "Ramazan Bayramı Arifesi",
+    "titleEn": "Eve of Eid al-Fitr",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-03-20",
+    "titleTr": "Ramazan Bayramı (1. Gün)",
+    "titleEn": "Eid al-Fitr (Day 1)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-03-21",
+    "titleTr": "Ramazan Bayramı (2. Gün)",
+    "titleEn": "Eid al-Fitr (Day 2)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-03-22",
+    "titleTr": "Ramazan Bayramı (3. Gün)",
+    "titleEn": "Eid al-Fitr (Day 3)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-05-26",
+    "titleTr": "Kurban Bayramı Arifesi",
+    "titleEn": "Day of Arafah (Eve of Eid al-Adha)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-05-27",
+    "titleTr": "Kurban Bayramı (1. Gün)",
+    "titleEn": "Eid al-Adha (Day 1)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-05-28",
+    "titleTr": "Kurban Bayramı (2. Gün)",
+    "titleEn": "Eid al-Adha (Day 2)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-05-29",
+    "titleTr": "Kurban Bayramı (3. Gün)",
+    "titleEn": "Eid al-Adha (Day 3)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-05-30",
+    "titleTr": "Kurban Bayramı (4. Gün)",
+    "titleEn": "Eid al-Adha (Day 4)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-06-16",
+    "titleTr": "Hicri Yılbaşı (1448)",
+    "titleEn": "Islamic New Year (1448 AH)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-06-25",
+    "titleTr": "Aşure Günü",
+    "titleEn": "Day of Ashura",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-08-24",
+    "titleTr": "Mevlid Kandili",
+    "titleEn": "Mawlid al-Nabi",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2026-12-10",
+    "titleTr": "Üç Ayların Başlangıcı ve Regaib Kandili",
+    "titleEn": "Start of Three Sacred Months & Laylat al-Raghaib",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-01-04",
+    "titleTr": "Mirac Kandili",
+    "titleEn": "Laylat al-Mi'raj",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-01-22",
+    "titleTr": "Berat Kandili",
+    "titleEn": "Laylat al-Bara'ah",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-02-08",
+    "titleTr": "Ramazan Başlangıcı",
+    "titleEn": "Start of Ramadan",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-03-05",
+    "titleTr": "Kadir Gecesi",
+    "titleEn": "Laylat al-Qadr",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-03-08",
+    "titleTr": "Ramazan Bayramı Arifesi",
+    "titleEn": "Eve of Eid al-Fitr",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-03-09",
+    "titleTr": "Ramazan Bayramı (1. Gün)",
+    "titleEn": "Eid al-Fitr (Day 1)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-03-10",
+    "titleTr": "Ramazan Bayramı (2. Gün)",
+    "titleEn": "Eid al-Fitr (Day 2)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-03-11",
+    "titleTr": "Ramazan Bayramı (3. Gün)",
+    "titleEn": "Eid al-Fitr (Day 3)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-05-15",
+    "titleTr": "Kurban Bayramı Arifesi",
+    "titleEn": "Day of Arafah (Eve of Eid al-Adha)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-05-16",
+    "titleTr": "Kurban Bayramı (1. Gün)",
+    "titleEn": "Eid al-Adha (Day 1)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-05-17",
+    "titleTr": "Kurban Bayramı (2. Gün)",
+    "titleEn": "Eid al-Adha (Day 2)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-05-18",
+    "titleTr": "Kurban Bayramı (3. Gün)",
+    "titleEn": "Eid al-Adha (Day 3)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-05-19",
+    "titleTr": "Kurban Bayramı (4. Gün)",
+    "titleEn": "Eid al-Adha (Day 4)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-06-06",
+    "titleTr": "Hicri Yılbaşı (1449)",
+    "titleEn": "Islamic New Year (1449 AH)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-06-15",
+    "titleTr": "Aşure Günü",
+    "titleEn": "Day of Ashura",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-08-13",
+    "titleTr": "Mevlid Kandili",
+    "titleEn": "Mawlid al-Nabi",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-11-29",
+    "titleTr": "Üç Ayların Başlangıcı (1449)",
+    "titleEn": "Start of Three Sacred Months (1449 AH)",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-12-02",
+    "titleTr": "Regaib Kandili",
+    "titleEn": "Laylat al-Raghaib",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  },
+  {
+    "date": "2027-12-24",
+    "titleTr": "Mirac Kandili",
+    "titleEn": "Laylat al-Mi'raj",
+    "source": "T.C. Diyanet İşleri Başkanlığı (vakithesaplama.diyanet.gov.tr)"
+  }
+]
