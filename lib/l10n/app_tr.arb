@@ -36,5 +36,68 @@
   "locationPermissionDeniedNotice": "Konum erişimi kullanılamıyor. Şehrinizi aşağıdan arayarak elle seçebilirsiniz.",
   "locationSearchHint": "Şehir veya ülke ara...",
   "locationNoResults": "Eşleşen şehir bulunamadı.",
-  "locationGeoNamesAttribution": "Şehir verisi: GeoNames (CC BY 4.0)"
+  "locationGeoNamesAttribution": "Şehir verisi: GeoNames (CC BY 4.0)",
+  "prayerFajr": "İmsak",
+  "prayerSunrise": "Güneş",
+  "prayerDhuhr": "Öğle",
+  "prayerAsr": "İkindi",
+  "prayerMaghrib": "Akşam",
+  "prayerIsha": "Yatsı",
+  "hijriMonth1": "Muharrem",
+  "hijriMonth2": "Safer",
+  "hijriMonth3": "Rebîülevvel",
+  "hijriMonth4": "Rebîülâhir",
+  "hijriMonth5": "Cemâziyelevvel",
+  "hijriMonth6": "Cemâziyelâhir",
+  "hijriMonth7": "Recep",
+  "hijriMonth8": "Şaban",
+  "hijriMonth9": "Ramazan",
+  "hijriMonth10": "Şevval",
+  "hijriMonth11": "Zilkade",
+  "hijriMonth12": "Zilhicce",
+  "homeNoLocationTitle": "Konumunuzu Seçin",
+  "homeNoLocationSubtitle": "İnternetsiz namaz vakitlerini hesaplamak için yaklaşık konumunuzu kullanın veya şehrinizi seçin.",
+  "homeSelectLocationAction": "Konum seç",
+  "homeNextPrayerLabel": "Sıradaki vakit: {prayer}",
+  "@homeNextPrayerLabel": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTomorrowTag": "Yarın",
+  "homeKerahatSectionTitle": "Kerahat Vakitleri",
+  "settingsPrayerSection": "Konum ve Namaz Vakitleri",
+  "settingsLocation": "Konum",
+  "settingsLocationNotSet": "Seçilmedi",
+  "settingsLocationSourceGps": "Yaklaşık konum",
+  "settingsLocationSourceManual": "Elle seçildi",
+  "settingsCalculation": "Hesaplama Ayarları",
+  "calcMethodSection": "Hesaplama Yöntemi",
+  "calcMethodAuto": "Otomatik (ülkeye göre)",
+  "calcMethodTurkiye": "Türkiye (Diyanet'e yaklaşık)",
+  "calcMethodMwl": "Muslim World League",
+  "calcMethodNorthAmerica": "Kuzey Amerika (ISNA)",
+  "calcMethodUmmAlQura": "Ümmü'l-Kurâ (Mekke)",
+  "calcMethodEgyptian": "Mısır Genel Kurumu",
+  "calcMethodKarachi": "Karaçi İslami İlimler Üniversitesi",
+  "calcMethodDubai": "Dubai",
+  "calcMethodKuwait": "Kuveyt",
+  "calcMethodQatar": "Katar",
+  "calcMethodSingapore": "Singapur",
+  "calcTurkiyeApproximateNote": "Türkiye yöntemi Diyanet vakitlerine yaklaşıktır; gerekirse aşağıdaki dakika düzeltmesini kullanabilirsiniz.",
+  "calcAsrSection": "İkindi Hesabı",
+  "calcAsrStandard": "Standart (Şâfiî, Mâlikî, Hanbelî)",
+  "calcAsrHanafi": "Hanefî",
+  "calcAdjustmentsSection": "Dakika Düzeltmeleri (±30 dk)",
+  "calcResetAdjustments": "Düzeltmeleri sıfırla",
+  "calcMinutesShort": "{minutes} dk",
+  "@calcMinutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  }
 }

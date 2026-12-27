@@ -125,4 +125,157 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationGeoNamesAttribution => 'City data: GeoNames (CC BY 4.0)';
+
+  @override
+  String get prayerFajr => 'Fajr';
+
+  @override
+  String get prayerSunrise => 'Sunrise';
+
+  @override
+  String get prayerDhuhr => 'Dhuhr';
+
+  @override
+  String get prayerAsr => 'Asr';
+
+  @override
+  String get prayerMaghrib => 'Maghrib';
+
+  @override
+  String get prayerIsha => 'Isha';
+
+  @override
+  String get hijriMonth1 => 'Muharram';
+
+  @override
+  String get hijriMonth2 => 'Safar';
+
+  @override
+  String get hijriMonth3 => 'Rabi al-Awwal';
+
+  @override
+  String get hijriMonth4 => 'Rabi al-Thani';
+
+  @override
+  String get hijriMonth5 => 'Jumada al-Ula';
+
+  @override
+  String get hijriMonth6 => 'Jumada al-Akhirah';
+
+  @override
+  String get hijriMonth7 => 'Rajab';
+
+  @override
+  String get hijriMonth8 => 'Sha\'ban';
+
+  @override
+  String get hijriMonth9 => 'Ramadan';
+
+  @override
+  String get hijriMonth10 => 'Shawwal';
+
+  @override
+  String get hijriMonth11 => 'Dhu al-Qi\'dah';
+
+  @override
+  String get hijriMonth12 => 'Dhu al-Hijjah';
+
+  @override
+  String get homeNoLocationTitle => 'Select Your Location';
+
+  @override
+  String get homeNoLocationSubtitle =>
+      'Choose your city or use approximate location to calculate prayer times offline.';
+
+  @override
+  String get homeSelectLocationAction => 'Choose location';
+
+  @override
+  String homeNextPrayerLabel(String prayer) {
+    return 'Next: $prayer';
+  }
+
+  @override
+  String get homeTomorrowTag => 'Tomorrow';
+
+  @override
+  String get homeKerahatSectionTitle => 'Kerahat Windows';
+
+  @override
+  String get settingsPrayerSection => 'Location & Prayer Times';
+
+  @override
+  String get settingsLocation => 'Location';
+
+  @override
+  String get settingsLocationNotSet => 'Not selected';
+
+  @override
+  String get settingsLocationSourceGps => 'Approximate GPS';
+
+  @override
+  String get settingsLocationSourceManual => 'Manual selection';
+
+  @override
+  String get settingsCalculation => 'Calculation Settings';
+
+  @override
+  String get calcMethodSection => 'Calculation Method';
+
+  @override
+  String get calcMethodAuto => 'Automatic (by country)';
+
+  @override
+  String get calcMethodTurkiye => 'Türkiye (Diyanet approx.)';
+
+  @override
+  String get calcMethodMwl => 'Muslim World League';
+
+  @override
+  String get calcMethodNorthAmerica => 'North America (ISNA)';
+
+  @override
+  String get calcMethodUmmAlQura => 'Umm al-Qura (Makkah)';
+
+  @override
+  String get calcMethodEgyptian => 'Egyptian General Authority';
+
+  @override
+  String get calcMethodKarachi => 'University of Islamic Sciences, Karachi';
+
+  @override
+  String get calcMethodDubai => 'Dubai';
+
+  @override
+  String get calcMethodKuwait => 'Kuwait';
+
+  @override
+  String get calcMethodQatar => 'Qatar';
+
+  @override
+  String get calcMethodSingapore => 'Singapore';
+
+  @override
+  String get calcTurkiyeApproximateNote =>
+      'The Türkiye method approximates official Diyanet times; use minute offsets below if needed.';
+
+  @override
+  String get calcAsrSection => 'Asr Calculation';
+
+  @override
+  String get calcAsrStandard => 'Standard (Shafi\'i, Maliki, Hanbali)';
+
+  @override
+  String get calcAsrHanafi => 'Hanafi';
+
+  @override
+  String get calcAdjustmentsSection => 'Manual Adjustments (±30 min)';
+
+  @override
+  String get calcResetAdjustments => 'Reset adjustments';
+
+  @override
+  String calcMinutesShort(String minutes) {
+    return '$minutes min';
+  }
 }

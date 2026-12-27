@@ -316,6 +316,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'City data: GeoNames (CC BY 4.0)'**
   String get locationGeoNamesAttribution;
+
+  /// No description provided for @prayerFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr'**
+  String get prayerFajr;
+
+  /// No description provided for @prayerSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get prayerSunrise;
+
+  /// No description provided for @prayerDhuhr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr'**
+  String get prayerDhuhr;
+
+  /// No description provided for @prayerAsr.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr'**
+  String get prayerAsr;
+
+  /// No description provided for @prayerMaghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib'**
+  String get prayerMaghrib;
+
+  /// No description provided for @prayerIsha.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha'**
+  String get prayerIsha;
+
+  /// No description provided for @hijriMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'Muharram'**
+  String get hijriMonth1;
+
+  /// No description provided for @hijriMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'Safar'**
+  String get hijriMonth2;
+
+  /// No description provided for @hijriMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi al-Awwal'**
+  String get hijriMonth3;
+
+  /// No description provided for @hijriMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi al-Thani'**
+  String get hijriMonth4;
+
+  /// No description provided for @hijriMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Ula'**
+  String get hijriMonth5;
+
+  /// No description provided for @hijriMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Akhirah'**
+  String get hijriMonth6;
+
+  /// No description provided for @hijriMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'Rajab'**
+  String get hijriMonth7;
+
+  /// No description provided for @hijriMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'Sha\'ban'**
+  String get hijriMonth8;
+
+  /// No description provided for @hijriMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get hijriMonth9;
+
+  /// No description provided for @hijriMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'Shawwal'**
+  String get hijriMonth10;
+
+  /// No description provided for @hijriMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Qi\'dah'**
+  String get hijriMonth11;
+
+  /// No description provided for @hijriMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Hijjah'**
+  String get hijriMonth12;
+
+  /// No description provided for @homeNoLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Your Location'**
+  String get homeNoLocationTitle;
+
+  /// No description provided for @homeNoLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city or use approximate location to calculate prayer times offline.'**
+  String get homeNoLocationSubtitle;
+
+  /// No description provided for @homeSelectLocationAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose location'**
+  String get homeSelectLocationAction;
+
+  /// No description provided for @homeNextPrayerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {prayer}'**
+  String homeNextPrayerLabel(String prayer);
+
+  /// No description provided for @homeTomorrowTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get homeTomorrowTag;
+
+  /// No description provided for @homeKerahatSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kerahat Windows'**
+  String get homeKerahatSectionTitle;
+
+  /// No description provided for @settingsPrayerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Location & Prayer Times'**
+  String get settingsPrayerSection;
+
+  /// No description provided for @settingsLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get settingsLocation;
+
+  /// No description provided for @settingsLocationNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get settingsLocationNotSet;
+
+  /// No description provided for @settingsLocationSourceGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate GPS'**
+  String get settingsLocationSourceGps;
+
+  /// No description provided for @settingsLocationSourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual selection'**
+  String get settingsLocationSourceManual;
+
+  /// No description provided for @settingsCalculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation Settings'**
+  String get settingsCalculation;
+
+  /// No description provided for @calcMethodSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation Method'**
+  String get calcMethodSection;
+
+  /// No description provided for @calcMethodAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic (by country)'**
+  String get calcMethodAuto;
+
+  /// No description provided for @calcMethodTurkiye.
+  ///
+  /// In en, this message translates to:
+  /// **'Türkiye (Diyanet approx.)'**
+  String get calcMethodTurkiye;
+
+  /// No description provided for @calcMethodMwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Muslim World League'**
+  String get calcMethodMwl;
+
+  /// No description provided for @calcMethodNorthAmerica.
+  ///
+  /// In en, this message translates to:
+  /// **'North America (ISNA)'**
+  String get calcMethodNorthAmerica;
+
+  /// No description provided for @calcMethodUmmAlQura.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm al-Qura (Makkah)'**
+  String get calcMethodUmmAlQura;
+
+  /// No description provided for @calcMethodEgyptian.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian General Authority'**
+  String get calcMethodEgyptian;
+
+  /// No description provided for @calcMethodKarachi.
+  ///
+  /// In en, this message translates to:
+  /// **'University of Islamic Sciences, Karachi'**
+  String get calcMethodKarachi;
+
+  /// No description provided for @calcMethodDubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubai'**
+  String get calcMethodDubai;
+
+  /// No description provided for @calcMethodKuwait.
+  ///
+  /// In en, this message translates to:
+  /// **'Kuwait'**
+  String get calcMethodKuwait;
+
+  /// No description provided for @calcMethodQatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Qatar'**
+  String get calcMethodQatar;
+
+  /// No description provided for @calcMethodSingapore.
+  ///
+  /// In en, this message translates to:
+  /// **'Singapore'**
+  String get calcMethodSingapore;
+
+  /// No description provided for @calcTurkiyeApproximateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Türkiye method approximates official Diyanet times; use minute offsets below if needed.'**
+  String get calcTurkiyeApproximateNote;
+
+  /// No description provided for @calcAsrSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr Calculation'**
+  String get calcAsrSection;
+
+  /// No description provided for @calcAsrStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard (Shafi\'i, Maliki, Hanbali)'**
+  String get calcAsrStandard;
+
+  /// No description provided for @calcAsrHanafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi'**
+  String get calcAsrHanafi;
+
+  /// No description provided for @calcAdjustmentsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual Adjustments (±30 min)'**
+  String get calcAdjustmentsSection;
+
+  /// No description provided for @calcResetAdjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset adjustments'**
+  String get calcResetAdjustments;
+
+  /// No description provided for @calcMinutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String calcMinutesShort(String minutes);
 }
 
 class _AppLocalizationsDelegate

@@ -36,5 +36,68 @@
   "locationPermissionDeniedNotice": "Location access is unavailable. You can search and select your city manually below.",
   "locationSearchHint": "Search city or country...",
   "locationNoResults": "No matching cities found.",
-  "locationGeoNamesAttribution": "City data: GeoNames (CC BY 4.0)"
+  "locationGeoNamesAttribution": "City data: GeoNames (CC BY 4.0)",
+  "prayerFajr": "Fajr",
+  "prayerSunrise": "Sunrise",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "hijriMonth1": "Muharram",
+  "hijriMonth2": "Safar",
+  "hijriMonth3": "Rabi al-Awwal",
+  "hijriMonth4": "Rabi al-Thani",
+  "hijriMonth5": "Jumada al-Ula",
+  "hijriMonth6": "Jumada al-Akhirah",
+  "hijriMonth7": "Rajab",
+  "hijriMonth8": "Sha'ban",
+  "hijriMonth9": "Ramadan",
+  "hijriMonth10": "Shawwal",
+  "hijriMonth11": "Dhu al-Qi'dah",
+  "hijriMonth12": "Dhu al-Hijjah",
+  "homeNoLocationTitle": "Select Your Location",
+  "homeNoLocationSubtitle": "Choose your city or use approximate location to calculate prayer times offline.",
+  "homeSelectLocationAction": "Choose location",
+  "homeNextPrayerLabel": "Next: {prayer}",
+  "@homeNextPrayerLabel": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTomorrowTag": "Tomorrow",
+  "homeKerahatSectionTitle": "Kerahat Windows",
+  "settingsPrayerSection": "Location & Prayer Times",
+  "settingsLocation": "Location",
+  "settingsLocationNotSet": "Not selected",
+  "settingsLocationSourceGps": "Approximate GPS",
+  "settingsLocationSourceManual": "Manual selection",
+  "settingsCalculation": "Calculation Settings",
+  "calcMethodSection": "Calculation Method",
+  "calcMethodAuto": "Automatic (by country)",
+  "calcMethodTurkiye": "Türkiye (Diyanet approx.)",
+  "calcMethodMwl": "Muslim World League",
+  "calcMethodNorthAmerica": "North America (ISNA)",
+  "calcMethodUmmAlQura": "Umm al-Qura (Makkah)",
+  "calcMethodEgyptian": "Egyptian General Authority",
+  "calcMethodKarachi": "University of Islamic Sciences, Karachi",
+  "calcMethodDubai": "Dubai",
+  "calcMethodKuwait": "Kuwait",
+  "calcMethodQatar": "Qatar",
+  "calcMethodSingapore": "Singapore",
+  "calcTurkiyeApproximateNote": "The Türkiye method approximates official Diyanet times; use minute offsets below if needed.",
+  "calcAsrSection": "Asr Calculation",
+  "calcAsrStandard": "Standard (Shafi'i, Maliki, Hanbali)",
+  "calcAsrHanafi": "Hanafi",
+  "calcAdjustmentsSection": "Manual Adjustments (±30 min)",
+  "calcResetAdjustments": "Reset adjustments",
+  "calcMinutesShort": "{minutes} min",
+  "@calcMinutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  }
 }

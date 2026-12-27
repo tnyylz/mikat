@@ -126,4 +126,157 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get locationGeoNamesAttribution =>
       'Şehir verisi: GeoNames (CC BY 4.0)';
+
+  @override
+  String get prayerFajr => 'İmsak';
+
+  @override
+  String get prayerSunrise => 'Güneş';
+
+  @override
+  String get prayerDhuhr => 'Öğle';
+
+  @override
+  String get prayerAsr => 'İkindi';
+
+  @override
+  String get prayerMaghrib => 'Akşam';
+
+  @override
+  String get prayerIsha => 'Yatsı';
+
+  @override
+  String get hijriMonth1 => 'Muharrem';
+
+  @override
+  String get hijriMonth2 => 'Safer';
+
+  @override
+  String get hijriMonth3 => 'Rebîülevvel';
+
+  @override
+  String get hijriMonth4 => 'Rebîülâhir';
+
+  @override
+  String get hijriMonth5 => 'Cemâziyelevvel';
+
+  @override
+  String get hijriMonth6 => 'Cemâziyelâhir';
+
+  @override
+  String get hijriMonth7 => 'Recep';
+
+  @override
+  String get hijriMonth8 => 'Şaban';
+
+  @override
+  String get hijriMonth9 => 'Ramazan';
+
+  @override
+  String get hijriMonth10 => 'Şevval';
+
+  @override
+  String get hijriMonth11 => 'Zilkade';
+
+  @override
+  String get hijriMonth12 => 'Zilhicce';
+
+  @override
+  String get homeNoLocationTitle => 'Konumunuzu Seçin';
+
+  @override
+  String get homeNoLocationSubtitle =>
+      'İnternetsiz namaz vakitlerini hesaplamak için yaklaşık konumunuzu kullanın veya şehrinizi seçin.';
+
+  @override
+  String get homeSelectLocationAction => 'Konum seç';
+
+  @override
+  String homeNextPrayerLabel(String prayer) {
+    return 'Sıradaki vakit: $prayer';
+  }
+
+  @override
+  String get homeTomorrowTag => 'Yarın';
+
+  @override
+  String get homeKerahatSectionTitle => 'Kerahat Vakitleri';
+
+  @override
+  String get settingsPrayerSection => 'Konum ve Namaz Vakitleri';
+
+  @override
+  String get settingsLocation => 'Konum';
+
+  @override
+  String get settingsLocationNotSet => 'Seçilmedi';
+
+  @override
+  String get settingsLocationSourceGps => 'Yaklaşık konum';
+
+  @override
+  String get settingsLocationSourceManual => 'Elle seçildi';
+
+  @override
+  String get settingsCalculation => 'Hesaplama Ayarları';
+
+  @override
+  String get calcMethodSection => 'Hesaplama Yöntemi';
+
+  @override
+  String get calcMethodAuto => 'Otomatik (ülkeye göre)';
+
+  @override
+  String get calcMethodTurkiye => 'Türkiye (Diyanet\'e yaklaşık)';
+
+  @override
+  String get calcMethodMwl => 'Muslim World League';
+
+  @override
+  String get calcMethodNorthAmerica => 'Kuzey Amerika (ISNA)';
+
+  @override
+  String get calcMethodUmmAlQura => 'Ümmü\'l-Kurâ (Mekke)';
+
+  @override
+  String get calcMethodEgyptian => 'Mısır Genel Kurumu';
+
+  @override
+  String get calcMethodKarachi => 'Karaçi İslami İlimler Üniversitesi';
+
+  @override
+  String get calcMethodDubai => 'Dubai';
+
+  @override
+  String get calcMethodKuwait => 'Kuveyt';
+
+  @override
+  String get calcMethodQatar => 'Katar';
+
+  @override
+  String get calcMethodSingapore => 'Singapur';
+
+  @override
+  String get calcTurkiyeApproximateNote =>
+      'Türkiye yöntemi Diyanet vakitlerine yaklaşıktır; gerekirse aşağıdaki dakika düzeltmesini kullanabilirsiniz.';
+
+  @override
+  String get calcAsrSection => 'İkindi Hesabı';
+
+  @override
+  String get calcAsrStandard => 'Standart (Şâfiî, Mâlikî, Hanbelî)';
+
+  @override
+  String get calcAsrHanafi => 'Hanefî';
+
+  @override
+  String get calcAdjustmentsSection => 'Dakika Düzeltmeleri (±30 dk)';
+
+  @override
+  String get calcResetAdjustments => 'Düzeltmeleri sıfırla';
+
+  @override
+  String calcMinutesShort(String minutes) {
+    return '$minutes dk';
+  }
 }

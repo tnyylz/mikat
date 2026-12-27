@@ -3,11 +3,18 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:mikat/app/theme/app_colors.dart';
 import 'package:mikat/app/theme/app_tokens.dart';
+import 'package:mikat/core/services/location/location_controller.dart';
+import 'package:mikat/core/services/location/presentation/city_picker_screen.dart';
+import 'package:mikat/core/services/location/user_location.dart';
+import 'package:mikat/features/prayer_times/domain/prayer_calculation_settings.dart';
+import 'package:mikat/features/prayer_times/presentation/prayer_calculation_settings_screen.dart';
+import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
+import 'package:mikat/features/prayer_times/presentation/prayer_settings_controller.dart';
 import 'package:mikat/features/settings/domain/app_preferences.dart';
 import 'package:mikat/features/settings/presentation/settings_controller.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
-/// Grouped settings screen for Phase 1 (Theme and Language).
+/// Grouped settings screen (Appearance, Location, and Prayer Calculation).
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -18,6 +25,17 @@ class SettingsScreen extends ConsumerWidget {
     final themeColors = theme.extension<AppThemeColors>()!;
     final preferences = ref.watch(settingsControllerProvider);
     final controller = ref.read(settingsControllerProvider.notifier);
+    final location = ref.watch(locationControllerProvider).activeLocation;
+    final calcSettings = ref.watch(prayerSettingsControllerProvider);
+    final effectiveMethod =
+        calcSettings.effectiveMethod(countryCode: location?.countryCode);
+
+    final locationSubtitle = location == null
+        ? l10n.settingsLocationNotSet
+        : '${location.cityName} (${location.source == LocationSource.gps ? l10n.settingsLocationSourceGps : l10n.settingsLocationSourceManual})';
+    final asrLabel = calcSettings.asrJurisprudence == AsrJurisprudence.hanafi
+        ? l10n.calcAsrHanafi
+        : l10n.calcAsrStandard;
 
     return Scaffold(
       appBar: AppBar(
@@ -96,6 +114,83 @@ class SettingsScreen extends ConsumerWidget {
                     controller.setLanguagePreference(AppLanguagePreference.en),
               ),
             ],
+          ),
+          const SizedBox(height: AppTokens.spaceLg),
+          Padding(
+            padding: const EdgeInsets.only(
+              left: AppTokens.spaceXs,
+              bottom: AppTokens.spaceSm,
+            ),
+            child: Text(
+              l10n.settingsPrayerSection,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: themeColors.mutedText,
+              ),
+            ),
+          ),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppTokens.minTouchTarget,
+                  ),
+                  child: ListTile(
+                    key: const Key('settings_location_tile'),
+                    leading: Icon(
+                      Icons.location_on_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: Text(l10n.settingsLocation),
+                    subtitle: Text(
+                      locationSubtitle,
+                      style: TextStyle(color: themeColors.mutedText),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const CityPickerScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                Divider(
+                  height: 1,
+                  indent: AppTokens.spaceMd,
+                  endIndent: AppTokens.spaceMd,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppTokens.minTouchTarget,
+                  ),
+                  child: ListTile(
+                    key: const Key('settings_calculation_tile'),
+                    leading: Icon(
+                      Icons.tune_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: Text(l10n.settingsCalculation),
+                    subtitle: Text(
+                      '${localizedMethodName(effectiveMethod, l10n)} · $asrLabel',
+                      style: TextStyle(color: themeColors.mutedText),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              const PrayerCalculationSettingsScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
