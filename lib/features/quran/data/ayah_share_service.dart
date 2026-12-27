@@ -1,8 +1,6 @@
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Abstraction for sharing rendered PNG ayah cards.
@@ -14,8 +12,7 @@ abstract interface class AyahShareService {
   });
 }
 
-/// Platform implementation writing PNG bytes to temp storage and invoking
-/// `share_plus`.
+/// Platform implementation sharing PNG bytes via `share_plus`.
 class SharePlusAyahShareService implements AyahShareService {
   const SharePlusAyahShareService();
 
@@ -25,13 +22,15 @@ class SharePlusAyahShareService implements AyahShareService {
     required String fileName,
     required String shareText,
   }) async {
-    final directory = await getTemporaryDirectory();
-    final file = File('${directory.path}/$fileName');
-    await file.writeAsBytes(pngBytes, flush: true);
-
     await SharePlus.instance.share(
       ShareParams(
-        files: <XFile>[XFile(file.path)],
+        files: <XFile>[
+          XFile.fromData(
+            pngBytes,
+            name: fileName,
+            mimeType: 'image/png',
+          ),
+        ],
         text: shareText,
       ),
     );

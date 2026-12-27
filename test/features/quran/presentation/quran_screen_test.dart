@@ -86,7 +86,7 @@ void main() {
             ),
           ),
         ],
-        child: const MikatApp(),
+        child: const MikatApp(locale: Locale('tr')),
       ),
     );
     await tester.pumpAndSettle();
@@ -120,7 +120,7 @@ void main() {
           ),
           quranRepositoryProvider.overrideWithValue(repo),
         ],
-        child: const MikatApp(),
+        child: const MikatApp(locale: Locale('tr')),
       ),
     );
     await tester.pumpAndSettle();
@@ -166,5 +166,68 @@ void main() {
 
     expect(find.byKey(const Key('quran_continue_card')), findsOneWidget);
     expect(find.byKey(const Key('quran_bookmark_card')), findsOneWidget);
+  });
+
+  testWidgets('QuranSurahScreen auto-scrolls to saved lastRead ayah', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      QuranRepository.preferencesKey: jsonEncode({
+        'arabicFontSize': 24.0,
+        'showTranslation': true,
+        'lastRead': {'surahNumber': 2, 'ayahNumber': 25},
+      }),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final storage = PreferencesStorage(prefs);
+
+    final ayahs = [
+      for (var i = 1; i <= 30; i++) {'number': i, 'text': 'TEST VERİSİ AR $i'},
+    ];
+    final fakeAssets = <String, String>{
+      QuranRepository.arabicAssetPath: jsonEncode([
+        {
+          'number': 2,
+          'nameArabic': 'TEST VERİSİ',
+          'nameTr': 'TEST VERİSİ SURE 2',
+          'nameEn': 'TEST DATA SURAH 2',
+          'ayahs': ayahs,
+        },
+      ]),
+      QuranRepository.turkishAssetPath: jsonEncode([
+        {
+          'number': 2,
+          'nameTr': 'TEST VERİSİ SURE 2',
+          'ayahs': [
+            for (var i = 1; i <= 30; i++)
+              {'number': i, 'text': 'TEST VERİSİ TR $i'},
+          ],
+        },
+      ]),
+      QuranRepository.englishAssetPath: '[]',
+    };
+
+    final repo = QuranRepository(
+      storage: storage,
+      assetLoader: (path) async => fakeAssets[path] ?? '[]',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          preferencesStorageProvider.overrideWithValue(storage),
+          quranRepositoryProvider.overrideWithValue(repo),
+        ],
+        child: const MikatApp(locale: Locale('tr')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text("Kur'an"));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quran_surah_tile_2')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('quran_ayah_card_25')), findsOneWidget);
   });
 }
