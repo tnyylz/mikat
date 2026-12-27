@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mikat/app/app.dart';
 import 'package:mikat/core/services/storage/preferences_storage.dart';
+import 'package:mikat/features/quran/domain/quran_models.dart';
+import 'package:mikat/features/quran/presentation/quran_controller.dart';
 import 'package:mikat/features/settings/data/settings_repository.dart';
 
 void main() {
@@ -21,6 +23,17 @@ void main() {
         overrides: [
           preferencesStorageProvider.overrideWithValue(
             PreferencesStorage(prefs),
+          ),
+          quranSummariesProvider.overrideWith(
+            (ref) async => const [
+              QuranSurahSummary(
+                number: 1,
+                nameArabic: 'الفاتحة',
+                nameTr: 'Fatiha',
+                nameEn: 'Al-Fatihah',
+                ayahCount: 7,
+              ),
+            ],
           ),
         ],
         child: const MikatApp(),
@@ -41,7 +54,7 @@ void main() {
 
     await tester.tap(find.text('Quran'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quran_empty_state')), findsOneWidget);
+    expect(find.text('Al-Fatihah'), findsOneWidget);
 
     await tester.tap(find.text('Tools'));
     await tester.pumpAndSettle();
@@ -68,6 +81,17 @@ void main() {
         overrides: [
           preferencesStorageProvider.overrideWithValue(
             PreferencesStorage(prefs),
+          ),
+          quranSummariesProvider.overrideWith(
+            (ref) async => const [
+              QuranSurahSummary(
+                number: 1,
+                nameArabic: 'الفاتحة',
+                nameTr: 'Fatiha',
+                nameEn: 'Al-Fatihah',
+                ayahCount: 7,
+              ),
+            ],
           ),
         ],
         child: const MikatApp(),
@@ -118,6 +142,17 @@ void main() {
           preferencesStorageProvider.overrideWithValue(
             PreferencesStorage(prefs),
           ),
+          quranSummariesProvider.overrideWith(
+            (ref) async => const [
+              QuranSurahSummary(
+                number: 1,
+                nameArabic: 'الفاتحة',
+                nameTr: 'Fatiha',
+                nameEn: 'Al-Fatihah',
+                ayahCount: 7,
+              ),
+            ],
+          ),
         ],
         child: const MikatApp(),
       ),
@@ -148,6 +183,17 @@ void main() {
         overrides: [
           preferencesStorageProvider.overrideWithValue(
             PreferencesStorage(prefs),
+          ),
+          quranSummariesProvider.overrideWith(
+            (ref) async => const [
+              QuranSurahSummary(
+                number: 1,
+                nameArabic: 'الفاتحة',
+                nameTr: 'Fatiha',
+                nameEn: 'Al-Fatihah',
+                ayahCount: 7,
+              ),
+            ],
           ),
         ],
         child: const MikatApp(),

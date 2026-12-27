@@ -9,8 +9,8 @@ import 'package:mikat/features/quran/data/quran_repository.dart';
 import 'package:mikat/features/quran/domain/quran_preferences.dart';
 
 void main() {
-  group('Bundled Quran assets (unpopulated state)', () {
-    test('bundled JSON files are valid empty arrays until verified data is added',
+  group('Bundled Quran assets (Tanzil verbatim + TR/EN)', () {
+    test('bundled JSON files load all 114 surahs and 6236 ayahs verbatim',
         () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
@@ -20,8 +20,15 @@ void main() {
         assetLoader: (path) async => File(path).readAsStringSync(),
       );
 
-      final summaries = await repo.loadSurahSummaries();
-      expect(summaries, isEmpty);
+      final surahs = await repo.loadAllSurahs();
+      expect(surahs, hasLength(114));
+      final totalAyahs =
+          surahs.fold<int>(0, (sum, s) => sum + s.ayahs.length);
+      expect(totalAyahs, 6236);
+      expect(surahs.first.summary.number, 1);
+      expect(surahs.first.ayahs, hasLength(7));
+      expect(surahs.first.ayahs.first.turkishTranslation, isNotEmpty);
+      expect(surahs.first.ayahs.first.englishTranslation, isNotEmpty);
     });
   });
 

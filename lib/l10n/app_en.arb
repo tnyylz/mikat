@@ -251,7 +251,7 @@
   "sourcesPrayerCalcTitle": "Prayer Calculation & Calendar",
   "sourcesPrayerCalcBody": "Prayer times are computed on-device using adhan_dart, with Hijri conversion and timezone support from open-source Dart packages.",
   "sourcesQuranNoticeTitle": "Quran & Religious Texts",
-  "sourcesQuranNoticeBody": "Verified Arabic text (Tanzil) and translations (Pickthall / original Elmalılı) will be attributed here in full once data verification is completed before release.",
+  "sourcesQuranNoticeBody": "Arabic Quran text: Tanzil Quran Text (v1.1, Copyright (C) 2007-2026 Tanzil Project, CC BY 3.0, https://tanzil.net — used verbatim). Turkish translation: Elmalılı Hamdi Yazır (Tanzil). English translation: Marmaduke Pickthall (1930, Tanzil).",
   "sourcesContactTitle": "Contact",
   "sourcesContactBody": "Developer support contact details will be published on the Google Play store listing prior to release.",
   "sourcesViewOpenSourceLicenses": "View Open-Source Licenses"

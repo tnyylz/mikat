@@ -12,6 +12,8 @@ import 'package:mikat/core/services/storage/preferences_storage.dart';
 import 'package:mikat/features/dhikr/presentation/dhikr_screen.dart';
 import 'package:mikat/features/home/presentation/home_screen.dart';
 import 'package:mikat/features/qibla/presentation/qibla_screen.dart';
+import 'package:mikat/features/quran/domain/quran_models.dart';
+import 'package:mikat/features/quran/presentation/quran_controller.dart';
 import 'package:mikat/features/quran/presentation/quran_screen.dart';
 import 'package:mikat/features/settings/data/settings_repository.dart';
 import 'package:mikat/features/settings/presentation/privacy_policy_screen.dart';
@@ -80,6 +82,9 @@ void main() {
           ),
           adConsentServiceProvider.overrideWithValue(fakeConsent),
           adsEnabledProvider.overrideWithValue(false),
+          quranSummariesProvider.overrideWith(
+            (ref) async => const <QuranSurahSummary>[],
+          ),
         ],
         child: const MikatApp(),
       ),

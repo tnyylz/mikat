@@ -251,7 +251,7 @@
   "sourcesPrayerCalcTitle": "Vakit Hesabı ve Takvim",
   "sourcesPrayerCalcBody": "Namaz vakitleri cihazda adhan_dart ile hesaplanır; hicri tarih dönüşümü ve zaman dilimi desteği açık kaynak Dart paketleriyle sağlanır.",
   "sourcesQuranNoticeTitle": "Kur'an ve Dini Metinler",
-  "sourcesQuranNoticeBody": "Kur'an Arapça metni (Tanzil) ve mealler (Elmalılı özgün / Pickthall) yayın öncesi kaynak ve lisans doğrulaması tamamlandığında burada eksiksiz atıfla yer alacaktır.",
+  "sourcesQuranNoticeBody": "Kur'an Arapça metni: Tanzil Quran Text (v1.1, Copyright (C) 2007-2026 Tanzil Project, CC BY 3.0, https://tanzil.net — metin değiştirilmeden kullanılmıştır). Türkçe meal: Elmalılı Hamdi Yazır (Tanzil). İngilizce meal: Marmaduke Pickthall (1930, Tanzil).",
   "sourcesContactTitle": "İletişim",
   "sourcesContactBody": "Geri bildirim ve destek için Google Play mağaza sayfasındaki geliştirici iletişim e-postası yayın öncesi eklenecektir.",
   "sourcesViewOpenSourceLicenses": "Açık Kaynak Lisanslarını Gör"

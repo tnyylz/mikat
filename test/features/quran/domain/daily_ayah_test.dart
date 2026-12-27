@@ -6,15 +6,15 @@ import 'package:mikat/features/quran/data/daily_ayah_repository.dart';
 import 'package:mikat/features/quran/domain/daily_ayah.dart';
 
 void main() {
-  test('bundled daily_ayahs.json is empty until verified data is added',
+  test('bundled daily_ayahs.json loads >= 100 verified Tanzil verses',
       () async {
     final repo = DailyAyahRepository(
       assetLoader: (path) async => File(path).readAsStringSync(),
     );
     final items = await repo.loadAll();
 
-    expect(items, isEmpty);
-    expect(selectDailyAyah(items, DateTime(2026, 4, 15)), isNull);
+    expect(items.length, greaterThanOrEqualTo(100));
+    expect(selectDailyAyah(items, DateTime(2026, 4, 15)), isNotNull);
   });
 
   test('selectDailyAyah rotates sequentially by date with synthetic test data',

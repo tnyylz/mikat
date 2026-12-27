@@ -587,7 +587,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sourcesQuranNoticeBody =>
-      'Kur\'an Arapça metni (Tanzil) ve mealler (Elmalılı özgün / Pickthall) yayın öncesi kaynak ve lisans doğrulaması tamamlandığında burada eksiksiz atıfla yer alacaktır.';
+      'Kur\'an Arapça metni: Tanzil Quran Text (v1.1, Copyright (C) 2007-2026 Tanzil Project, CC BY 3.0, https://tanzil.net — metin değiştirilmeden kullanılmıştır). Türkçe meal: Elmalılı Hamdi Yazır (Tanzil). İngilizce meal: Marmaduke Pickthall (1930, Tanzil).';
 
   @override
   String get sourcesContactTitle => 'İletişim';

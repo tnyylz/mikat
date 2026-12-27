@@ -51,3 +51,6 @@ app.*.map.json
 android/key.properties
 *.jks
 *.keystore
+
+# Raw source Quran text files (converted into assets/data/*.json)
+raw_quran/

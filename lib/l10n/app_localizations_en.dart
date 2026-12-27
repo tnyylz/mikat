@@ -586,7 +586,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcesQuranNoticeBody =>
-      'Verified Arabic text (Tanzil) and translations (Pickthall / original Elmalılı) will be attributed here in full once data verification is completed before release.';
+      'Arabic Quran text: Tanzil Quran Text (v1.1, Copyright (C) 2007-2026 Tanzil Project, CC BY 3.0, https://tanzil.net — used verbatim). Turkish translation: Elmalılı Hamdi Yazır (Tanzil). English translation: Marmaduke Pickthall (1930, Tanzil).';
 
   @override
   String get sourcesContactTitle => 'Contact';
