@@ -68,4 +68,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statePermissionRequiredTitle => 'Permission required';
+
+  @override
+  String get stateGrantPermission => 'Grant permission';
+
+  @override
+  String get homePlaceholderSubtitle =>
+      'Prayer times and daily verse will appear here.';
+
+  @override
+  String get qiblaPlaceholderSubtitle =>
+      'Qibla compass and bearing will appear here.';
+
+  @override
+  String get quranPlaceholderSubtitle =>
+      'Surah list and reading view will appear here.';
+
+  @override
+  String get toolsPlaceholderSubtitle =>
+      'Offline tools for daily worship and travel.';
+
+  @override
+  String get toolsDhikr => 'Dhikr Counter';
+
+  @override
+  String get toolsMonthlySchedule => 'Monthly Schedule';
+
+  @override
+  String get toolsHolyDays => 'Holy Days';
+
+  @override
+  String get toolsTravel => 'Travel';
 }

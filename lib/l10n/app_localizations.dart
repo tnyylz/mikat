@@ -214,6 +214,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permission required'**
   String get statePermissionRequiredTitle;
+
+  /// No description provided for @stateGrantPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant permission'**
+  String get stateGrantPermission;
+
+  /// No description provided for @homePlaceholderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times and daily verse will appear here.'**
+  String get homePlaceholderSubtitle;
+
+  /// No description provided for @qiblaPlaceholderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla compass and bearing will appear here.'**
+  String get qiblaPlaceholderSubtitle;
+
+  /// No description provided for @quranPlaceholderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah list and reading view will appear here.'**
+  String get quranPlaceholderSubtitle;
+
+  /// No description provided for @toolsPlaceholderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline tools for daily worship and travel.'**
+  String get toolsPlaceholderSubtitle;
+
+  /// No description provided for @toolsDhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr Counter'**
+  String get toolsDhikr;
+
+  /// No description provided for @toolsMonthlySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Schedule'**
+  String get toolsMonthlySchedule;
+
+  /// No description provided for @toolsHolyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy Days'**
+  String get toolsHolyDays;
+
+  /// No description provided for @toolsTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get toolsTravel;
 }
 
 class _AppLocalizationsDelegate

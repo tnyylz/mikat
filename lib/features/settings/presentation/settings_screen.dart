@@ -1,0 +1,187 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:mikat/app/theme/app_colors.dart';
+import 'package:mikat/app/theme/app_tokens.dart';
+import 'package:mikat/features/settings/domain/app_preferences.dart';
+import 'package:mikat/features/settings/presentation/settings_controller.dart';
+import 'package:mikat/l10n/app_localizations.dart';
+
+/// Grouped settings screen for Phase 1 (Theme and Language).
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final themeColors = theme.extension<AppThemeColors>()!;
+    final preferences = ref.watch(settingsControllerProvider);
+    final controller = ref.read(settingsControllerProvider.notifier);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.navSettings),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(AppTokens.spaceMd),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(
+              left: AppTokens.spaceXs,
+              bottom: AppTokens.spaceSm,
+            ),
+            child: Text(
+              l10n.settingsAppearanceSection,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: themeColors.mutedText,
+              ),
+            ),
+          ),
+          _PreferenceGroupCard(
+            title: l10n.settingsTheme,
+            children: [
+              _OptionTile(
+                key: const Key('theme_option_system'),
+                label: l10n.settingsThemeSystem,
+                selected:
+                    preferences.themePreference == AppThemePreference.system,
+                onTap: () =>
+                    controller.setThemePreference(AppThemePreference.system),
+              ),
+              _OptionTile(
+                key: const Key('theme_option_light'),
+                label: l10n.settingsThemeLight,
+                selected:
+                    preferences.themePreference == AppThemePreference.light,
+                onTap: () =>
+                    controller.setThemePreference(AppThemePreference.light),
+              ),
+              _OptionTile(
+                key: const Key('theme_option_dark'),
+                label: l10n.settingsThemeDark,
+                selected:
+                    preferences.themePreference == AppThemePreference.dark,
+                onTap: () =>
+                    controller.setThemePreference(AppThemePreference.dark),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppTokens.spaceMd),
+          _PreferenceGroupCard(
+            title: l10n.settingsLanguage,
+            children: [
+              _OptionTile(
+                key: const Key('language_option_system'),
+                label: l10n.settingsLanguageSystem,
+                selected: preferences.languagePreference ==
+                    AppLanguagePreference.system,
+                onTap: () => controller
+                    .setLanguagePreference(AppLanguagePreference.system),
+              ),
+              _OptionTile(
+                key: const Key('language_option_tr'),
+                label: l10n.settingsLanguageTurkish,
+                selected:
+                    preferences.languagePreference == AppLanguagePreference.tr,
+                onTap: () =>
+                    controller.setLanguagePreference(AppLanguagePreference.tr),
+              ),
+              _OptionTile(
+                key: const Key('language_option_en'),
+                label: l10n.settingsLanguageEnglish,
+                selected:
+                    preferences.languagePreference == AppLanguagePreference.en,
+                onTap: () =>
+                    controller.setLanguagePreference(AppLanguagePreference.en),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PreferenceGroupCard extends StatelessWidget {
+  const _PreferenceGroupCard({
+    required this.title,
+    required this.children,
+  });
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final themeColors = theme.extension<AppThemeColors>()!;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.spaceMd,
+              AppTokens.spaceMd,
+              AppTokens.spaceMd,
+              AppTokens.spaceSm,
+            ),
+            child: Text(
+              title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onSurface,
+              ),
+            ),
+          ),
+          Divider(
+            height: 1,
+            color: themeColors.accentOrnament.withValues(alpha: 0.3),
+          ),
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0)
+              Divider(
+                height: 1,
+                indent: AppTokens.spaceMd,
+                endIndent: AppTokens.spaceMd,
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+              ),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _OptionTile extends StatelessWidget {
+  const _OptionTile({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AppTokens.minTouchTarget),
+      child: ListTile(
+        title: Text(label),
+        trailing: selected
+            ? Icon(Icons.check, color: colorScheme.primary)
+            : null,
+        selected: selected,
+        onTap: onTap,
+      ),
+    );
+  }
+}

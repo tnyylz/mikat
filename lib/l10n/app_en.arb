@@ -19,5 +19,14 @@
   "stateErrorTitle": "Something went wrong",
   "stateRetry": "Retry",
   "stateEmptyTitle": "Nothing to show yet",
-  "statePermissionRequiredTitle": "Permission required"
+  "statePermissionRequiredTitle": "Permission required",
+  "stateGrantPermission": "Grant permission",
+  "homePlaceholderSubtitle": "Prayer times and daily verse will appear here.",
+  "qiblaPlaceholderSubtitle": "Qibla compass and bearing will appear here.",
+  "quranPlaceholderSubtitle": "Surah list and reading view will appear here.",
+  "toolsPlaceholderSubtitle": "Offline tools for daily worship and travel.",
+  "toolsDhikr": "Dhikr Counter",
+  "toolsMonthlySchedule": "Monthly Schedule",
+  "toolsHolyDays": "Holy Days",
+  "toolsTravel": "Travel"
 }

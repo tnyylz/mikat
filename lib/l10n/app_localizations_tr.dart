@@ -68,4 +68,35 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statePermissionRequiredTitle => 'İzin gerekiyor';
+
+  @override
+  String get stateGrantPermission => 'İzin ver';
+
+  @override
+  String get homePlaceholderSubtitle =>
+      'Namaz vakitleri ve günün ayeti burada yer alacak.';
+
+  @override
+  String get qiblaPlaceholderSubtitle =>
+      'Kıble pusulası ve açısı burada yer alacak.';
+
+  @override
+  String get quranPlaceholderSubtitle =>
+      'Sure listesi ve okuma ekranı burada yer alacak.';
+
+  @override
+  String get toolsPlaceholderSubtitle =>
+      'Günlük ibadet ve yolculuk için internetsiz araçlar.';
+
+  @override
+  String get toolsDhikr => 'Zikirmatik';
+
+  @override
+  String get toolsMonthlySchedule => 'Aylık çizelge';
+
+  @override
+  String get toolsHolyDays => 'Dini günler';
+
+  @override
+  String get toolsTravel => 'Yolculuk';
 }

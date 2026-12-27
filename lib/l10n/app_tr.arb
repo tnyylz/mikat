@@ -19,5 +19,14 @@
   "stateErrorTitle": "Bir hata oluştu",
   "stateRetry": "Tekrar dene",
   "stateEmptyTitle": "Henüz gösterilecek içerik yok",
-  "statePermissionRequiredTitle": "İzin gerekiyor"
+  "statePermissionRequiredTitle": "İzin gerekiyor",
+  "stateGrantPermission": "İzin ver",
+  "homePlaceholderSubtitle": "Namaz vakitleri ve günün ayeti burada yer alacak.",
+  "qiblaPlaceholderSubtitle": "Kıble pusulası ve açısı burada yer alacak.",
+  "quranPlaceholderSubtitle": "Sure listesi ve okuma ekranı burada yer alacak.",
+  "toolsPlaceholderSubtitle": "Günlük ibadet ve yolculuk için internetsiz araçlar.",
+  "toolsDhikr": "Zikirmatik",
+  "toolsMonthlySchedule": "Aylık çizelge",
+  "toolsHolyDays": "Dini günler",
+  "toolsTravel": "Yolculuk"
 }
