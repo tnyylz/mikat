@@ -453,4 +453,61 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commonCancel => 'İptal';
+
+  @override
+  String get holyDaysEmptyTitle => 'Dini günler henüz eklenmedi';
+
+  @override
+  String get holyDaysEmptySubtitle =>
+      'Doğrulanmış Diyanet dini gün tarihleri henüz uygulamaya eklenmedi.';
+
+  @override
+  String get travelEmptyTitle => 'Yolculuk içeriği henüz eklenmedi';
+
+  @override
+  String get travelEmptySubtitle =>
+      'Doğrulanmış yolculuk duaları ve seferilik bilgileri henüz eklenmedi.';
+
+  @override
+  String get travelDuasSection => 'Yolculuk Duaları';
+
+  @override
+  String get travelSeferilikSection => 'Seferilik Bilgisi';
+
+  @override
+  String get ramadanModeTitle => 'Ramazan Modu';
+
+  @override
+  String get ramadanModeAuto => 'Otomatik';
+
+  @override
+  String get ramadanModeOn => 'Açık';
+
+  @override
+  String get ramadanModeOff => 'Kapalı';
+
+  @override
+  String get ramadanIftarLabel => 'İftara kalan süre';
+
+  @override
+  String get ramadanSuhoorLabel => 'Sahurun bitişine';
+
+  @override
+  String get notifRamadanToggle => 'İftar ve sahur hatırlatması';
+
+  @override
+  String get notifRamadanSuhoorTitle => 'Sahur Hatırlatması';
+
+  @override
+  String notifRamadanSuhoorBody(String city) {
+    return '$city için İmsak vaktine 30 dk kaldı.';
+  }
+
+  @override
+  String get notifRamadanIftarTitle => 'İftar Vakti';
+
+  @override
+  String notifRamadanIftarBody(Object city) {
+    return '$city için Akşam vakti girdi.';
+  }
 }

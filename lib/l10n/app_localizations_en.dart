@@ -452,4 +452,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonCancel => 'Cancel';
+
+  @override
+  String get holyDaysEmptyTitle => 'Holy days not added yet';
+
+  @override
+  String get holyDaysEmptySubtitle =>
+      'Verified Diyanet holy day dates have not been bundled yet.';
+
+  @override
+  String get travelEmptyTitle => 'Travel content not added yet';
+
+  @override
+  String get travelEmptySubtitle =>
+      'Verified travel duas and seferilik notes have not been bundled yet.';
+
+  @override
+  String get travelDuasSection => 'Travel Duas';
+
+  @override
+  String get travelSeferilikSection => 'Seferilik Notes';
+
+  @override
+  String get ramadanModeTitle => 'Ramadan Mode';
+
+  @override
+  String get ramadanModeAuto => 'Auto';
+
+  @override
+  String get ramadanModeOn => 'On';
+
+  @override
+  String get ramadanModeOff => 'Off';
+
+  @override
+  String get ramadanIftarLabel => 'Time to Iftar';
+
+  @override
+  String get ramadanSuhoorLabel => 'Time to Suhoor end';
+
+  @override
+  String get notifRamadanToggle => 'Iftar and Suhoor reminders';
+
+  @override
+  String get notifRamadanSuhoorTitle => 'Suhoor Reminder';
+
+  @override
+  String notifRamadanSuhoorBody(String city) {
+    return '30 min until Fajr in $city.';
+  }
+
+  @override
+  String get notifRamadanIftarTitle => 'Iftar Time';
+
+  @override
+  String notifRamadanIftarBody(Object city) {
+    return 'Maghrib has entered in $city.';
+  }
 }

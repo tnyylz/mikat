@@ -65,6 +65,13 @@ class NotificationController extends Notifier<NotificationSettings> {
     await rescheduleFromCurrentState();
   }
 
+  Future<void> setRamadanRemindersEnabled(bool enabled) async {
+    final updated = state.withRamadanRemindersEnabled(enabled);
+    state = updated;
+    await ref.read(notificationRepositoryProvider).saveSettings(updated);
+    await rescheduleFromCurrentState();
+  }
+
   Future<NotificationPermissionState> requestPermissionsAndRefresh() async {
     final status =
         await ref.read(localNotificationServiceProvider).requestPermissions();
@@ -87,6 +94,7 @@ class NotificationController extends Notifier<NotificationSettings> {
     }
 
     final calcSettings = ref.read(prayerSettingsControllerProvider);
+    final appPrefs = ref.read(settingsControllerProvider);
     final calculator = ref.read(prayerTimeCalculatorProvider);
     final now = ref.read(clockProvider)();
     final items = buildSevenDayNotificationPlan(
@@ -95,6 +103,8 @@ class NotificationController extends Notifier<NotificationSettings> {
       calculationSettings: calcSettings,
       notificationSettings: state,
       nowInstant: now,
+      ramadanMode: appPrefs.ramadanModePreference,
+      hijriOffsetDays: appPrefs.hijriOffsetDays,
     );
 
     final l10n = _resolveActiveLocalizations();
@@ -106,6 +116,18 @@ class NotificationController extends Notifier<NotificationSettings> {
           return (
             title: l10n.notifFridayTitle,
             body: l10n.notifFridayBody,
+          );
+        }
+        if (item.payloadType == NotificationPayloadType.ramadanSuhoor) {
+          return (
+            title: l10n.notifRamadanSuhoorTitle,
+            body: l10n.notifRamadanSuhoorBody(location.cityName),
+          );
+        }
+        if (item.payloadType == NotificationPayloadType.ramadanIftar) {
+          return (
+            title: l10n.notifRamadanIftarTitle,
+            body: l10n.notifRamadanIftarBody(location.cityName),
           );
         }
         final prayerLabel = localizedPrayerName(item.prayer!, l10n);

@@ -5,12 +5,16 @@ import 'package:mikat/features/prayer_times/data/prayer_time_calculator.dart';
 import 'package:mikat/features/prayer_times/data/timezone_initializer.dart';
 import 'package:mikat/features/prayer_times/domain/prayer_calculation_settings.dart';
 import 'package:mikat/features/prayer_times/domain/prayer_name.dart';
+import 'package:mikat/features/prayer_times/domain/ramadan_mode.dart';
+import 'package:mikat/features/settings/domain/app_preferences.dart';
 
 import 'notification_settings.dart';
 
 enum NotificationPayloadType {
   prayer,
   fridayKahf,
+  ramadanSuhoor,
+  ramadanIftar,
 }
 
 /// Deterministic scheduled notification item ready for platform scheduling.
@@ -24,6 +28,8 @@ class ScheduledNotificationItem {
   });
 
   static const String fridayKahfPayload = 'friday_kahf';
+  static const String ramadanSuhoorPayload = 'ramadan_suhoor';
+  static const String ramadanIftarPayload = 'ramadan_iftar';
 
   final int id;
   final tz.TZDateTime scheduledAt;
@@ -35,6 +41,10 @@ class ScheduledNotificationItem {
     switch (payloadType) {
       case NotificationPayloadType.fridayKahf:
         return fridayKahfPayload;
+      case NotificationPayloadType.ramadanSuhoor:
+        return ramadanSuhoorPayload;
+      case NotificationPayloadType.ramadanIftar:
+        return ramadanIftarPayload;
       case NotificationPayloadType.prayer:
         return 'prayer:${prayer!.name}';
     }
@@ -49,6 +59,8 @@ List<ScheduledNotificationItem> buildSevenDayNotificationPlan({
   required NotificationSettings notificationSettings,
   required DateTime nowInstant,
   int daysAhead = 7,
+  RamadanModePreference ramadanMode = RamadanModePreference.auto,
+  int hijriOffsetDays = 0,
 }) {
   final tzLocation = TimezoneInitializer.resolveLocation(location.timeZoneId);
   final nowInCity = tz.TZDateTime.from(nowInstant.toUtc(), tzLocation);
@@ -107,6 +119,34 @@ List<ScheduledNotificationItem> buildSevenDayNotificationPlan({
             payloadType: NotificationPayloadType.fridayKahf,
             offsetMinutes:
                 notificationSettings.fridayReminder.minutesBeforeDhuhr,
+          ),
+        );
+      }
+    }
+
+    if (notificationSettings.ramadanRemindersEnabled &&
+        isRamadanModeActive(
+          preference: ramadanMode,
+          localDate: targetDate,
+          hijriOffsetDays: hijriOffsetDays,
+        )) {
+      final suhoorAt = dailyTimes.fajr.subtract(const Duration(minutes: 30));
+      if (suhoorAt.isAfter(nowInCity)) {
+        items.add(
+          ScheduledNotificationItem(
+            id: (dayOffset * 10) + 7,
+            scheduledAt: suhoorAt,
+            payloadType: NotificationPayloadType.ramadanSuhoor,
+            offsetMinutes: 30,
+          ),
+        );
+      }
+      if (dailyTimes.maghrib.isAfter(nowInCity)) {
+        items.add(
+          ScheduledNotificationItem(
+            id: (dayOffset * 10) + 8,
+            scheduledAt: dailyTimes.maghrib,
+            payloadType: NotificationPayloadType.ramadanIftar,
           ),
         );
       }

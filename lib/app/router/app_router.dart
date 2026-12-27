@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:mikat/features/calendar/presentation/holy_days_screen.dart';
 import 'package:mikat/features/calendar/presentation/monthly_schedule_screen.dart';
 import 'package:mikat/features/dhikr/presentation/dhikr_screen.dart';
 import 'package:mikat/features/home/presentation/home_screen.dart';
@@ -10,6 +11,7 @@ import 'package:mikat/features/quran/presentation/quran_screen.dart';
 import 'package:mikat/features/quran/presentation/quran_surah_screen.dart';
 import 'package:mikat/features/settings/presentation/settings_screen.dart';
 import 'package:mikat/features/tools/presentation/tools_screen.dart';
+import 'package:mikat/features/travel/presentation/travel_screen.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
 /// Top-level route paths for the 5-tab application shell.
@@ -20,6 +22,8 @@ abstract final class AppRoutes {
   static const String tools = '/tools';
   static const String toolsDhikr = '/tools/dhikr';
   static const String toolsSchedule = '/tools/schedule';
+  static const String toolsHolyDays = '/tools/holy-days';
+  static const String toolsTravel = '/tools/travel';
   static const String settings = '/settings';
 
   static String quranSurah(int surahNumber) => '$quran/surah/$surahNumber';
@@ -84,6 +88,14 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
                   GoRoute(
                     path: 'schedule',
                     builder: (context, state) => const MonthlyScheduleScreen(),
+                  ),
+                  GoRoute(
+                    path: 'holy-days',
+                    builder: (context, state) => const HolyDaysScreen(),
+                  ),
+                  GoRoute(
+                    path: 'travel',
+                    builder: (context, state) => const TravelScreen(),
                   ),
                 ],
               ),

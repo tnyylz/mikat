@@ -87,11 +87,12 @@ class FridayReminderSettings {
   int get hashCode => Object.hash(enabled, minutesBeforeDhuhr);
 }
 
-/// Complete notification preferences (`PROJE.md` Sections 2.3 and 2.12).
+/// Complete notification preferences (`PROJE.md` Sections 2.3, 2.11, and 2.12).
 class NotificationSettings {
   NotificationSettings({
     Map<PrayerName, PrayerNotificationRule>? rules,
     this.fridayReminder = const FridayReminderSettings(),
+    this.ramadanRemindersEnabled = true,
   }) : rules = Map<PrayerName, PrayerNotificationRule>.unmodifiable(
           rules ?? defaultRules(),
         );
@@ -138,6 +139,8 @@ class NotificationSettings {
       final fridayMinutes =
           (fridayJson?['minutesBeforeDhuhr'] as num?)?.toInt() ??
               FridayReminderSettings.defaultMinutesBeforeDhuhr;
+      final ramadanRemindersEnabled =
+          (map['ramadanRemindersEnabled'] as bool?) ?? true;
 
       return NotificationSettings(
         rules: parsedRules,
@@ -145,6 +148,7 @@ class NotificationSettings {
           enabled: fridayEnabled,
           minutesBeforeDhuhr: fridayMinutes.clamp(15, 180),
         ),
+        ramadanRemindersEnabled: ramadanRemindersEnabled,
       );
     } on FormatException {
       return NotificationSettings();
@@ -155,6 +159,7 @@ class NotificationSettings {
 
   final Map<PrayerName, PrayerNotificationRule> rules;
   final FridayReminderSettings fridayReminder;
+  final bool ramadanRemindersEnabled;
 
   PrayerNotificationRule ruleFor(PrayerName prayer) {
     return rules[prayer] ??
@@ -170,6 +175,7 @@ class NotificationSettings {
     return NotificationSettings(
       rules: updated,
       fridayReminder: fridayReminder,
+      ramadanRemindersEnabled: ramadanRemindersEnabled,
     );
   }
 
@@ -177,6 +183,15 @@ class NotificationSettings {
     return NotificationSettings(
       rules: rules,
       fridayReminder: reminder,
+      ramadanRemindersEnabled: ramadanRemindersEnabled,
+    );
+  }
+
+  NotificationSettings withRamadanRemindersEnabled(bool enabled) {
+    return NotificationSettings(
+      rules: rules,
+      fridayReminder: fridayReminder,
+      ramadanRemindersEnabled: enabled,
     );
   }
 
@@ -193,6 +208,7 @@ class NotificationSettings {
         'enabled': fridayReminder.enabled,
         'minutesBeforeDhuhr': fridayReminder.minutesBeforeDhuhr,
       },
+      'ramadanRemindersEnabled': ramadanRemindersEnabled,
     });
   }
 }

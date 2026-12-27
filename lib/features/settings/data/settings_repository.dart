@@ -10,6 +10,7 @@ class SettingsRepository {
   static const String themeKey = 'settings.theme_mode';
   static const String languageKey = 'settings.language';
   static const String hijriOffsetKey = 'settings.hijri_offset_days';
+  static const String ramadanModeKey = 'settings.ramadan_mode';
 
   final PreferencesStorage _storage;
 
@@ -17,6 +18,7 @@ class SettingsRepository {
     final themeRaw = _storage.getString(themeKey);
     final languageRaw = _storage.getString(languageKey);
     final hijriRaw = int.tryParse(_storage.getString(hijriOffsetKey) ?? '');
+    final ramadanRaw = _storage.getString(ramadanModeKey);
 
     return AppPreferences(
       themePreference: AppThemePreference.fromStorage(themeRaw),
@@ -25,6 +27,7 @@ class SettingsRepository {
         AppPreferences.minHijriOffsetDays,
         AppPreferences.maxHijriOffsetDays,
       ),
+      ramadanModePreference: RamadanModePreference.fromStorage(ramadanRaw),
     );
   }
 
@@ -42,6 +45,12 @@ class SettingsRepository {
       AppPreferences.maxHijriOffsetDays,
     );
     await _storage.setString(hijriOffsetKey, clamped.toString());
+  }
+
+  Future<void> saveRamadanModePreference(
+    RamadanModePreference preference,
+  ) async {
+    await _storage.setString(ramadanModeKey, preference.name);
   }
 }
 

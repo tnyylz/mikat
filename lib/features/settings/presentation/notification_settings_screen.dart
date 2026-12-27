@@ -172,6 +172,22 @@ class NotificationSettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: AppTokens.spaceLg),
+          _SectionTitle(label: l10n.ramadanModeTitle),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: AppTokens.minTouchTarget,
+              ),
+              child: SwitchListTile(
+                key: const Key('ramadan_reminders_switch'),
+                title: Text(l10n.notifRamadanToggle),
+                value: settings.ramadanRemindersEnabled,
+                onChanged: controller.setRamadanRemindersEnabled,
+              ),
+            ),
+          ),
         ],
       ),
     );

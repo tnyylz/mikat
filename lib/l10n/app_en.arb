@@ -204,5 +204,29 @@
   "dhikrResetAction": "Reset",
   "dhikrResetDialogTitle": "Reset counter?",
   "dhikrResetDialogBody": "Your current dhikr count will be set back to zero.",
-  "commonCancel": "Cancel"
+  "commonCancel": "Cancel",
+  "holyDaysEmptyTitle": "Holy days not added yet",
+  "holyDaysEmptySubtitle": "Verified Diyanet holy day dates have not been bundled yet.",
+  "travelEmptyTitle": "Travel content not added yet",
+  "travelEmptySubtitle": "Verified travel duas and seferilik notes have not been bundled yet.",
+  "travelDuasSection": "Travel Duas",
+  "travelSeferilikSection": "Seferilik Notes",
+  "ramadanModeTitle": "Ramadan Mode",
+  "ramadanModeAuto": "Auto",
+  "ramadanModeOn": "On",
+  "ramadanModeOff": "Off",
+  "ramadanIftarLabel": "Time to Iftar",
+  "ramadanSuhoorLabel": "Time to Suhoor end",
+  "notifRamadanToggle": "Iftar and Suhoor reminders",
+  "notifRamadanSuhoorTitle": "Suhoor Reminder",
+  "notifRamadanSuhoorBody": "30 min until Fajr in {city}.",
+  "@notifRamadanSuhoorBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRamadanIftarTitle": "Iftar Time",
+  "notifRamadanIftarBody": "Maghrib has entered in {city}."
 }

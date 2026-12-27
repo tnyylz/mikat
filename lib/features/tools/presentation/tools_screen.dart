@@ -38,13 +38,13 @@ class ToolsScreen extends StatelessWidget {
         key: const Key('tool_card_holy_days'),
         icon: Icons.event_outlined,
         label: l10n.toolsHolyDays,
-        onTap: null,
+        onTap: () => context.go(AppRoutes.toolsHolyDays),
       ),
       (
         key: const Key('tool_card_travel'),
         icon: Icons.luggage_outlined,
         label: l10n.toolsTravel,
-        onTap: null,
+        onTap: () => context.go(AppRoutes.toolsTravel),
       ),
     ];
 

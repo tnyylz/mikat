@@ -255,6 +255,57 @@ class SettingsScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+                Divider(
+                  height: 1,
+                  indent: AppTokens.spaceMd,
+                  endIndent: AppTokens.spaceMd,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(AppTokens.spaceMd),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        l10n.ramadanModeTitle,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: AppTokens.spaceSm),
+                      Wrap(
+                        spacing: AppTokens.spaceSm,
+                        children: [
+                          ChoiceChip(
+                            key: const Key('ramadan_mode_auto'),
+                            label: Text(l10n.ramadanModeAuto),
+                            selected: preferences.ramadanModePreference ==
+                                RamadanModePreference.auto,
+                            onSelected: (_) => controller
+                                .setRamadanModePreference(
+                                    RamadanModePreference.auto),
+                          ),
+                          ChoiceChip(
+                            key: const Key('ramadan_mode_on'),
+                            label: Text(l10n.ramadanModeOn),
+                            selected: preferences.ramadanModePreference ==
+                                RamadanModePreference.on,
+                            onSelected: (_) => controller
+                                .setRamadanModePreference(
+                                    RamadanModePreference.on),
+                          ),
+                          ChoiceChip(
+                            key: const Key('ramadan_mode_off'),
+                            label: Text(l10n.ramadanModeOff),
+                            selected: preferences.ramadanModePreference ==
+                                RamadanModePreference.off,
+                            onSelected: (_) => controller
+                                .setRamadanModePreference(
+                                    RamadanModePreference.off),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

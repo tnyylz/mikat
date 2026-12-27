@@ -204,5 +204,29 @@
   "dhikrResetAction": "Sıfırla",
   "dhikrResetDialogTitle": "Sayaç sıfırlansın mı?",
   "dhikrResetDialogBody": "Mevcut zikir sayacınız sıfıra indirilecek.",
-  "commonCancel": "İptal"
+  "commonCancel": "İptal",
+  "holyDaysEmptyTitle": "Dini günler henüz eklenmedi",
+  "holyDaysEmptySubtitle": "Doğrulanmış Diyanet dini gün tarihleri henüz uygulamaya eklenmedi.",
+  "travelEmptyTitle": "Yolculuk içeriği henüz eklenmedi",
+  "travelEmptySubtitle": "Doğrulanmış yolculuk duaları ve seferilik bilgileri henüz eklenmedi.",
+  "travelDuasSection": "Yolculuk Duaları",
+  "travelSeferilikSection": "Seferilik Bilgisi",
+  "ramadanModeTitle": "Ramazan Modu",
+  "ramadanModeAuto": "Otomatik",
+  "ramadanModeOn": "Açık",
+  "ramadanModeOff": "Kapalı",
+  "ramadanIftarLabel": "İftara kalan süre",
+  "ramadanSuhoorLabel": "Sahurun bitişine",
+  "notifRamadanToggle": "İftar ve sahur hatırlatması",
+  "notifRamadanSuhoorTitle": "Sahur Hatırlatması",
+  "notifRamadanSuhoorBody": "{city} için İmsak vaktine 30 dk kaldı.",
+  "@notifRamadanSuhoorBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRamadanIftarTitle": "İftar Vakti",
+  "notifRamadanIftarBody": "{city} için Akşam vakti girdi."
 }

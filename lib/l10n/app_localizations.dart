@@ -910,6 +910,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get commonCancel;
+
+  /// No description provided for @holyDaysEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy days not added yet'**
+  String get holyDaysEmptyTitle;
+
+  /// No description provided for @holyDaysEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Diyanet holy day dates have not been bundled yet.'**
+  String get holyDaysEmptySubtitle;
+
+  /// No description provided for @travelEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel content not added yet'**
+  String get travelEmptyTitle;
+
+  /// No description provided for @travelEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified travel duas and seferilik notes have not been bundled yet.'**
+  String get travelEmptySubtitle;
+
+  /// No description provided for @travelDuasSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Duas'**
+  String get travelDuasSection;
+
+  /// No description provided for @travelSeferilikSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Seferilik Notes'**
+  String get travelSeferilikSection;
+
+  /// No description provided for @ramadanModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan Mode'**
+  String get ramadanModeTitle;
+
+  /// No description provided for @ramadanModeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get ramadanModeAuto;
+
+  /// No description provided for @ramadanModeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get ramadanModeOn;
+
+  /// No description provided for @ramadanModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get ramadanModeOff;
+
+  /// No description provided for @ramadanIftarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to Iftar'**
+  String get ramadanIftarLabel;
+
+  /// No description provided for @ramadanSuhoorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to Suhoor end'**
+  String get ramadanSuhoorLabel;
+
+  /// No description provided for @notifRamadanToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar and Suhoor reminders'**
+  String get notifRamadanToggle;
+
+  /// No description provided for @notifRamadanSuhoorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor Reminder'**
+  String get notifRamadanSuhoorTitle;
+
+  /// No description provided for @notifRamadanSuhoorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'30 min until Fajr in {city}.'**
+  String notifRamadanSuhoorBody(String city);
+
+  /// No description provided for @notifRamadanIftarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar Time'**
+  String get notifRamadanIftarTitle;
+
+  /// No description provided for @notifRamadanIftarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib has entered in {city}.'**
+  String notifRamadanIftarBody(Object city);
 }
 
 class _AppLocalizationsDelegate

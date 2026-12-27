@@ -9,6 +9,7 @@ import 'package:mikat/core/services/location/location_controller.dart';
 import 'package:mikat/core/services/location/presentation/city_picker_screen.dart';
 import 'package:mikat/core/utils/date_formatters.dart';
 import 'package:mikat/features/prayer_times/domain/prayer_name.dart';
+import 'package:mikat/features/prayer_times/domain/ramadan_mode.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_settings_controller.dart';
 import 'package:mikat/features/quran/data/daily_ayah_repository.dart';
@@ -142,12 +143,41 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       snapshot.nowInCity,
       localeCode: localeCode,
     );
-    final hijriOffsetDays = ref.watch(settingsControllerProvider).hijriOffsetDays;
+    final appPrefs = ref.watch(settingsControllerProvider);
+    final hijriOffsetDays = appPrefs.hijriOffsetDays;
     final hijriDate = AppDateFormatters.formatHijriDate(
       snapshot.nowInCity,
       l10n: l10n,
       hijriOffsetDays: hijriOffsetDays,
     );
+    final ramadanActive = isRamadanModeActive(
+      preference: appPrefs.ramadanModePreference,
+      localDate: snapshot.nowInCity,
+      hijriOffsetDays: hijriOffsetDays,
+    );
+    RamadanCountdownInfo? ramadanCountdown;
+    if (ramadanActive) {
+      final tomorrowDate = DateTime.utc(
+        snapshot.nowInCity.year,
+        snapshot.nowInCity.month,
+        snapshot.nowInCity.day + 1,
+      );
+      final tomorrowTimes = calculator.calculateForDate(
+        latitude: location.latitude,
+        longitude: location.longitude,
+        timeZoneId: location.timeZoneId,
+        countryCode: location.countryCode,
+        year: tomorrowDate.year,
+        month: tomorrowDate.month,
+        day: tomorrowDate.day,
+        settings: settings,
+      );
+      ramadanCountdown = resolveRamadanCountdown(
+        now: snapshot.nowInCity,
+        today: snapshot.todayTimes,
+        tomorrow: tomorrowTimes,
+      );
+    }
     final nextPrayerName = localizedPrayerName(snapshot.nextPrayer.prayer, l10n);
     final dailyAyahList = ref.watch(dailyAyahListProvider).value;
     final dailyAyah = dailyAyahList == null
@@ -292,6 +322,62 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
           const SizedBox(height: AppTokens.spaceMd),
+          if (ramadanCountdown != null) ...[
+            Card(
+              key: const Key('home_ramadan_card'),
+              shape: RoundedRectangleBorder(
+                borderRadius: AppTokens.cardBorderRadius,
+                side: BorderSide(color: themeColors.accentOrnament),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(AppTokens.spaceMd),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.nights_stay_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: AppTokens.spaceSm),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            ramadanCountdown.event == RamadanTargetEvent.iftar
+                                ? l10n.ramadanIftarLabel
+                                : l10n.ramadanSuhoorLabel,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                          Text(
+                            AppDateFormatters.formatTime24(
+                              ramadanCountdown.targetTime,
+                            ),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: themeColors.mutedText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      AppDateFormatters.formatCountdown(
+                        ramadanCountdown.remaining,
+                      ),
+                      key: const Key('home_ramadan_countdown'),
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w600,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: AppTokens.spaceMd),
+          ],
           for (var i = 0; i < PrayerName.values.length; i++) ...[
             if (i > 0) const SizedBox(height: AppTokens.spaceSm),
             _PrayerRowCard(

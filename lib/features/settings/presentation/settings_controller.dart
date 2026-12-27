@@ -28,6 +28,15 @@ class SettingsController extends Notifier<AppPreferences> {
     state = state.copyWith(hijriOffsetDays: clamped);
     await ref.read(settingsRepositoryProvider).saveHijriOffsetDays(clamped);
   }
+
+  Future<void> setRamadanModePreference(
+    RamadanModePreference preference,
+  ) async {
+    state = state.copyWith(ramadanModePreference: preference);
+    await ref
+        .read(settingsRepositoryProvider)
+        .saveRamadanModePreference(preference);
+  }
 }
 
 final settingsControllerProvider =

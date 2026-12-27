@@ -50,6 +50,20 @@ enum AppLanguagePreference {
   }
 }
 
+/// User-selected Ramadan mode behavior (`auto` follows the Hijri calendar).
+enum RamadanModePreference {
+  auto,
+  on,
+  off;
+
+  static RamadanModePreference fromStorage(String? raw) {
+    for (final value in RamadanModePreference.values) {
+      if (value.name == raw) return value;
+    }
+    return RamadanModePreference.auto;
+  }
+}
+
 /// Persisted user appearance, language, and calendar preferences.
 @immutable
 class AppPreferences {
@@ -57,6 +71,7 @@ class AppPreferences {
     this.themePreference = AppThemePreference.system,
     this.languagePreference = AppLanguagePreference.system,
     this.hijriOffsetDays = 0,
+    this.ramadanModePreference = RamadanModePreference.auto,
   });
 
   static const int minHijriOffsetDays = -2;
@@ -65,17 +80,21 @@ class AppPreferences {
   final AppThemePreference themePreference;
   final AppLanguagePreference languagePreference;
   final int hijriOffsetDays;
+  final RamadanModePreference ramadanModePreference;
 
   AppPreferences copyWith({
     AppThemePreference? themePreference,
     AppLanguagePreference? languagePreference,
     int? hijriOffsetDays,
+    RamadanModePreference? ramadanModePreference,
   }) {
     return AppPreferences(
       themePreference: themePreference ?? this.themePreference,
       languagePreference: languagePreference ?? this.languagePreference,
       hijriOffsetDays: (hijriOffsetDays ?? this.hijriOffsetDays)
           .clamp(minHijriOffsetDays, maxHijriOffsetDays),
+      ramadanModePreference:
+          ramadanModePreference ?? this.ramadanModePreference,
     );
   }
 
@@ -85,10 +104,15 @@ class AppPreferences {
         (other is AppPreferences &&
             other.themePreference == themePreference &&
             other.languagePreference == languagePreference &&
-            other.hijriOffsetDays == hijriOffsetDays);
+            other.hijriOffsetDays == hijriOffsetDays &&
+            other.ramadanModePreference == ramadanModePreference);
   }
 
   @override
-  int get hashCode =>
-      Object.hash(themePreference, languagePreference, hijriOffsetDays);
+  int get hashCode => Object.hash(
+        themePreference,
+        languagePreference,
+        hijriOffsetDays,
+        ramadanModePreference,
+      );
 }
