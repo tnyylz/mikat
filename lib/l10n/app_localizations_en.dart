@@ -99,4 +99,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolsTravel => 'Travel';
+
+  @override
+  String get locationPickerTitle => 'Select Location';
+
+  @override
+  String get locationRationaleTitle => 'Approximate Location';
+
+  @override
+  String get locationRationaleBody =>
+      'Your approximate location is used only on your device to find your nearest city and calculate prayer times and Qibla direction. It is never tracked in the background or sent to any server.';
+
+  @override
+  String get locationUseGpsButton => 'Use approximate location';
+
+  @override
+  String get locationPermissionDeniedNotice =>
+      'Location access is unavailable. You can search and select your city manually below.';
+
+  @override
+  String get locationSearchHint => 'Search city or country...';
+
+  @override
+  String get locationNoResults => 'No matching cities found.';
+
+  @override
+  String get locationGeoNamesAttribution => 'City data: GeoNames (CC BY 4.0)';
 }

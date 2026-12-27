@@ -28,5 +28,13 @@
   "toolsDhikr": "Zikirmatik",
   "toolsMonthlySchedule": "Aylık çizelge",
   "toolsHolyDays": "Dini günler",
-  "toolsTravel": "Yolculuk"
+  "toolsTravel": "Yolculuk",
+  "locationPickerTitle": "Konum Seçimi",
+  "locationRationaleTitle": "Yaklaşık Konum",
+  "locationRationaleBody": "Yaklaşık konumunuz yalnızca cihazınızda en yakın şehri bulmak, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır. Arka planda takip edilmez ve hiçbir sunucuya gönderilmez.",
+  "locationUseGpsButton": "Yaklaşık konumu kullan",
+  "locationPermissionDeniedNotice": "Konum erişimi kullanılamıyor. Şehrinizi aşağıdan arayarak elle seçebilirsiniz.",
+  "locationSearchHint": "Şehir veya ülke ara...",
+  "locationNoResults": "Eşleşen şehir bulunamadı.",
+  "locationGeoNamesAttribution": "Şehir verisi: GeoNames (CC BY 4.0)"
 }

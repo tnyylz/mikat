@@ -1,0 +1,22 @@
+GeoNames City Data Attribution and License
+========================================
+
+The offline city catalog bundled in `assets/data/cities.json` (city name,
+country, country code, latitude, longitude, and IANA timezone identifier)
+is derived from the GeoNames geographical database:
+
+  Source:  https://www.geonames.org/
+  Dump:    cities15000.zip & countryInfo.txt
+           (https://download.geonames.org/export/dump/)
+  License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+           https://creativecommons.org/licenses/by/4.0/
+
+Filter applied:
+- All Turkish entries from cities15000 (country code TR)
+- All national capitals (feature code PPLC)
+- First-order administrative centers with population >= 30,000 (PPLA)
+- Populated places with population >= 50,000
+- Coordinates rounded to 5 decimal places (~1.1 m precision)
+
+Attribution is displayed in the app's location picker screen and will be
+included in Settings -> Sources & Licenses.

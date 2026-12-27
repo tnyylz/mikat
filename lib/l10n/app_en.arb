@@ -28,5 +28,13 @@
   "toolsDhikr": "Dhikr Counter",
   "toolsMonthlySchedule": "Monthly Schedule",
   "toolsHolyDays": "Holy Days",
-  "toolsTravel": "Travel"
+  "toolsTravel": "Travel",
+  "locationPickerTitle": "Select Location",
+  "locationRationaleTitle": "Approximate Location",
+  "locationRationaleBody": "Your approximate location is used only on your device to find your nearest city and calculate prayer times and Qibla direction. It is never tracked in the background or sent to any server.",
+  "locationUseGpsButton": "Use approximate location",
+  "locationPermissionDeniedNotice": "Location access is unavailable. You can search and select your city manually below.",
+  "locationSearchHint": "Search city or country...",
+  "locationNoResults": "No matching cities found.",
+  "locationGeoNamesAttribution": "City data: GeoNames (CC BY 4.0)"
 }

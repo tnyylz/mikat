@@ -268,6 +268,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Travel'**
   String get toolsTravel;
+
+  /// No description provided for @locationPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Location'**
+  String get locationPickerTitle;
+
+  /// No description provided for @locationRationaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate Location'**
+  String get locationRationaleTitle;
+
+  /// No description provided for @locationRationaleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your approximate location is used only on your device to find your nearest city and calculate prayer times and Qibla direction. It is never tracked in the background or sent to any server.'**
+  String get locationRationaleBody;
+
+  /// No description provided for @locationUseGpsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Use approximate location'**
+  String get locationUseGpsButton;
+
+  /// No description provided for @locationPermissionDeniedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is unavailable. You can search and select your city manually below.'**
+  String get locationPermissionDeniedNotice;
+
+  /// No description provided for @locationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search city or country...'**
+  String get locationSearchHint;
+
+  /// No description provided for @locationNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching cities found.'**
+  String get locationNoResults;
+
+  /// No description provided for @locationGeoNamesAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'City data: GeoNames (CC BY 4.0)'**
+  String get locationGeoNamesAttribution;
 }
 
 class _AppLocalizationsDelegate
