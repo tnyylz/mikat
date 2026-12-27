@@ -1,0 +1,71 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appTitle => 'Mîkat';
+
+  @override
+  String get navHome => 'Ana Sayfa';
+
+  @override
+  String get navQibla => 'Kıble';
+
+  @override
+  String get navQuran => 'Kur\'an';
+
+  @override
+  String get navTools => 'Araçlar';
+
+  @override
+  String get navSettings => 'Ayarlar';
+
+  @override
+  String get settingsAppearanceSection => 'Görünüm';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get settingsThemeSystem => 'Sistem';
+
+  @override
+  String get settingsThemeLight => 'Açık';
+
+  @override
+  String get settingsThemeDark => 'Koyu';
+
+  @override
+  String get settingsLanguage => 'Dil';
+
+  @override
+  String get settingsLanguageSystem => 'Cihaz dili';
+
+  @override
+  String get settingsLanguageTurkish => 'Türkçe';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get stateLoading => 'Yükleniyor...';
+
+  @override
+  String get stateErrorTitle => 'Bir hata oluştu';
+
+  @override
+  String get stateRetry => 'Tekrar dene';
+
+  @override
+  String get stateEmptyTitle => 'Henüz gösterilecek içerik yok';
+
+  @override
+  String get statePermissionRequiredTitle => 'İzin gerekiyor';
+}

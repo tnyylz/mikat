@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appTitle": "Mîkat",
+  "navHome": "Home",
+  "navQibla": "Qibla",
+  "navQuran": "Quran",
+  "navTools": "Tools",
+  "navSettings": "Settings",
+  "settingsAppearanceSection": "Appearance",
+  "settingsTheme": "Theme",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "Device default",
+  "settingsLanguageTurkish": "Türkçe",
+  "settingsLanguageEnglish": "English",
+  "stateLoading": "Loading...",
+  "stateErrorTitle": "Something went wrong",
+  "stateRetry": "Retry",
+  "stateEmptyTitle": "Nothing to show yet",
+  "statePermissionRequiredTitle": "Permission required"
+}

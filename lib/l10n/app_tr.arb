@@ -1,0 +1,23 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Mîkat",
+  "navHome": "Ana Sayfa",
+  "navQibla": "Kıble",
+  "navQuran": "Kur'an",
+  "navTools": "Araçlar",
+  "navSettings": "Ayarlar",
+  "settingsAppearanceSection": "Görünüm",
+  "settingsTheme": "Tema",
+  "settingsThemeSystem": "Sistem",
+  "settingsThemeLight": "Açık",
+  "settingsThemeDark": "Koyu",
+  "settingsLanguage": "Dil",
+  "settingsLanguageSystem": "Cihaz dili",
+  "settingsLanguageTurkish": "Türkçe",
+  "settingsLanguageEnglish": "English",
+  "stateLoading": "Yükleniyor...",
+  "stateErrorTitle": "Bir hata oluştu",
+  "stateRetry": "Tekrar dene",
+  "stateEmptyTitle": "Henüz gösterilecek içerik yok",
+  "statePermissionRequiredTitle": "İzin gerekiyor"
+}
