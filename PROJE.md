@@ -161,6 +161,9 @@ Her faz bitince telefonda çalışan bir şey olmalı. Kabul koşulu sağlanmada
 
 İmzalama anahtarı depoya konmaz, güvenli bir yerde yedeklenir. Play'in güncel hedef API seviyesi yayın öncesi kontrol edilir. Test kullanıcıları Faz 5'te bulunmaya başlanır.
 
+### Yayın öncesi kontrol listesi
+- Kerahat süreleri Diyanet kaynağından doğrulanacak (doğrulanana kadar ayar dosyasında `null` ve arayüzde kapalı tutulur).
+
 ## 9. Proje yönetimi ve Git
 - GitHub Projects sütunları: Backlog → Yapılacak → Yapılıyor → Test → Bitti. Her faz bir Milestone, her iş bir Issue.
 - Aynı anda en fazla 2 iş "Yapılıyor"da.
