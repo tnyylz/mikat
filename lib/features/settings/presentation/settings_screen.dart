@@ -11,6 +11,7 @@ import 'package:mikat/features/prayer_times/presentation/prayer_calculation_sett
 import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_settings_controller.dart';
 import 'package:mikat/features/settings/domain/app_preferences.dart';
+import 'package:mikat/features/settings/presentation/notification_settings_screen.dart';
 import 'package:mikat/features/settings/presentation/settings_controller.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
@@ -184,6 +185,37 @@ class SettingsScreen extends ConsumerWidget {
                         MaterialPageRoute<void>(
                           builder: (_) =>
                               const PrayerCalculationSettingsScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                Divider(
+                  height: 1,
+                  indent: AppTokens.spaceMd,
+                  endIndent: AppTokens.spaceMd,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppTokens.minTouchTarget,
+                  ),
+                  child: ListTile(
+                    key: const Key('settings_notifications_tile'),
+                    leading: Icon(
+                      Icons.notifications_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: Text(l10n.settingsNotifications),
+                    subtitle: Text(
+                      l10n.settingsNotificationsSubtitle,
+                      style: TextStyle(color: themeColors.mutedText),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const NotificationSettingsScreen(),
                         ),
                       );
                     },

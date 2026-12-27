@@ -306,4 +306,79 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get qiblaNorthShort => 'K';
+
+  @override
+  String get settingsNotifications => 'Bildirimler';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      '7 günlük plan ve Cuma hatırlatması';
+
+  @override
+  String get notifPermissionsTitle => 'Bildirim İzinleri';
+
+  @override
+  String get notifPermissionNotificationsDenied =>
+      'Bildirim izni kapalı. İzin verilmedikçe vakit bildirimleri görünmez.';
+
+  @override
+  String get notifPermissionExactDenied =>
+      'Tam zamanlı alarm izni kapalı. Pil tasarrufu nedeniyle bildirimler birkaç dakika gecikebilir.';
+
+  @override
+  String get notifPermissionAllGranted =>
+      '7 günlük bildirim planlaması için bildirim ve tam zamanlı alarm izinleri açık.';
+
+  @override
+  String get notifRequestPermissionsButton => 'Bildirim ve alarm izni ver';
+
+  @override
+  String get notifPrayersSection => 'Vakit Bildirimleri';
+
+  @override
+  String get notifOffsetOnTime => 'Vaktinde';
+
+  @override
+  String get notifOffset15Min => '15 dk önce';
+
+  @override
+  String get notifOffset30Min => '30 dk önce';
+
+  @override
+  String get notifFridaySection => 'Cuma Hatırlatması';
+
+  @override
+  String get notifFridayToggle => 'Cuma hatırlatması (Kehf suresi)';
+
+  @override
+  String notifFridayMinutesBefore(String minutes) {
+    return 'Öğle\'den $minutes dk önce';
+  }
+
+  @override
+  String notifPrayerOnTimeTitle(String prayer) {
+    return '$prayer vakti';
+  }
+
+  @override
+  String notifPrayerOnTimeBody(String city) {
+    return '$city için namaz vakti girdi.';
+  }
+
+  @override
+  String notifPrayerBeforeTitle(String prayer, String minutes) {
+    return '$prayer vaktine $minutes dk';
+  }
+
+  @override
+  String notifPrayerBeforeBody(String city) {
+    return '$city için yaklaşan vakit hatırlatması.';
+  }
+
+  @override
+  String get notifFridayTitle => 'Cuma Hatırlatması';
+
+  @override
+  String get notifFridayBody =>
+      'Kur\'an bölümünü (Kehf suresi) açmak için dokunun.';
 }

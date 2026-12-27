@@ -48,6 +48,7 @@ dependencies:
   hijri: ^3.0.1
   compassx: ^1.0.1
   geomag: ^0.3.0
+  flutter_local_notifications: ^23.2.0
 
 dev_dependencies:
   flutter_test:

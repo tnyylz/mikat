@@ -107,5 +107,63 @@
   "qiblaCalibrationWarning": "Low compass accuracy. Calibrate by moving your phone in a figure-8.",
   "qiblaNoSensorTitle": "Compass sensor unavailable",
   "qiblaNoSensorSubtitle": "Showing Qibla angle from True North only.",
-  "qiblaNorthShort": "N"
+  "qiblaNorthShort": "N",
+  "settingsNotifications": "Notifications",
+  "settingsNotificationsSubtitle": "7-day schedule & Friday reminder",
+  "notifPermissionsTitle": "Notification Permissions",
+  "notifPermissionNotificationsDenied": "Notification permission is off. Prayer alerts will not appear until you grant permission.",
+  "notifPermissionExactDenied": "Exact alarm permission is off. Notifications may arrive a few minutes late under battery optimization.",
+  "notifPermissionAllGranted": "Notifications and exact alarms are enabled for 7-day scheduling.",
+  "notifRequestPermissionsButton": "Allow notifications & exact alarms",
+  "notifPrayersSection": "Prayer Notifications",
+  "notifOffsetOnTime": "On time",
+  "notifOffset15Min": "15 min before",
+  "notifOffset30Min": "30 min before",
+  "notifFridaySection": "Friday Reminder",
+  "notifFridayToggle": "Friday reminder (Surah Al-Kahf)",
+  "notifFridayMinutesBefore": "{minutes} min before Dhuhr",
+  "@notifFridayMinutesBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerOnTimeTitle": "{prayer} time",
+  "@notifPrayerOnTimeTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerOnTimeBody": "It is time for prayer in {city}.",
+  "@notifPrayerOnTimeBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerBeforeTitle": "{prayer} in {minutes} min",
+  "@notifPrayerBeforeTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerBeforeBody": "Upcoming prayer time in {city}.",
+  "@notifPrayerBeforeBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notifFridayTitle": "Friday Reminder",
+  "notifFridayBody": "Tap to open the Quran (Surah Al-Kahf)."
 }

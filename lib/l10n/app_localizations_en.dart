@@ -305,4 +305,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qiblaNorthShort => 'N';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      '7-day schedule & Friday reminder';
+
+  @override
+  String get notifPermissionsTitle => 'Notification Permissions';
+
+  @override
+  String get notifPermissionNotificationsDenied =>
+      'Notification permission is off. Prayer alerts will not appear until you grant permission.';
+
+  @override
+  String get notifPermissionExactDenied =>
+      'Exact alarm permission is off. Notifications may arrive a few minutes late under battery optimization.';
+
+  @override
+  String get notifPermissionAllGranted =>
+      'Notifications and exact alarms are enabled for 7-day scheduling.';
+
+  @override
+  String get notifRequestPermissionsButton =>
+      'Allow notifications & exact alarms';
+
+  @override
+  String get notifPrayersSection => 'Prayer Notifications';
+
+  @override
+  String get notifOffsetOnTime => 'On time';
+
+  @override
+  String get notifOffset15Min => '15 min before';
+
+  @override
+  String get notifOffset30Min => '30 min before';
+
+  @override
+  String get notifFridaySection => 'Friday Reminder';
+
+  @override
+  String get notifFridayToggle => 'Friday reminder (Surah Al-Kahf)';
+
+  @override
+  String notifFridayMinutesBefore(String minutes) {
+    return '$minutes min before Dhuhr';
+  }
+
+  @override
+  String notifPrayerOnTimeTitle(String prayer) {
+    return '$prayer time';
+  }
+
+  @override
+  String notifPrayerOnTimeBody(String city) {
+    return 'It is time for prayer in $city.';
+  }
+
+  @override
+  String notifPrayerBeforeTitle(String prayer, String minutes) {
+    return '$prayer in $minutes min';
+  }
+
+  @override
+  String notifPrayerBeforeBody(String city) {
+    return 'Upcoming prayer time in $city.';
+  }
+
+  @override
+  String get notifFridayTitle => 'Friday Reminder';
+
+  @override
+  String get notifFridayBody => 'Tap to open the Quran (Surah Al-Kahf).';
 }

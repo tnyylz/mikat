@@ -107,5 +107,63 @@
   "qiblaCalibrationWarning": "Pusula doğruluğu düşük. Telefonu 8 çizerek kalibre edin.",
   "qiblaNoSensorTitle": "Pusula sensörü bulunamadı",
   "qiblaNoSensorSubtitle": "Yalnızca gerçek kuzeye göre kıble açısı gösteriliyor.",
-  "qiblaNorthShort": "K"
+  "qiblaNorthShort": "K",
+  "settingsNotifications": "Bildirimler",
+  "settingsNotificationsSubtitle": "7 günlük plan ve Cuma hatırlatması",
+  "notifPermissionsTitle": "Bildirim İzinleri",
+  "notifPermissionNotificationsDenied": "Bildirim izni kapalı. İzin verilmedikçe vakit bildirimleri görünmez.",
+  "notifPermissionExactDenied": "Tam zamanlı alarm izni kapalı. Pil tasarrufu nedeniyle bildirimler birkaç dakika gecikebilir.",
+  "notifPermissionAllGranted": "7 günlük bildirim planlaması için bildirim ve tam zamanlı alarm izinleri açık.",
+  "notifRequestPermissionsButton": "Bildirim ve alarm izni ver",
+  "notifPrayersSection": "Vakit Bildirimleri",
+  "notifOffsetOnTime": "Vaktinde",
+  "notifOffset15Min": "15 dk önce",
+  "notifOffset30Min": "30 dk önce",
+  "notifFridaySection": "Cuma Hatırlatması",
+  "notifFridayToggle": "Cuma hatırlatması (Kehf suresi)",
+  "notifFridayMinutesBefore": "Öğle'den {minutes} dk önce",
+  "@notifFridayMinutesBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerOnTimeTitle": "{prayer} vakti",
+  "@notifPrayerOnTimeTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerOnTimeBody": "{city} için namaz vakti girdi.",
+  "@notifPrayerOnTimeBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerBeforeTitle": "{prayer} vaktine {minutes} dk",
+  "@notifPrayerBeforeTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerBeforeBody": "{city} için yaklaşan vakit hatırlatması.",
+  "@notifPrayerBeforeBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notifFridayTitle": "Cuma Hatırlatması",
+  "notifFridayBody": "Kur'an bölümünü (Kehf suresi) açmak için dokunun."
 }

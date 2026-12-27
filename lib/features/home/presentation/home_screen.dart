@@ -30,10 +30,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        ref.read(locationControllerProvider.notifier).refreshOnAppOpen();
-      }
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await ref.read(locationControllerProvider.notifier).refreshOnAppOpen();
     });
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) {

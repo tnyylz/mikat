@@ -658,6 +658,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'N'**
   String get qiblaNorthShort;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day schedule & Friday reminder'**
+  String get settingsNotificationsSubtitle;
+
+  /// No description provided for @notifPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Permissions'**
+  String get notifPermissionsTitle;
+
+  /// No description provided for @notifPermissionNotificationsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification permission is off. Prayer alerts will not appear until you grant permission.'**
+  String get notifPermissionNotificationsDenied;
+
+  /// No description provided for @notifPermissionExactDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarm permission is off. Notifications may arrive a few minutes late under battery optimization.'**
+  String get notifPermissionExactDenied;
+
+  /// No description provided for @notifPermissionAllGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications and exact alarms are enabled for 7-day scheduling.'**
+  String get notifPermissionAllGranted;
+
+  /// No description provided for @notifRequestPermissionsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications & exact alarms'**
+  String get notifRequestPermissionsButton;
+
+  /// No description provided for @notifPrayersSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Notifications'**
+  String get notifPrayersSection;
+
+  /// No description provided for @notifOffsetOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get notifOffsetOnTime;
+
+  /// No description provided for @notifOffset15Min.
+  ///
+  /// In en, this message translates to:
+  /// **'15 min before'**
+  String get notifOffset15Min;
+
+  /// No description provided for @notifOffset30Min.
+  ///
+  /// In en, this message translates to:
+  /// **'30 min before'**
+  String get notifOffset30Min;
+
+  /// No description provided for @notifFridaySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday Reminder'**
+  String get notifFridaySection;
+
+  /// No description provided for @notifFridayToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday reminder (Surah Al-Kahf)'**
+  String get notifFridayToggle;
+
+  /// No description provided for @notifFridayMinutesBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min before Dhuhr'**
+  String notifFridayMinutesBefore(String minutes);
+
+  /// No description provided for @notifPrayerOnTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} time'**
+  String notifPrayerOnTimeTitle(String prayer);
+
+  /// No description provided for @notifPrayerOnTimeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is time for prayer in {city}.'**
+  String notifPrayerOnTimeBody(String city);
+
+  /// No description provided for @notifPrayerBeforeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} in {minutes} min'**
+  String notifPrayerBeforeTitle(String prayer, String minutes);
+
+  /// No description provided for @notifPrayerBeforeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming prayer time in {city}.'**
+  String notifPrayerBeforeBody(String city);
+
+  /// No description provided for @notifFridayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday Reminder'**
+  String get notifFridayTitle;
+
+  /// No description provided for @notifFridayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open the Quran (Surah Al-Kahf).'**
+  String get notifFridayBody;
 }
 
 class _AppLocalizationsDelegate
