@@ -868,6 +868,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mîkat'**
   String get shareAyahSignature;
+
+  /// No description provided for @settingsHijriAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri date adjustment (days)'**
+  String get settingsHijriAdjustment;
+
+  /// No description provided for @dhikrTargetFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get dhikrTargetFree;
+
+  /// No description provided for @dhikrVibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get dhikrVibration;
+
+  /// No description provided for @dhikrResetAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get dhikrResetAction;
+
+  /// No description provided for @dhikrResetDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset counter?'**
+  String get dhikrResetDialogTitle;
+
+  /// No description provided for @dhikrResetDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current dhikr count will be set back to zero.'**
+  String get dhikrResetDialogBody;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
 }
 
 class _AppLocalizationsDelegate

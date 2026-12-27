@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:mikat/features/calendar/presentation/monthly_schedule_screen.dart';
+import 'package:mikat/features/dhikr/presentation/dhikr_screen.dart';
 import 'package:mikat/features/home/presentation/home_screen.dart';
 import 'package:mikat/features/qibla/presentation/qibla_screen.dart';
 import 'package:mikat/features/quran/presentation/quran_screen.dart';
@@ -16,6 +18,8 @@ abstract final class AppRoutes {
   static const String qibla = '/qibla';
   static const String quran = '/quran';
   static const String tools = '/tools';
+  static const String toolsDhikr = '/tools/dhikr';
+  static const String toolsSchedule = '/tools/schedule';
   static const String settings = '/settings';
 
   static String quranSurah(int surahNumber) => '$quran/surah/$surahNumber';
@@ -72,6 +76,16 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
               GoRoute(
                 path: AppRoutes.tools,
                 builder: (context, state) => const ToolsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'dhikr',
+                    builder: (context, state) => const DhikrScreen(),
+                  ),
+                  GoRoute(
+                    path: 'schedule',
+                    builder: (context, state) => const MonthlyScheduleScreen(),
+                  ),
+                ],
               ),
             ],
           ),

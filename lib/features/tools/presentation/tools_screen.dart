@@ -1,10 +1,12 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:mikat/app/router/app_router.dart';
 import 'package:mikat/app/theme/app_colors.dart';
 import 'package:mikat/app/theme/app_tokens.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
-/// Placeholder tools hub screen for Phase 1 listing planned MVP tools.
+/// Tools hub listing Dhikr counter, Monthly schedule, Holy Days, and Travel.
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
 
@@ -14,11 +16,36 @@ class ToolsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final themeColors = theme.extension<AppThemeColors>()!;
 
-    final tools = <(IconData, String)>[
-      (Icons.touch_app_outlined, l10n.toolsDhikr),
-      (Icons.calendar_month_outlined, l10n.toolsMonthlySchedule),
-      (Icons.event_outlined, l10n.toolsHolyDays),
-      (Icons.luggage_outlined, l10n.toolsTravel),
+    final tools = <({
+      Key key,
+      IconData icon,
+      String label,
+      VoidCallback? onTap,
+    })>[
+      (
+        key: const Key('tool_card_dhikr'),
+        icon: Icons.touch_app_outlined,
+        label: l10n.toolsDhikr,
+        onTap: () => context.go(AppRoutes.toolsDhikr),
+      ),
+      (
+        key: const Key('tool_card_schedule'),
+        icon: Icons.calendar_month_outlined,
+        label: l10n.toolsMonthlySchedule,
+        onTap: () => context.go(AppRoutes.toolsSchedule),
+      ),
+      (
+        key: const Key('tool_card_holy_days'),
+        icon: Icons.event_outlined,
+        label: l10n.toolsHolyDays,
+        onTap: null,
+      ),
+      (
+        key: const Key('tool_card_travel'),
+        icon: Icons.luggage_outlined,
+        label: l10n.toolsTravel,
+        onTap: null,
+      ),
     ];
 
     return Scaffold(
@@ -43,16 +70,22 @@ class ToolsScreen extends StatelessWidget {
           for (var i = 0; i < tools.length; i++) ...[
             if (i > 0) const SizedBox(height: AppTokens.spaceSm),
             Card(
+              key: tools[i].key,
+              clipBehavior: Clip.antiAlias,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
                   minHeight: AppTokens.minTouchTarget,
                 ),
                 child: ListTile(
                   leading: Icon(
-                    tools[i].$1,
+                    tools[i].icon,
                     color: theme.colorScheme.primary,
                   ),
-                  title: Text(tools[i].$2),
+                  title: Text(tools[i].label),
+                  trailing: tools[i].onTap != null
+                      ? const Icon(Icons.chevron_right)
+                      : null,
+                  onTap: tools[i].onTap,
                 ),
               ),
             ),

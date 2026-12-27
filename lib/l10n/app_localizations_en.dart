@@ -430,4 +430,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareAyahSignature => 'Mîkat';
+
+  @override
+  String get settingsHijriAdjustment => 'Hijri date adjustment (days)';
+
+  @override
+  String get dhikrTargetFree => 'Free';
+
+  @override
+  String get dhikrVibration => 'Vibration';
+
+  @override
+  String get dhikrResetAction => 'Reset';
+
+  @override
+  String get dhikrResetDialogTitle => 'Reset counter?';
+
+  @override
+  String get dhikrResetDialogBody =>
+      'Your current dhikr count will be set back to zero.';
+
+  @override
+  String get commonCancel => 'Cancel';
 }

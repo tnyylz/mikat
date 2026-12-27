@@ -50,6 +50,22 @@ void main() {
       final loaded = repository.loadPreferences();
       expect(loaded.themePreference, AppThemePreference.system);
       expect(loaded.languagePreference, AppLanguagePreference.system);
+      expect(loaded.hijriOffsetDays, 0);
+    });
+
+    test('persists and clamps hijriOffsetDays to [-2, +2]', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final repository = SettingsRepository(PreferencesStorage(prefs));
+
+      await repository.saveHijriOffsetDays(2);
+      expect(repository.loadPreferences().hijriOffsetDays, 2);
+
+      await repository.saveHijriOffsetDays(10);
+      expect(repository.loadPreferences().hijriOffsetDays, 2);
+
+      await repository.saveHijriOffsetDays(-5);
+      expect(repository.loadPreferences().hijriOffsetDays, -2);
     });
   });
 }

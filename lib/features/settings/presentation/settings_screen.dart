@@ -221,6 +221,40 @@ class SettingsScreen extends ConsumerWidget {
                     },
                   ),
                 ),
+                Divider(
+                  height: 1,
+                  indent: AppTokens.spaceMd,
+                  endIndent: AppTokens.spaceMd,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(AppTokens.spaceMd),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        l10n.settingsHijriAdjustment,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: AppTokens.spaceSm),
+                      Wrap(
+                        spacing: AppTokens.spaceSm,
+                        children: [
+                          for (var offset = AppPreferences.minHijriOffsetDays;
+                              offset <= AppPreferences.maxHijriOffsetDays;
+                              offset++)
+                            ChoiceChip(
+                              key: Key('hijri_offset_$offset'),
+                              label: Text(offset > 0 ? '+$offset' : '$offset'),
+                              selected: preferences.hijriOffsetDays == offset,
+                              onSelected: (_) =>
+                                  controller.setHijriOffsetDays(offset),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

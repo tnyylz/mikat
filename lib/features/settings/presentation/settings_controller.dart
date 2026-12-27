@@ -19,6 +19,15 @@ class SettingsController extends Notifier<AppPreferences> {
     state = state.copyWith(languagePreference: preference);
     await ref.read(settingsRepositoryProvider).saveLanguagePreference(preference);
   }
+
+  Future<void> setHijriOffsetDays(int offsetDays) async {
+    final clamped = offsetDays.clamp(
+      AppPreferences.minHijriOffsetDays,
+      AppPreferences.maxHijriOffsetDays,
+    );
+    state = state.copyWith(hijriOffsetDays: clamped);
+    await ref.read(settingsRepositoryProvider).saveHijriOffsetDays(clamped);
+  }
 }
 
 final settingsControllerProvider =

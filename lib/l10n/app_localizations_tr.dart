@@ -431,4 +431,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareAyahSignature => 'Mîkat';
+
+  @override
+  String get settingsHijriAdjustment => 'Hicri tarih düzeltmesi (gün)';
+
+  @override
+  String get dhikrTargetFree => 'Serbest';
+
+  @override
+  String get dhikrVibration => 'Titreşim';
+
+  @override
+  String get dhikrResetAction => 'Sıfırla';
+
+  @override
+  String get dhikrResetDialogTitle => 'Sayaç sıfırlansın mı?';
+
+  @override
+  String get dhikrResetDialogBody =>
+      'Mevcut zikir sayacınız sıfıra indirilecek.';
+
+  @override
+  String get commonCancel => 'İptal';
 }

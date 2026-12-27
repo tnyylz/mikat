@@ -197,5 +197,12 @@
   "homeDailyAyahTitle": "Ayah of the Day",
   "homeReadSurahAction": "Read surah",
   "homeShareAyahAction": "Share",
-  "shareAyahSignature": "Mîkat"
+  "shareAyahSignature": "Mîkat",
+  "settingsHijriAdjustment": "Hijri date adjustment (days)",
+  "dhikrTargetFree": "Free",
+  "dhikrVibration": "Vibration",
+  "dhikrResetAction": "Reset",
+  "dhikrResetDialogTitle": "Reset counter?",
+  "dhikrResetDialogBody": "Your current dhikr count will be set back to zero.",
+  "commonCancel": "Cancel"
 }

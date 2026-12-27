@@ -197,5 +197,12 @@
   "homeDailyAyahTitle": "Günün Ayeti",
   "homeReadSurahAction": "Sureyi oku",
   "homeShareAyahAction": "Paylaş",
-  "shareAyahSignature": "Mîkat"
+  "shareAyahSignature": "Mîkat",
+  "settingsHijriAdjustment": "Hicri tarih düzeltmesi (gün)",
+  "dhikrTargetFree": "Serbest",
+  "dhikrVibration": "Titreşim",
+  "dhikrResetAction": "Sıfırla",
+  "dhikrResetDialogTitle": "Sayaç sıfırlansın mı?",
+  "dhikrResetDialogBody": "Mevcut zikir sayacınız sıfıra indirilecek.",
+  "commonCancel": "İptal"
 }

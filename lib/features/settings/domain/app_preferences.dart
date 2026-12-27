@@ -50,24 +50,32 @@ enum AppLanguagePreference {
   }
 }
 
-/// Persisted user appearance and language preferences.
+/// Persisted user appearance, language, and calendar preferences.
 @immutable
 class AppPreferences {
   const AppPreferences({
     this.themePreference = AppThemePreference.system,
     this.languagePreference = AppLanguagePreference.system,
+    this.hijriOffsetDays = 0,
   });
+
+  static const int minHijriOffsetDays = -2;
+  static const int maxHijriOffsetDays = 2;
 
   final AppThemePreference themePreference;
   final AppLanguagePreference languagePreference;
+  final int hijriOffsetDays;
 
   AppPreferences copyWith({
     AppThemePreference? themePreference,
     AppLanguagePreference? languagePreference,
+    int? hijriOffsetDays,
   }) {
     return AppPreferences(
       themePreference: themePreference ?? this.themePreference,
       languagePreference: languagePreference ?? this.languagePreference,
+      hijriOffsetDays: (hijriOffsetDays ?? this.hijriOffsetDays)
+          .clamp(minHijriOffsetDays, maxHijriOffsetDays),
     );
   }
 
@@ -76,9 +84,11 @@ class AppPreferences {
     return identical(this, other) ||
         (other is AppPreferences &&
             other.themePreference == themePreference &&
-            other.languagePreference == languagePreference);
+            other.languagePreference == languagePreference &&
+            other.hijriOffsetDays == hijriOffsetDays);
   }
 
   @override
-  int get hashCode => Object.hash(themePreference, languagePreference);
+  int get hashCode =>
+      Object.hash(themePreference, languagePreference, hijriOffsetDays);
 }
