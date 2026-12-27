@@ -75,6 +75,7 @@ class QuranScreen extends ConsumerWidget {
                       onTap: () => context.go(
                         AppRoutes.quranSurah(
                           readerPrefs.lastRead!.surahNumber,
+                          ayahNumber: readerPrefs.lastRead!.ayahNumber,
                         ),
                       ),
                     ),
@@ -82,36 +83,44 @@ class QuranScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppTokens.spaceSm),
               ],
-              if (readerPrefs.bookmark != null) ...[
-                Card(
-                  key: const Key('quran_bookmark_card'),
-                  clipBehavior: Clip.antiAlias,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: AppTokens.minTouchTarget,
-                    ),
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.bookmark_outline,
-                        color: theme.colorScheme.primary,
+              if (readerPrefs.bookmarks.isNotEmpty) ...[
+                for (var b = 0; b < readerPrefs.bookmarks.length; b++) ...[
+                  if (b > 0) const SizedBox(height: AppTokens.spaceXs),
+                  Card(
+                    key: b == 0
+                        ? const Key('quran_bookmark_card')
+                        : Key(
+                            'quran_bookmark_card_${readerPrefs.bookmarks[b].surahNumber}_${readerPrefs.bookmarks[b].ayahNumber}',
+                          ),
+                    clipBehavior: Clip.antiAlias,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: AppTokens.minTouchTarget,
                       ),
-                      title: Text(l10n.quranBookmarkTitle),
-                      subtitle: Text(
-                        l10n.quranSurahPosition(
-                          readerPrefs.bookmark!.surahNumber.toString(),
-                          readerPrefs.bookmark!.ayahNumber.toString(),
+                      child: ListTile(
+                        leading: Icon(
+                          Icons.bookmark_outline,
+                          color: theme.colorScheme.primary,
                         ),
-                        style: TextStyle(color: themeColors.mutedText),
-                      ),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.go(
-                        AppRoutes.quranSurah(
-                          readerPrefs.bookmark!.surahNumber,
+                        title: Text(l10n.quranBookmarkTitle),
+                        subtitle: Text(
+                          l10n.quranSurahPosition(
+                            readerPrefs.bookmarks[b].surahNumber.toString(),
+                            readerPrefs.bookmarks[b].ayahNumber.toString(),
+                          ),
+                          style: TextStyle(color: themeColors.mutedText),
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => context.go(
+                          AppRoutes.quranSurah(
+                            readerPrefs.bookmarks[b].surahNumber,
+                            ayahNumber: readerPrefs.bookmarks[b].ayahNumber,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
+                ],
                 const SizedBox(height: AppTokens.spaceMd),
               ],
               for (var i = 0; i < summaries.length; i++) ...[

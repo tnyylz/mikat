@@ -95,7 +95,7 @@ void main() {
         arabicFontSize: 32.0,
         showTranslation: false,
         lastRead: QuranReadingPosition(surahNumber: 18, ayahNumber: 10),
-        bookmark: QuranReadingPosition(surahNumber: 18, ayahNumber: 5),
+        bookmarks: [QuranReadingPosition(surahNumber: 18, ayahNumber: 5)],
       );
       await repo.savePreferences(updated);
 

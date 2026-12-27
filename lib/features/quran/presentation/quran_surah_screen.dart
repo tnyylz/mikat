@@ -5,7 +5,6 @@ import 'package:mikat/app/theme/app_colors.dart';
 import 'package:mikat/app/theme/app_theme.dart';
 import 'package:mikat/app/theme/app_tokens.dart';
 import 'package:mikat/core/widgets/app_state_views.dart';
-import 'package:mikat/features/quran/domain/quran_preferences.dart';
 import 'package:mikat/features/quran/presentation/quran_controller.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
@@ -15,9 +14,11 @@ class QuranSurahScreen extends ConsumerStatefulWidget {
   const QuranSurahScreen({
     super.key,
     required this.surahNumber,
+    this.initialAyahNumber,
   });
 
   final int surahNumber;
+  final int? initialAyahNumber;
 
   @override
   ConsumerState<QuranSurahScreen> createState() => _QuranSurahScreenState();
@@ -44,37 +45,43 @@ class _QuranSurahScreenState extends ConsumerState<QuranSurahScreen> {
     _didInitialScroll = true;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scrollController.hasClients) return;
-
-      final visibleContext = _ayahKeys[targetAyahNumber]?.currentContext;
-      if (visibleContext != null) {
-        Scrollable.ensureVisible(
-          visibleContext,
-          alignment: 0.12,
-          duration: const Duration(milliseconds: 220),
-        );
-        return;
-      }
-
-      if (totalAyahs <= 1) return;
-      final estimatedOffset =
-          ((targetAyahNumber - 1) / totalAyahs) *
-              _scrollController.position.maxScrollExtent;
-      _scrollController.jumpTo(
-        estimatedOffset.clamp(0.0, _scrollController.position.maxScrollExtent),
+      _scrollAttempt(
+        targetAyahNumber: targetAyahNumber,
+        totalAyahs: totalAyahs,
+        remainingAttempts: 4,
       );
+    });
+  }
 
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        final ctx = _ayahKeys[targetAyahNumber]?.currentContext;
-        if (ctx != null) {
-          Scrollable.ensureVisible(
-            ctx,
-            alignment: 0.12,
-            duration: const Duration(milliseconds: 180),
-          );
-        }
-      });
+  void _scrollAttempt({
+    required int targetAyahNumber,
+    required int totalAyahs,
+    required int remainingAttempts,
+  }) {
+    if (!mounted || !_scrollController.hasClients) return;
+
+    final visibleContext = _ayahKeys[targetAyahNumber]?.currentContext;
+    if (visibleContext != null) {
+      Scrollable.ensureVisible(
+        visibleContext,
+        alignment: 0.12,
+        duration: const Duration(milliseconds: 200),
+      );
+      return;
+    }
+
+    if (remainingAttempts <= 0 || totalAyahs <= 1) return;
+
+    final maxExtent = _scrollController.position.maxScrollExtent;
+    final estimatedOffset = ((targetAyahNumber - 1) / totalAyahs) * maxExtent;
+    _scrollController.jumpTo(estimatedOffset.clamp(0.0, maxExtent));
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scrollAttempt(
+        targetAyahNumber: targetAyahNumber,
+        totalAyahs: totalAyahs,
+        remainingAttempts: remainingAttempts - 1,
+      );
     });
   }
 
@@ -141,12 +148,9 @@ class _QuranSurahScreenState extends ConsumerState<QuranSurahScreen> {
             );
           }
 
-          final savedAyah =
-              readerPrefs.lastRead?.surahNumber == widget.surahNumber
-                  ? readerPrefs.lastRead!.ayahNumber
-                  : (readerPrefs.bookmark?.surahNumber == widget.surahNumber
-                      ? readerPrefs.bookmark!.ayahNumber
-                      : null);
+          final savedAyah = widget.initialAyahNumber ??
+              readerPrefs.lastReadAyahForSurah(widget.surahNumber) ??
+              readerPrefs.firstBookmarkForSurah(widget.surahNumber)?.ayahNumber;
           _scheduleInitialScroll(
             targetAyahNumber: savedAyah,
             totalAyahs: surah.ayahs.length,
@@ -164,12 +168,13 @@ class _QuranSurahScreenState extends ConsumerState<QuranSurahScreen> {
                 ayah.ayahNumber,
                 GlobalKey.new,
               );
-              final position = QuranReadingPosition(
-                surahNumber: ayah.surahNumber,
-                ayahNumber: ayah.ayahNumber,
+              final isBookmarked = readerPrefs.isBookmarked(
+                ayah.surahNumber,
+                ayah.ayahNumber,
               );
-              final isBookmarked = readerPrefs.bookmark == position;
-              final isLastRead = readerPrefs.lastRead == position;
+              final isLastRead =
+                  readerPrefs.lastReadAyahForSurah(ayah.surahNumber) ==
+                      ayah.ayahNumber;
               final translation = ayah.translationForLocale(localeCode);
 
               return KeyedSubtree(

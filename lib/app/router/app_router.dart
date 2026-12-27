@@ -30,7 +30,10 @@ abstract final class AppRoutes {
   static const String settingsPrivacy = '/settings/privacy';
   static const String settingsSources = '/settings/sources';
 
-  static String quranSurah(int surahNumber) => '$quran/surah/$surahNumber';
+  static String quranSurah(int surahNumber, {int? ayahNumber}) =>
+      ayahNumber == null
+          ? '$quran/surah/$surahNumber'
+          : '$quran/surah/$surahNumber?ayah=$ayahNumber';
 }
 
 /// Builds the [GoRouter] configured with a 5-tab stateful bottom navigation.
@@ -72,7 +75,13 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
                             state.pathParameters['surahNumber'] ?? '',
                           ) ??
                           1;
-                      return QuranSurahScreen(surahNumber: surahNumber);
+                      final initialAyah = int.tryParse(
+                        state.uri.queryParameters['ayah'] ?? '',
+                      );
+                      return QuranSurahScreen(
+                        surahNumber: surahNumber,
+                        initialAyahNumber: initialAyah,
+                      );
                     },
                   ),
                 ],

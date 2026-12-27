@@ -230,4 +230,84 @@ void main() {
 
     expect(find.byKey(const Key('quran_ayah_card_25')), findsOneWidget);
   });
+
+  testWidgets(
+      'supports multiple bookmarks across surahs and per-surah lastRead',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final storage = PreferencesStorage(prefs);
+
+    final fakeAssets = <String, String>{
+      QuranRepository.arabicAssetPath: jsonEncode([
+        {
+          'number': 1,
+          'nameArabic': 'TEST 1',
+          'nameTr': 'TEST SURE 1',
+          'nameEn': 'TEST SURAH 1',
+          'ayahs': [
+            for (var i = 1; i <= 5; i++) {'number': i, 'text': 'AR 1:$i'},
+          ],
+        },
+        {
+          'number': 2,
+          'nameArabic': 'TEST 2',
+          'nameTr': 'TEST SURE 2',
+          'nameEn': 'TEST SURAH 2',
+          'ayahs': [
+            for (var i = 1; i <= 5; i++) {'number': i, 'text': 'AR 2:$i'},
+          ],
+        },
+      ]),
+      QuranRepository.turkishAssetPath: '[]',
+      QuranRepository.englishAssetPath: '[]',
+    };
+
+    final repo = QuranRepository(
+      storage: storage,
+      assetLoader: (path) async => fakeAssets[path] ?? '[]',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          preferencesStorageProvider.overrideWithValue(storage),
+          quranRepositoryProvider.overrideWithValue(repo),
+        ],
+        child: const MikatApp(locale: Locale('tr')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text("Kur'an"));
+    await tester.pumpAndSettle();
+
+    // Bookmark and mark lastRead in Surah 1.
+    await tester.tap(find.byKey(const Key('quran_surah_tile_1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quran_bookmark_ayah_2')));
+    await tester.tap(find.byKey(const Key('quran_ayah_card_3')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    // Bookmark and mark lastRead in Surah 2.
+    await tester.tap(find.byKey(const Key('quran_surah_tile_2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quran_bookmark_ayah_1')));
+    await tester.tap(find.byKey(const Key('quran_ayah_card_2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    // Both bookmarks are shown on QuranScreen!
+    expect(find.byKey(const Key('quran_bookmark_card')), findsOneWidget);
+    expect(find.byKey(const Key('quran_bookmark_card_2_1')), findsOneWidget);
+
+    // Re-opening Surah 1 still remembers ayah 3 as lastRead for Surah 1.
+    final loadedPrefs = repo.loadPreferences();
+    expect(loadedPrefs.lastReadAyahForSurah(1), 3);
+    expect(loadedPrefs.lastReadAyahForSurah(2), 2);
+    expect(loadedPrefs.bookmarks, hasLength(2));
+  });
 }

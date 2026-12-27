@@ -41,12 +41,15 @@ class QuranReaderPreferencesController extends Notifier<QuranReaderPreferences> 
   }
 
   Future<void> saveLastRead(int surahNumber, int ayahNumber) async {
+    final nextBySurah = Map<int, int>.from(state.lastReadBySurah)
+      ..[surahNumber] = ayahNumber;
     await _update(
       state.copyWith(
         lastRead: QuranReadingPosition(
           surahNumber: surahNumber,
           ayahNumber: ayahNumber,
         ),
+        lastReadBySurah: Map<int, int>.unmodifiable(nextBySurah),
       ),
     );
   }
@@ -56,11 +59,17 @@ class QuranReaderPreferencesController extends Notifier<QuranReaderPreferences> 
       surahNumber: surahNumber,
       ayahNumber: ayahNumber,
     );
-    if (state.bookmark == target) {
-      await _update(state.copyWith(clearBookmark: true));
+    final nextBookmarks = List<QuranReadingPosition>.from(state.bookmarks);
+    if (nextBookmarks.contains(target)) {
+      nextBookmarks.remove(target);
     } else {
-      await _update(state.copyWith(bookmark: target));
+      nextBookmarks.add(target);
     }
+    await _update(
+      state.copyWith(
+        bookmarks: List<QuranReadingPosition>.unmodifiable(nextBookmarks),
+      ),
+    );
   }
 
   Future<void> _update(QuranReaderPreferences next) async {
