@@ -193,5 +193,9 @@
   "quranDecreaseFont": "Decrease font size",
   "quranIncreaseFont": "Increase font size",
   "quranToggleTranslation": "Toggle translation",
-  "quranBookmarkTooltip": "Bookmark ayah"
+  "quranBookmarkTooltip": "Bookmark ayah",
+  "homeDailyAyahTitle": "Ayah of the Day",
+  "homeReadSurahAction": "Read surah",
+  "homeShareAyahAction": "Share",
+  "shareAyahSignature": "Mîkat"
 }

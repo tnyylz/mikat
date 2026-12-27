@@ -21,3 +21,19 @@ Expected JSON Schema for each file:
 
 Currently all three files are intentionally empty (`[]`) until verified
 sources and licenses are supplied by the project owner.
+
+Daily Ayahs (`assets/data/daily_ayahs.json`) Schema:
+[
+  {
+    "surahNumber": 1,
+    "ayahNumber": 1,
+    "surahNameTr": "<Surah Turkish Name>",
+    "surahNameEn": "<Surah English Name>",
+    "arabicText": "<Verbatim Arabic verse>",
+    "translationTr": "<Verified Turkish translation>",
+    "translationEn": "<Verified English translation>",
+    "sourceTr": "<Turkish translation source attribution>",
+    "sourceEn": "<English translation source attribution>"
+  }
+]
+Currently `daily_ayahs.json` is also intentionally empty (`[]`).

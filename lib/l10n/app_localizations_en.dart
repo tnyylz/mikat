@@ -418,4 +418,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranBookmarkTooltip => 'Bookmark ayah';
+
+  @override
+  String get homeDailyAyahTitle => 'Ayah of the Day';
+
+  @override
+  String get homeReadSurahAction => 'Read surah';
+
+  @override
+  String get homeShareAyahAction => 'Share';
+
+  @override
+  String get shareAyahSignature => 'Mîkat';
 }

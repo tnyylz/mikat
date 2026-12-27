@@ -49,6 +49,8 @@ dependencies:
   compassx: ^1.0.1
   geomag: ^0.3.0
   flutter_local_notifications: ^23.2.0
+  share_plus: ^13.3.1
+  path_provider: ^2.1.7
 
 dev_dependencies:
   flutter_test:
@@ -79,6 +81,7 @@ flutter:
     - assets/data/quran_ar.json
     - assets/data/quran_tr.json
     - assets/data/quran_en.json
+    - assets/data/daily_ayahs.json
     - assets/data/QURAN-SOURCES.txt
 
   fonts:

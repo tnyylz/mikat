@@ -419,4 +419,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get quranBookmarkTooltip => 'Ayete yer imi ekle';
+
+  @override
+  String get homeDailyAyahTitle => 'Günün Ayeti';
+
+  @override
+  String get homeReadSurahAction => 'Sureyi oku';
+
+  @override
+  String get homeShareAyahAction => 'Paylaş';
+
+  @override
+  String get shareAyahSignature => 'Mîkat';
 }

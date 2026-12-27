@@ -844,6 +844,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bookmark ayah'**
   String get quranBookmarkTooltip;
+
+  /// No description provided for @homeDailyAyahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah of the Day'**
+  String get homeDailyAyahTitle;
+
+  /// No description provided for @homeReadSurahAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Read surah'**
+  String get homeReadSurahAction;
+
+  /// No description provided for @homeShareAyahAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get homeShareAyahAction;
+
+  /// No description provided for @shareAyahSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Mîkat'**
+  String get shareAyahSignature;
 }
 
 class _AppLocalizationsDelegate

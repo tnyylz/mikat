@@ -11,6 +11,9 @@ import 'package:mikat/core/utils/date_formatters.dart';
 import 'package:mikat/features/prayer_times/domain/prayer_name.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_settings_controller.dart';
+import 'package:mikat/features/quran/data/daily_ayah_repository.dart';
+import 'package:mikat/features/quran/domain/daily_ayah.dart';
+import 'package:mikat/features/quran/presentation/daily_ayah_share_card.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
 /// Home screen displaying city, Gregorian/Hijri dates, live countdown, and the
@@ -143,6 +146,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       l10n: l10n,
     );
     final nextPrayerName = localizedPrayerName(snapshot.nextPrayer.prayer, l10n);
+    final dailyAyahList = ref.watch(dailyAyahListProvider).value;
+    final dailyAyah = dailyAyahList == null
+        ? null
+        : selectDailyAyah(dailyAyahList, snapshot.nowInCity);
 
     return Scaffold(
       appBar: AppBar(
@@ -304,6 +311,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 ),
               ),
             ),
+          ],
+          if (dailyAyah != null) ...[
+            const SizedBox(height: AppTokens.spaceMd),
+            DailyAyahHomeSection(ayah: dailyAyah),
           ],
         ],
       ),
