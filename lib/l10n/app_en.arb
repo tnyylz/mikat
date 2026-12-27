@@ -165,5 +165,33 @@
     }
   },
   "notifFridayTitle": "Friday Reminder",
-  "notifFridayBody": "Tap to open the Quran (Surah Al-Kahf)."
+  "notifFridayBody": "Tap to open the Quran (Surah Al-Kahf).",
+  "quranEmptyTitle": "Quran data not added yet",
+  "quranEmptySubtitle": "Verified Arabic text and translations have not been bundled yet.",
+  "quranContinueTitle": "Continue reading",
+  "quranBookmarkTitle": "Bookmark",
+  "quranSurahPosition": "Surah {surah}, Ayah {ayah}",
+  "@quranSurahPosition": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "quranAyahCount": "{count} ayahs",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSurahNotFound": "Surah content is not available yet.",
+  "quranDecreaseFont": "Decrease font size",
+  "quranIncreaseFont": "Increase font size",
+  "quranToggleTranslation": "Toggle translation",
+  "quranBookmarkTooltip": "Bookmark ayah"
 }

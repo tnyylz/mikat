@@ -380,4 +380,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifFridayBody => 'Tap to open the Quran (Surah Al-Kahf).';
+
+  @override
+  String get quranEmptyTitle => 'Quran data not added yet';
+
+  @override
+  String get quranEmptySubtitle =>
+      'Verified Arabic text and translations have not been bundled yet.';
+
+  @override
+  String get quranContinueTitle => 'Continue reading';
+
+  @override
+  String get quranBookmarkTitle => 'Bookmark';
+
+  @override
+  String quranSurahPosition(String surah, String ayah) {
+    return 'Surah $surah, Ayah $ayah';
+  }
+
+  @override
+  String quranAyahCount(String count) {
+    return '$count ayahs';
+  }
+
+  @override
+  String get quranSurahNotFound => 'Surah content is not available yet.';
+
+  @override
+  String get quranDecreaseFont => 'Decrease font size';
+
+  @override
+  String get quranIncreaseFont => 'Increase font size';
+
+  @override
+  String get quranToggleTranslation => 'Toggle translation';
+
+  @override
+  String get quranBookmarkTooltip => 'Bookmark ayah';
 }

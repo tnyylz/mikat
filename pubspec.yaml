@@ -76,6 +76,10 @@ flutter:
   assets:
     - assets/data/cities.json
     - assets/data/GEONAMES-LICENSE.txt
+    - assets/data/quran_ar.json
+    - assets/data/quran_tr.json
+    - assets/data/quran_en.json
+    - assets/data/QURAN-SOURCES.txt
 
   fonts:
     - family: Inter

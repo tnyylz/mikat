@@ -165,5 +165,33 @@
     }
   },
   "notifFridayTitle": "Cuma Hatırlatması",
-  "notifFridayBody": "Kur'an bölümünü (Kehf suresi) açmak için dokunun."
+  "notifFridayBody": "Kur'an bölümünü (Kehf suresi) açmak için dokunun.",
+  "quranEmptyTitle": "Kur'an verisi henüz eklenmedi",
+  "quranEmptySubtitle": "Doğrulanmış Arapça metin ve meal dosyaları henüz uygulamaya eklenmedi.",
+  "quranContinueTitle": "Okumaya devam et",
+  "quranBookmarkTitle": "Yer imi",
+  "quranSurahPosition": "Sure {surah}, Ayet {ayah}",
+  "@quranSurahPosition": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "quranAyahCount": "{count} ayet",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSurahNotFound": "Sure içeriği henüz eklenmedi.",
+  "quranDecreaseFont": "Yazı boyutunu küçült",
+  "quranIncreaseFont": "Yazı boyutunu büyüt",
+  "quranToggleTranslation": "Meali aç/kapat",
+  "quranBookmarkTooltip": "Ayete yer imi ekle"
 }

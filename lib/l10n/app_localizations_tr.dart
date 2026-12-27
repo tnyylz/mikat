@@ -381,4 +381,42 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get notifFridayBody =>
       'Kur\'an bölümünü (Kehf suresi) açmak için dokunun.';
+
+  @override
+  String get quranEmptyTitle => 'Kur\'an verisi henüz eklenmedi';
+
+  @override
+  String get quranEmptySubtitle =>
+      'Doğrulanmış Arapça metin ve meal dosyaları henüz uygulamaya eklenmedi.';
+
+  @override
+  String get quranContinueTitle => 'Okumaya devam et';
+
+  @override
+  String get quranBookmarkTitle => 'Yer imi';
+
+  @override
+  String quranSurahPosition(String surah, String ayah) {
+    return 'Sure $surah, Ayet $ayah';
+  }
+
+  @override
+  String quranAyahCount(String count) {
+    return '$count ayet';
+  }
+
+  @override
+  String get quranSurahNotFound => 'Sure içeriği henüz eklenmedi.';
+
+  @override
+  String get quranDecreaseFont => 'Yazı boyutunu küçült';
+
+  @override
+  String get quranIncreaseFont => 'Yazı boyutunu büyüt';
+
+  @override
+  String get quranToggleTranslation => 'Meali aç/kapat';
+
+  @override
+  String get quranBookmarkTooltip => 'Ayete yer imi ekle';
 }

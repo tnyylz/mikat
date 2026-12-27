@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mikat/features/home/presentation/home_screen.dart';
 import 'package:mikat/features/qibla/presentation/qibla_screen.dart';
 import 'package:mikat/features/quran/presentation/quran_screen.dart';
+import 'package:mikat/features/quran/presentation/quran_surah_screen.dart';
 import 'package:mikat/features/settings/presentation/settings_screen.dart';
 import 'package:mikat/features/tools/presentation/tools_screen.dart';
 import 'package:mikat/l10n/app_localizations.dart';
@@ -16,6 +17,8 @@ abstract final class AppRoutes {
   static const String quran = '/quran';
   static const String tools = '/tools';
   static const String settings = '/settings';
+
+  static String quranSurah(int surahNumber) => '$quran/surah/$surahNumber';
 }
 
 /// Builds the [GoRouter] configured with a 5-tab stateful bottom navigation.
@@ -49,6 +52,18 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
               GoRoute(
                 path: AppRoutes.quran,
                 builder: (context, state) => const QuranScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'surah/:surahNumber',
+                    builder: (context, state) {
+                      final surahNumber = int.tryParse(
+                            state.pathParameters['surahNumber'] ?? '',
+                          ) ??
+                          1;
+                      return QuranSurahScreen(surahNumber: surahNumber);
+                    },
+                  ),
+                ],
               ),
             ],
           ),

@@ -778,6 +778,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to open the Quran (Surah Al-Kahf).'**
   String get notifFridayBody;
+
+  /// No description provided for @quranEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran data not added yet'**
+  String get quranEmptyTitle;
+
+  /// No description provided for @quranEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Arabic text and translations have not been bundled yet.'**
+  String get quranEmptySubtitle;
+
+  /// No description provided for @quranContinueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get quranContinueTitle;
+
+  /// No description provided for @quranBookmarkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get quranBookmarkTitle;
+
+  /// No description provided for @quranSurahPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {surah}, Ayah {ayah}'**
+  String quranSurahPosition(String surah, String ayah);
+
+  /// No description provided for @quranAyahCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ayahs'**
+  String quranAyahCount(String count);
+
+  /// No description provided for @quranSurahNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah content is not available yet.'**
+  String get quranSurahNotFound;
+
+  /// No description provided for @quranDecreaseFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease font size'**
+  String get quranDecreaseFont;
+
+  /// No description provided for @quranIncreaseFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase font size'**
+  String get quranIncreaseFont;
+
+  /// No description provided for @quranToggleTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle translation'**
+  String get quranToggleTranslation;
+
+  /// No description provided for @quranBookmarkTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark ayah'**
+  String get quranBookmarkTooltip;
 }
 
 class _AppLocalizationsDelegate

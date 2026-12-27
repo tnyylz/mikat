@@ -39,7 +39,7 @@ class _MikatAppState extends ConsumerState<MikatApp> {
       ref.read(localNotificationServiceProvider).initialize(
         onNotificationTap: (payload) {
           if (payload == ScheduledNotificationItem.fridayKahfPayload) {
-            ref.read(appRouterProvider).go(AppRoutes.quran);
+            ref.read(appRouterProvider).go(AppRoutes.quranSurah(18));
           }
         },
       );

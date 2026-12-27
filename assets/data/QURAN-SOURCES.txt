@@ -1,0 +1,23 @@
+Quran Text & Translation Sources (Placeholder — Pending Verification)
+=====================================================================
+
+Per `PROJE.md` (Section 2.5) and `AGENTS.md`:
+- `assets/data/quran_ar.json`: Tanzil Arabic text (never alter text; include Tanzil attribution).
+- `assets/data/quran_tr.json`: Elmalılı Hamdi Yazır original translation (or a licensed modern Turkish translation; verify copyright before release).
+- `assets/data/quran_en.json`: Pickthall (1930) English translation.
+
+Expected JSON Schema for each file:
+[
+  {
+    "number": 1,
+    "nameArabic": "<Surah Arabic Name>",
+    "nameTr": "<Surah Turkish Name>",
+    "nameEn": "<Surah English Name>",
+    "ayahs": [
+      { "number": 1, "text": "<Verbatim verse text>" }
+    ]
+  }
+]
+
+Currently all three files are intentionally empty (`[]`) until verified
+sources and licenses are supplied by the project owner.

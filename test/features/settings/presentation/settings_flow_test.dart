@@ -41,7 +41,7 @@ void main() {
 
     await tester.tap(find.text('Quran'));
     await tester.pumpAndSettle();
-    expect(find.text('Surah list and reading view will appear here.'), findsOneWidget);
+    expect(find.byKey(const Key('quran_empty_state')), findsOneWidget);
 
     await tester.tap(find.text('Tools'));
     await tester.pumpAndSettle();
