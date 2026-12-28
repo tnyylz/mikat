@@ -679,4 +679,174 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get notifLockScreenVerseSubtitle =>
       'Android kilit ekranı bildirimi ve widget olarak günlük ayeti gösterir';
+
+  @override
+  String get navLearn => 'Öğren';
+
+  @override
+  String get navProfile => 'Profil';
+
+  @override
+  String get navQuickActions => 'Hızlı İşlemler';
+
+  @override
+  String get onboardingTitle => 'Mîkat\'a Hoş Geldiniz';
+
+  @override
+  String get onboardingSubtitle =>
+      'Namaz vakitleri, kıble ve Kur\'an için sade, internetsiz yol arkadaşınız.';
+
+  @override
+  String get onboardingLocationTitle => 'Konum Erişimi';
+
+  @override
+  String get onboardingLocationSubtitle =>
+      'Doğru namaz vakitleri ve kıble açısı için';
+
+  @override
+  String get onboardingNotificationsTitle => 'Bildirimler';
+
+  @override
+  String get onboardingNotificationsSubtitle =>
+      'Vakit ve günlük hatırlatmalar için';
+
+  @override
+  String get onboardingAllowButton => 'İzin Ver';
+
+  @override
+  String get onboardingEnableButton => 'Aç';
+
+  @override
+  String get onboardingEnabledChip => 'Etkin';
+
+  @override
+  String get onboardingManualCityDivider => 'Veya şehri elle seçin';
+
+  @override
+  String get onboardingCitySearchHint => 'Şehir ara (ör. İstanbul, Londra)';
+
+  @override
+  String get onboardingContinueAction => 'Devam Et';
+
+  @override
+  String get onboardingSkipAction => 'Şimdilik atla';
+
+  @override
+  String get mosquesTitle => 'Yakındaki Camiler';
+
+  @override
+  String get mosquesSubtitle =>
+      'Cihazınızın harita uygulamasıyla bulunduğunuz konuma yakın camileri bulun.';
+
+  @override
+  String get mosquesPresetMosque => 'Cami';
+
+  @override
+  String get mosquesPresetMasjid => 'Mescid';
+
+  @override
+  String get mosquesPresetFriday => 'Cuma Camisi';
+
+  @override
+  String get mosquesOpenMapsButton => 'Haritada Ara';
+
+  @override
+  String get mosquesNoLocationTitle => 'Henüz konum seçilmedi';
+
+  @override
+  String get mosquesNoLocationSubtitle =>
+      'Yakındaki camileri aramak için önce konum seçebilir veya genel harita aramasını açabilirsiniz.';
+
+  @override
+  String mosquesCoordinatesLabel(String city, String lat, String lng) {
+    return 'Konum: $city ($lat, $lng)';
+  }
+
+  @override
+  String get mosquesLaunchError => 'Harita uygulaması açılamadı.';
+
+  @override
+  String get learnTitle => 'Öğren';
+
+  @override
+  String get learnSubtitle =>
+      'Abdest ve namaz için adım adım internetsiz rehber';
+
+  @override
+  String get learnAllTab => 'Tümü';
+
+  @override
+  String get learnWuduTab => 'Abdest';
+
+  @override
+  String get learnPrayerTab => 'Namaz';
+
+  @override
+  String get learnEmptyTitle => 'Doğrulanmış rehber bekleniyor';
+
+  @override
+  String get learnEmptyBody =>
+      'Abdest ve namaz rehberi metinleri Diyanet kaynağından doğrulandıktan sonra burada internetsiz olarak yer alacaktır.';
+
+  @override
+  String learnStepProgress(int current, int total) {
+    return 'Adım $current / $total';
+  }
+
+  @override
+  String learnPercentCompleted(int percent) {
+    return '%$percent Tamamlandı';
+  }
+
+  @override
+  String get learnPreviousStep => 'Önceki';
+
+  @override
+  String get learnNextStep => 'Sonraki';
+
+  @override
+  String get learnFinishStep => 'Tamamla';
+
+  @override
+  String get profileTitle => 'Profil';
+
+  @override
+  String get profileAccountFreeNote =>
+      'Üyeliksiz yerel profil • Yalnızca cihazınızda saklanır';
+
+  @override
+  String get profileGuestName => 'Mîkat Yolcusu';
+
+  @override
+  String get profileEditNameTitle => 'Görünecek Ad';
+
+  @override
+  String get profileNameHint => 'Adınız (isteğe bağlı)';
+
+  @override
+  String get profileSaveNameAction => 'Kaydet';
+
+  @override
+  String get profileStatsTitle => 'İbadet Özeti';
+
+  @override
+  String get profileStatBookmarks => 'Yer İmi';
+
+  @override
+  String get profileStatLastRead => 'Son Okuma';
+
+  @override
+  String get profileStatDhikr => 'Zikir';
+
+  @override
+  String get profileNoReadingYet => 'Henüz okunmadı';
+
+  @override
+  String get profileSettingsSection => 'Ayarlar & Tercihler';
+
+  @override
+  String get profileOpenAllSettings => 'Tüm Ayarları Aç';
+
+  @override
+  String get profileReplayOnboarding => 'Başlangıç Kurulumunu Göster';
 }

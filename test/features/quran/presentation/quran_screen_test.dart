@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mikat/app/app.dart';
 import 'package:mikat/core/services/location/device_location_service.dart';
 import 'package:mikat/core/services/storage/preferences_storage.dart';
+import 'package:mikat/features/onboarding/data/onboarding_repository.dart';
 import 'package:mikat/features/quran/data/quran_repository.dart';
 import 'package:mikat/features/settings/data/settings_repository.dart';
 
@@ -68,6 +69,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues({
       SettingsRepository.languageKey: 'tr',
+      OnboardingRepository.completedKey: true,
     });
     final prefs = await SharedPreferences.getInstance();
     final storage = PreferencesStorage(prefs);
@@ -102,6 +104,7 @@ void main() {
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({
       SettingsRepository.languageKey: 'tr',
+      OnboardingRepository.completedKey: true,
     });
     final prefs = await SharedPreferences.getInstance();
     final storage = PreferencesStorage(prefs);
@@ -172,6 +175,7 @@ void main() {
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({
+      OnboardingRepository.completedKey: true,
       QuranRepository.preferencesKey: jsonEncode({
         'arabicFontSize': 24.0,
         'showTranslation': true,
@@ -234,7 +238,9 @@ void main() {
   testWidgets(
       'supports multiple bookmarks across surahs and per-surah lastRead',
       (WidgetTester tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      OnboardingRepository.completedKey: true,
+    });
     final prefs = await SharedPreferences.getInstance();
     final storage = PreferencesStorage(prefs);
 

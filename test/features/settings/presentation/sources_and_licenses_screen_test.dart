@@ -7,6 +7,7 @@ import 'package:mikat/app/app.dart';
 import 'package:mikat/core/services/ads/ad_consent_service.dart';
 import 'package:mikat/core/services/ads/mikat_banner_ad.dart';
 import 'package:mikat/core/services/storage/preferences_storage.dart';
+import 'package:mikat/features/onboarding/data/onboarding_repository.dart';
 import 'package:mikat/features/settings/data/settings_repository.dart';
 import 'package:mikat/features/settings/presentation/settings_screen.dart';
 import 'package:mikat/features/settings/presentation/sources_and_licenses_screen.dart';
@@ -31,6 +32,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues({
       SettingsRepository.languageKey: 'tr',
+      OnboardingRepository.completedKey: true,
     });
     final prefs = await SharedPreferences.getInstance();
 
@@ -48,7 +50,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Ayarlar'));
+    await tester.tap(find.byKey(const Key('nav_tab_profile')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('profile_open_settings_tile')));
     await tester.pumpAndSettle();
 
     final settingsScrollable = find.descendant(

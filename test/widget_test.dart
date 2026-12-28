@@ -5,9 +5,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mikat/app/app.dart';
 import 'package:mikat/core/services/storage/preferences_storage.dart';
+import 'package:mikat/features/onboarding/data/onboarding_repository.dart';
 
 Future<PreferencesStorage> _createTestStorage() async {
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({
+    OnboardingRepository.completedKey: true,
+  });
   final prefs = await SharedPreferences.getInstance();
   return PreferencesStorage(prefs);
 }

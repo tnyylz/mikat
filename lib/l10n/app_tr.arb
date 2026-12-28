@@ -312,5 +312,75 @@
     }
   },
   "notifLockScreenVerseToggle": "Kilit ekranında Günün Ayeti",
-  "notifLockScreenVerseSubtitle": "Android kilit ekranı bildirimi ve widget olarak günlük ayeti gösterir"
+  "notifLockScreenVerseSubtitle": "Android kilit ekranı bildirimi ve widget olarak günlük ayeti gösterir",
+  "navLearn": "Öğren",
+  "navProfile": "Profil",
+  "navQuickActions": "Hızlı İşlemler",
+  "onboardingTitle": "Mîkat'a Hoş Geldiniz",
+  "onboardingSubtitle": "Namaz vakitleri, kıble ve Kur'an için sade, internetsiz yol arkadaşınız.",
+  "onboardingLocationTitle": "Konum Erişimi",
+  "onboardingLocationSubtitle": "Doğru namaz vakitleri ve kıble açısı için",
+  "onboardingNotificationsTitle": "Bildirimler",
+  "onboardingNotificationsSubtitle": "Vakit ve günlük hatırlatmalar için",
+  "onboardingAllowButton": "İzin Ver",
+  "onboardingEnableButton": "Aç",
+  "onboardingEnabledChip": "Etkin",
+  "onboardingManualCityDivider": "Veya şehri elle seçin",
+  "onboardingCitySearchHint": "Şehir ara (ör. İstanbul, Londra)",
+  "onboardingContinueAction": "Devam Et",
+  "onboardingSkipAction": "Şimdilik atla",
+  "mosquesTitle": "Yakındaki Camiler",
+  "mosquesSubtitle": "Cihazınızın harita uygulamasıyla bulunduğunuz konuma yakın camileri bulun.",
+  "mosquesPresetMosque": "Cami",
+  "mosquesPresetMasjid": "Mescid",
+  "mosquesPresetFriday": "Cuma Camisi",
+  "mosquesOpenMapsButton": "Haritada Ara",
+  "mosquesNoLocationTitle": "Henüz konum seçilmedi",
+  "mosquesNoLocationSubtitle": "Yakındaki camileri aramak için önce konum seçebilir veya genel harita aramasını açabilirsiniz.",
+  "mosquesCoordinatesLabel": "Konum: {city} ({lat}, {lng})",
+  "@mosquesCoordinatesLabel": {
+    "placeholders": {
+      "city": { "type": "String" },
+      "lat": { "type": "String" },
+      "lng": { "type": "String" }
+    }
+  },
+  "mosquesLaunchError": "Harita uygulaması açılamadı.",
+  "learnTitle": "Öğren",
+  "learnSubtitle": "Abdest ve namaz için adım adım internetsiz rehber",
+  "learnAllTab": "Tümü",
+  "learnWuduTab": "Abdest",
+  "learnPrayerTab": "Namaz",
+  "learnEmptyTitle": "Doğrulanmış rehber bekleniyor",
+  "learnEmptyBody": "Abdest ve namaz rehberi metinleri Diyanet kaynağından doğrulandıktan sonra burada internetsiz olarak yer alacaktır.",
+  "learnStepProgress": "Adım {current} / {total}",
+  "@learnStepProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "learnPercentCompleted": "%{percent} Tamamlandı",
+  "@learnPercentCompleted": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "learnPreviousStep": "Önceki",
+  "learnNextStep": "Sonraki",
+  "learnFinishStep": "Tamamla",
+  "profileTitle": "Profil",
+  "profileAccountFreeNote": "Üyeliksiz yerel profil • Yalnızca cihazınızda saklanır",
+  "profileGuestName": "Mîkat Yolcusu",
+  "profileEditNameTitle": "Görünecek Ad",
+  "profileNameHint": "Adınız (isteğe bağlı)",
+  "profileSaveNameAction": "Kaydet",
+  "profileStatsTitle": "İbadet Özeti",
+  "profileStatBookmarks": "Yer İmi",
+  "profileStatLastRead": "Son Okuma",
+  "profileStatDhikr": "Zikir",
+  "profileNoReadingYet": "Henüz okunmadı",
+  "profileSettingsSection": "Ayarlar & Tercihler",
+  "profileOpenAllSettings": "Tüm Ayarları Aç",
+  "profileReplayOnboarding": "Başlangıç Kurulumunu Göster"
 }

@@ -53,6 +53,7 @@ dependencies:
   path_provider: ^2.1.7
   home_widget: ^0.11.0
   google_mobile_ads: ^9.3.0
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -86,6 +87,7 @@ flutter:
     - assets/data/daily_ayahs.json
     - assets/data/holy_days.json
     - assets/data/duas.json
+    - assets/data/learn_guides.json
     - assets/data/QURAN-SOURCES.txt
 
   fonts:

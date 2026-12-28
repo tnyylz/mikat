@@ -11,6 +11,9 @@ import 'package:mikat/core/services/ads/mikat_banner_ad.dart';
 import 'package:mikat/core/services/storage/preferences_storage.dart';
 import 'package:mikat/features/dhikr/presentation/dhikr_screen.dart';
 import 'package:mikat/features/home/presentation/home_screen.dart';
+import 'package:mikat/features/learn/presentation/learn_screen.dart';
+import 'package:mikat/features/onboarding/data/onboarding_repository.dart';
+import 'package:mikat/features/profile/presentation/profile_screen.dart';
 import 'package:mikat/features/qibla/presentation/qibla_screen.dart';
 import 'package:mikat/features/quran/domain/quran_models.dart';
 import 'package:mikat/features/quran/presentation/quran_controller.dart';
@@ -70,6 +73,7 @@ void main() {
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({
       SettingsRepository.languageKey: 'tr',
+      OnboardingRepository.completedKey: true,
     });
     final prefs = await SharedPreferences.getInstance();
     final fakeConsent = _FakeAdConsentService();
@@ -102,7 +106,10 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.text('Kıble'));
+    // Open Qibla via + Quick Actions -> zero ads.
+    await tester.tap(find.byKey(const Key('nav_quick_actions_button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quick_action_qibla')));
     await tester.pumpAndSettle();
     expect(
       find.descendant(
@@ -111,8 +118,25 @@ void main() {
       ),
       findsNothing,
     );
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
 
-    await tester.tap(find.text("Kur'an"));
+    // Open Tools via + Quick Actions -> 1 banner ad.
+    await tester.tap(find.byKey(const Key('nav_quick_actions_button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('quick_action_tools')));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(ToolsScreen),
+        matching: find.byType(MikatBannerAd),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('nav_tab_quran')));
     await tester.pumpAndSettle();
     expect(
       find.descendant(
@@ -122,18 +146,28 @@ void main() {
       findsNothing,
     );
 
-    await tester.tap(find.text('Araçlar'));
+    await tester.tap(find.byKey(const Key('nav_tab_learn')));
     await tester.pumpAndSettle();
     expect(
       find.descendant(
-        of: find.byType(ToolsScreen),
+        of: find.byType(LearnScreen),
         matching: find.byType(MikatBannerAd),
       ),
-      findsOneWidget,
+      findsNothing,
     );
 
-    // Navigate to Settings and test Privacy Policy + Ad Consent controls.
-    await tester.tap(find.text('Ayarlar'));
+    // Navigate to Profile -> Settings and test Privacy Policy + Ad Consent.
+    await tester.tap(find.byKey(const Key('nav_tab_profile')));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(ProfileScreen),
+        matching: find.byType(MikatBannerAd),
+      ),
+      findsNothing,
+    );
+
+    await tester.tap(find.byKey(const Key('profile_open_settings_tile')));
     await tester.pumpAndSettle();
     expect(
       find.descendant(

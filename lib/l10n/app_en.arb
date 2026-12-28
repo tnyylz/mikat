@@ -312,5 +312,75 @@
     }
   },
   "notifLockScreenVerseToggle": "Daily Verse on Lock Screen",
-  "notifLockScreenVerseSubtitle": "Shows today's verse via Android lock screen notification & widget"
+  "notifLockScreenVerseSubtitle": "Shows today's verse via Android lock screen notification & widget",
+  "navLearn": "Learn",
+  "navProfile": "Profile",
+  "navQuickActions": "Quick Actions",
+  "onboardingTitle": "Welcome to Mîkat",
+  "onboardingSubtitle": "Your calm, offline companion for prayer times, Qibla, and Al-Quran.",
+  "onboardingLocationTitle": "Location Access",
+  "onboardingLocationSubtitle": "For accurate prayer times & Qibla angle",
+  "onboardingNotificationsTitle": "Notifications",
+  "onboardingNotificationsSubtitle": "For prayer times & daily reminders",
+  "onboardingAllowButton": "Allow",
+  "onboardingEnableButton": "Enable",
+  "onboardingEnabledChip": "Enabled",
+  "onboardingManualCityDivider": "Or select city manually",
+  "onboardingCitySearchHint": "Search city, e.g. Istanbul, London",
+  "onboardingContinueAction": "Continue",
+  "onboardingSkipAction": "Skip for now",
+  "mosquesTitle": "Nearby Mosques",
+  "mosquesSubtitle": "Open your device's maps app centered on your active location to find nearby mosques.",
+  "mosquesPresetMosque": "Mosque",
+  "mosquesPresetMasjid": "Masjid",
+  "mosquesPresetFriday": "Friday Mosque",
+  "mosquesOpenMapsButton": "Search in Maps",
+  "mosquesNoLocationTitle": "No location selected yet",
+  "mosquesNoLocationSubtitle": "Choose a city first for accurate nearby results, or launch a general map search.",
+  "mosquesCoordinatesLabel": "Location: {city} ({lat}, {lng})",
+  "@mosquesCoordinatesLabel": {
+    "placeholders": {
+      "city": { "type": "String" },
+      "lat": { "type": "String" },
+      "lng": { "type": "String" }
+    }
+  },
+  "mosquesLaunchError": "Could not open the maps app.",
+  "learnTitle": "Learn",
+  "learnSubtitle": "Step-by-step offline wudu & prayer guide",
+  "learnAllTab": "All",
+  "learnWuduTab": "Wudu",
+  "learnPrayerTab": "Prayer",
+  "learnEmptyTitle": "Verified guide pending",
+  "learnEmptyBody": "Wudu and prayer guide steps will appear here offline once verified from official Diyanet sources.",
+  "learnStepProgress": "Step {current} of {total}",
+  "@learnStepProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "learnPercentCompleted": "{percent}% Completed",
+  "@learnPercentCompleted": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "learnPreviousStep": "Previous",
+  "learnNextStep": "Next",
+  "learnFinishStep": "Done",
+  "profileTitle": "Profile",
+  "profileAccountFreeNote": "Account-free local profile • Stored only on your device",
+  "profileGuestName": "Mîkat Traveler",
+  "profileEditNameTitle": "Display Name",
+  "profileNameHint": "Your name (optional)",
+  "profileSaveNameAction": "Save",
+  "profileStatsTitle": "Activity Summary",
+  "profileStatBookmarks": "Bookmarks",
+  "profileStatLastRead": "Last Read",
+  "profileStatDhikr": "Dhikr",
+  "profileNoReadingYet": "None yet",
+  "profileSettingsSection": "Settings & Preferences",
+  "profileOpenAllSettings": "Open All Settings",
+  "profileReplayOnboarding": "Replay Initial Setup"
 }

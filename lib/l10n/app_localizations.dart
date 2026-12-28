@@ -1306,6 +1306,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shows today\'s verse via Android lock screen notification & widget'**
   String get notifLockScreenVerseSubtitle;
+
+  /// No description provided for @navLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get navLearn;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @navQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get navQuickActions;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Mîkat'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calm, offline companion for prayer times, Qibla, and Al-Quran.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Access'**
+  String get onboardingLocationTitle;
+
+  /// No description provided for @onboardingLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For accurate prayer times & Qibla angle'**
+  String get onboardingLocationSubtitle;
+
+  /// No description provided for @onboardingNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get onboardingNotificationsTitle;
+
+  /// No description provided for @onboardingNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For prayer times & daily reminders'**
+  String get onboardingNotificationsSubtitle;
+
+  /// No description provided for @onboardingAllowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get onboardingAllowButton;
+
+  /// No description provided for @onboardingEnableButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get onboardingEnableButton;
+
+  /// No description provided for @onboardingEnabledChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get onboardingEnabledChip;
+
+  /// No description provided for @onboardingManualCityDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'Or select city manually'**
+  String get onboardingManualCityDivider;
+
+  /// No description provided for @onboardingCitySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search city, e.g. Istanbul, London'**
+  String get onboardingCitySearchHint;
+
+  /// No description provided for @onboardingContinueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinueAction;
+
+  /// No description provided for @onboardingSkipAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get onboardingSkipAction;
+
+  /// No description provided for @mosquesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Mosques'**
+  String get mosquesTitle;
+
+  /// No description provided for @mosquesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your device\'s maps app centered on your active location to find nearby mosques.'**
+  String get mosquesSubtitle;
+
+  /// No description provided for @mosquesPresetMosque.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque'**
+  String get mosquesPresetMosque;
+
+  /// No description provided for @mosquesPresetMasjid.
+  ///
+  /// In en, this message translates to:
+  /// **'Masjid'**
+  String get mosquesPresetMasjid;
+
+  /// No description provided for @mosquesPresetFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday Mosque'**
+  String get mosquesPresetFriday;
+
+  /// No description provided for @mosquesOpenMapsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in Maps'**
+  String get mosquesOpenMapsButton;
+
+  /// No description provided for @mosquesNoLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No location selected yet'**
+  String get mosquesNoLocationTitle;
+
+  /// No description provided for @mosquesNoLocationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city first for accurate nearby results, or launch a general map search.'**
+  String get mosquesNoLocationSubtitle;
+
+  /// No description provided for @mosquesCoordinatesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location: {city} ({lat}, {lng})'**
+  String mosquesCoordinatesLabel(String city, String lat, String lng);
+
+  /// No description provided for @mosquesLaunchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the maps app.'**
+  String get mosquesLaunchError;
+
+  /// No description provided for @learnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get learnTitle;
+
+  /// No description provided for @learnSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step offline wudu & prayer guide'**
+  String get learnSubtitle;
+
+  /// No description provided for @learnAllTab.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get learnAllTab;
+
+  /// No description provided for @learnWuduTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu'**
+  String get learnWuduTab;
+
+  /// No description provided for @learnPrayerTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get learnPrayerTab;
+
+  /// No description provided for @learnEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified guide pending'**
+  String get learnEmptyTitle;
+
+  /// No description provided for @learnEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu and prayer guide steps will appear here offline once verified from official Diyanet sources.'**
+  String get learnEmptyBody;
+
+  /// No description provided for @learnStepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String learnStepProgress(int current, int total);
+
+  /// No description provided for @learnPercentCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% Completed'**
+  String learnPercentCompleted(int percent);
+
+  /// No description provided for @learnPreviousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get learnPreviousStep;
+
+  /// No description provided for @learnNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get learnNextStep;
+
+  /// No description provided for @learnFinishStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get learnFinishStep;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileAccountFreeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Account-free local profile • Stored only on your device'**
+  String get profileAccountFreeNote;
+
+  /// No description provided for @profileGuestName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mîkat Traveler'**
+  String get profileGuestName;
+
+  /// No description provided for @profileEditNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Name'**
+  String get profileEditNameTitle;
+
+  /// No description provided for @profileNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name (optional)'**
+  String get profileNameHint;
+
+  /// No description provided for @profileSaveNameAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSaveNameAction;
+
+  /// No description provided for @profileStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Summary'**
+  String get profileStatsTitle;
+
+  /// No description provided for @profileStatBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get profileStatBookmarks;
+
+  /// No description provided for @profileStatLastRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Read'**
+  String get profileStatLastRead;
+
+  /// No description provided for @profileStatDhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr'**
+  String get profileStatDhikr;
+
+  /// No description provided for @profileNoReadingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get profileNoReadingYet;
+
+  /// No description provided for @profileSettingsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings & Preferences'**
+  String get profileSettingsSection;
+
+  /// No description provided for @profileOpenAllSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open All Settings'**
+  String get profileOpenAllSettings;
+
+  /// No description provided for @profileReplayOnboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay Initial Setup'**
+  String get profileReplayOnboarding;
 }
 
 class _AppLocalizationsDelegate

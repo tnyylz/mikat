@@ -25,28 +25,40 @@ class ToolsScreen extends StatelessWidget {
       VoidCallback onTap,
     })>[
       (
+        key: const Key('tool_card_qibla'),
+        icon: Icons.explore_outlined,
+        label: l10n.navQibla,
+        onTap: () => context.push(AppRoutes.qibla),
+      ),
+      (
+        key: const Key('tool_card_mosques'),
+        icon: Icons.mosque_outlined,
+        label: l10n.mosquesTitle,
+        onTap: () => context.push(AppRoutes.mosques),
+      ),
+      (
         key: const Key('tool_card_dhikr'),
         icon: Icons.touch_app_outlined,
         label: l10n.toolsDhikr,
-        onTap: () => context.go(AppRoutes.toolsDhikr),
+        onTap: () => context.push(AppRoutes.toolsDhikr),
       ),
       (
         key: const Key('tool_card_schedule'),
         icon: Icons.calendar_month_outlined,
         label: l10n.toolsMonthlySchedule,
-        onTap: () => context.go(AppRoutes.toolsSchedule),
+        onTap: () => context.push(AppRoutes.toolsSchedule),
       ),
       (
         key: const Key('tool_card_holy_days'),
         icon: Icons.event_outlined,
         label: l10n.toolsHolyDays,
-        onTap: () => context.go(AppRoutes.toolsHolyDays),
+        onTap: () => context.push(AppRoutes.toolsHolyDays),
       ),
       (
         key: const Key('tool_card_travel'),
         icon: Icons.luggage_outlined,
         label: l10n.toolsTravel,
-        onTap: () => context.go(AppRoutes.toolsTravel),
+        onTap: () => context.push(AppRoutes.toolsTravel),
       ),
     ];
 
@@ -59,7 +71,7 @@ class ToolsScreen extends StatelessWidget {
           AppTokens.spaceLg,
           AppTokens.spaceSm,
           AppTokens.spaceLg,
-          112,
+          AppTokens.spaceLg,
         ),
         children: [
           Padding(

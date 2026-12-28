@@ -17,6 +17,7 @@ import 'package:mikat/features/prayer_times/domain/ramadan_mode.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_settings_controller.dart';
 import 'package:mikat/features/prayer_times/presentation/ramadan_screen.dart';
+import 'package:mikat/features/profile/presentation/profile_controller.dart';
 import 'package:mikat/features/quran/data/daily_ayah_repository.dart';
 import 'package:mikat/features/quran/domain/daily_ayah.dart';
 import 'package:mikat/features/quran/presentation/daily_ayah_share_card.dart';
@@ -199,6 +200,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final hijriOffset = ref.watch(settingsControllerProvider).hijriOffsetDays;
     final ramadanPref =
         ref.watch(settingsControllerProvider).ramadanModePreference;
+    final profile = ref.watch(profileControllerProvider);
 
     final gregorianDate = AppDateFormatters.formatGregorianDate(
       snapshot.nowInCity,
@@ -322,7 +324,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         ),
                       ),
                       Text(
-                        l10n.homeSalam,
+                        profile.hasDisplayName
+                            ? '${l10n.homeSalam}, ${profile.displayName!}'
+                            : l10n.homeSalam,
                         style: theme.textTheme.titleMedium,
                       ),
                     ],
@@ -672,7 +676,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     key: const Key('quick_access_qibla'),
                     icon: Icons.explore_outlined,
                     label: l10n.navQibla,
-                    onTap: () => context.go(AppRoutes.qibla),
+                    onTap: () => context.push(AppRoutes.qibla),
                   ),
                 ),
                 const SizedBox(width: AppTokens.gutter),
@@ -690,7 +694,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     key: const Key('quick_access_dhikr'),
                     icon: Icons.touch_app_outlined,
                     label: l10n.toolsDhikr,
-                    onTap: () => context.go(AppRoutes.toolsDhikr),
+                    onTap: () => context.push(AppRoutes.toolsDhikr),
                   ),
                 ),
               ],
@@ -700,21 +704,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               children: [
                 Expanded(
                   child: _QuickAccessWideTile(
-                    key: const Key('quick_access_all_prayers'),
-                    icon: Icons.access_time,
-                    title: l10n.homeAllPrayersAction,
-                    subtitle: l10n.homeAllPrayersSubtitle,
-                    onTap: () => context.go(AppRoutes.homePrayerTimes),
+                    key: const Key('quick_access_mosques'),
+                    icon: Icons.mosque_outlined,
+                    title: l10n.mosquesTitle,
+                    subtitle: l10n.mosquesPresetMosque,
+                    onTap: () => context.push(AppRoutes.mosques),
                   ),
                 ),
                 const SizedBox(width: AppTokens.gutter),
                 Expanded(
                   child: _QuickAccessWideTile(
-                    key: const Key('quick_access_calendar'),
-                    icon: Icons.calendar_month_outlined,
-                    title: l10n.toolsMonthlySchedule,
-                    subtitle: l10n.toolsHolyDays,
-                    onTap: () => context.go(AppRoutes.toolsSchedule),
+                    key: const Key('quick_access_tools'),
+                    icon: Icons.grid_view_outlined,
+                    title: l10n.navTools,
+                    subtitle:
+                        '${l10n.toolsMonthlySchedule} • ${l10n.toolsTravel}',
+                    onTap: () => context.push(AppRoutes.tools),
                   ),
                 ),
               ],

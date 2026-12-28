@@ -10,6 +10,7 @@ import 'package:mikat/core/services/location/device_location_service.dart';
 import 'package:mikat/core/services/location/location_repository.dart';
 import 'package:mikat/core/services/location/user_location.dart';
 import 'package:mikat/core/services/storage/preferences_storage.dart';
+import 'package:mikat/features/onboarding/data/onboarding_repository.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
 import 'package:mikat/features/settings/data/settings_repository.dart';
 
@@ -50,6 +51,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues({
       SettingsRepository.languageKey: 'tr',
+      OnboardingRepository.completedKey: true,
     });
     final prefs = await SharedPreferences.getInstance();
 
@@ -200,7 +202,9 @@ void main() {
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Ayarlar'));
+    await tester.tap(find.byKey(const Key('nav_tab_profile')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('profile_open_settings_tile')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byKey(const Key('settings_calculation_tile')),

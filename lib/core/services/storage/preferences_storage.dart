@@ -13,6 +13,12 @@ class PreferencesStorage {
     return _preferences.setString(key, value);
   }
 
+  bool? getBool(String key) => _preferences.getBool(key);
+
+  Future<bool> setBool(String key, bool value) {
+    return _preferences.setBool(key, value);
+  }
+
   Future<bool> remove(String key) => _preferences.remove(key);
 }
 

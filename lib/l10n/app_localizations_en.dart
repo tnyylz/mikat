@@ -678,4 +678,173 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifLockScreenVerseSubtitle =>
       'Shows today\'s verse via Android lock screen notification & widget';
+
+  @override
+  String get navLearn => 'Learn';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get navQuickActions => 'Quick Actions';
+
+  @override
+  String get onboardingTitle => 'Welcome to Mîkat';
+
+  @override
+  String get onboardingSubtitle =>
+      'Your calm, offline companion for prayer times, Qibla, and Al-Quran.';
+
+  @override
+  String get onboardingLocationTitle => 'Location Access';
+
+  @override
+  String get onboardingLocationSubtitle =>
+      'For accurate prayer times & Qibla angle';
+
+  @override
+  String get onboardingNotificationsTitle => 'Notifications';
+
+  @override
+  String get onboardingNotificationsSubtitle =>
+      'For prayer times & daily reminders';
+
+  @override
+  String get onboardingAllowButton => 'Allow';
+
+  @override
+  String get onboardingEnableButton => 'Enable';
+
+  @override
+  String get onboardingEnabledChip => 'Enabled';
+
+  @override
+  String get onboardingManualCityDivider => 'Or select city manually';
+
+  @override
+  String get onboardingCitySearchHint => 'Search city, e.g. Istanbul, London';
+
+  @override
+  String get onboardingContinueAction => 'Continue';
+
+  @override
+  String get onboardingSkipAction => 'Skip for now';
+
+  @override
+  String get mosquesTitle => 'Nearby Mosques';
+
+  @override
+  String get mosquesSubtitle =>
+      'Open your device\'s maps app centered on your active location to find nearby mosques.';
+
+  @override
+  String get mosquesPresetMosque => 'Mosque';
+
+  @override
+  String get mosquesPresetMasjid => 'Masjid';
+
+  @override
+  String get mosquesPresetFriday => 'Friday Mosque';
+
+  @override
+  String get mosquesOpenMapsButton => 'Search in Maps';
+
+  @override
+  String get mosquesNoLocationTitle => 'No location selected yet';
+
+  @override
+  String get mosquesNoLocationSubtitle =>
+      'Choose a city first for accurate nearby results, or launch a general map search.';
+
+  @override
+  String mosquesCoordinatesLabel(String city, String lat, String lng) {
+    return 'Location: $city ($lat, $lng)';
+  }
+
+  @override
+  String get mosquesLaunchError => 'Could not open the maps app.';
+
+  @override
+  String get learnTitle => 'Learn';
+
+  @override
+  String get learnSubtitle => 'Step-by-step offline wudu & prayer guide';
+
+  @override
+  String get learnAllTab => 'All';
+
+  @override
+  String get learnWuduTab => 'Wudu';
+
+  @override
+  String get learnPrayerTab => 'Prayer';
+
+  @override
+  String get learnEmptyTitle => 'Verified guide pending';
+
+  @override
+  String get learnEmptyBody =>
+      'Wudu and prayer guide steps will appear here offline once verified from official Diyanet sources.';
+
+  @override
+  String learnStepProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String learnPercentCompleted(int percent) {
+    return '$percent% Completed';
+  }
+
+  @override
+  String get learnPreviousStep => 'Previous';
+
+  @override
+  String get learnNextStep => 'Next';
+
+  @override
+  String get learnFinishStep => 'Done';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileAccountFreeNote =>
+      'Account-free local profile • Stored only on your device';
+
+  @override
+  String get profileGuestName => 'Mîkat Traveler';
+
+  @override
+  String get profileEditNameTitle => 'Display Name';
+
+  @override
+  String get profileNameHint => 'Your name (optional)';
+
+  @override
+  String get profileSaveNameAction => 'Save';
+
+  @override
+  String get profileStatsTitle => 'Activity Summary';
+
+  @override
+  String get profileStatBookmarks => 'Bookmarks';
+
+  @override
+  String get profileStatLastRead => 'Last Read';
+
+  @override
+  String get profileStatDhikr => 'Dhikr';
+
+  @override
+  String get profileNoReadingYet => 'None yet';
+
+  @override
+  String get profileSettingsSection => 'Settings & Preferences';
+
+  @override
+  String get profileOpenAllSettings => 'Open All Settings';
+
+  @override
+  String get profileReplayOnboarding => 'Replay Initial Setup';
 }
