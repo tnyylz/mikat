@@ -159,9 +159,13 @@ void main() {
     // Tap "Paylaş" -> produces PNG bytes and invokes share service.
     await tester.tap(find.byKey(const Key('daily_ayah_share_button')));
     await tester.pump();
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 250)),
-    );
+    await tester.runAsync(() async {
+      final deadline = DateTime.now().add(const Duration(seconds: 3));
+      while (fakeShare.lastPngBytes == null &&
+          DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+      }
+    });
     await tester.pumpAndSettle();
     expect(fakeShare.lastPngBytes, isNotNull);
     expect(fakeShare.lastPngBytes!, isNotEmpty);

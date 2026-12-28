@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Mîkat</string>
     <string name="app_widget_description">Next prayer time and live countdown</string>
+    <string name="daily_verse_widget_description">Daily Quran verse card for Home and Lock Screen</string>
 </resources>

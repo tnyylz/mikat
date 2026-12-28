@@ -38,7 +38,7 @@ class MikatPrayerWidgetProvider : HomeWidgetProvider() {
     ) {
         val rawPayload = widgetData.getString(PAYLOAD_KEY, null)
         val nowMs = System.currentTimeMillis()
-        val parsed = parseNextPrayer(rawPayload, nowMs)
+        val parsed = parseNextPrayers(rawPayload, nowMs)
 
         for (widgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.mikat_prayer_widget)
@@ -57,6 +57,27 @@ class MikatPrayerWidgetProvider : HomeWidgetProvider() {
             views.setTextViewText(R.id.widget_city, parsed.city)
             views.setTextViewText(R.id.widget_prayer_name, parsed.prayerName)
             views.setTextViewText(R.id.widget_prayer_time, parsed.prayerTime)
+
+            if (parsed.slots.isNotEmpty()) {
+                views.setViewVisibility(R.id.widget_slots_row, View.VISIBLE)
+                val labelIds = intArrayOf(
+                    R.id.widget_slot1_label,
+                    R.id.widget_slot2_label,
+                    R.id.widget_slot3_label,
+                )
+                val timeIds = intArrayOf(
+                    R.id.widget_slot1_time,
+                    R.id.widget_slot2_time,
+                    R.id.widget_slot3_time,
+                )
+                for (slotIdx in 0 until 3) {
+                    val slot = parsed.slots.getOrNull(slotIdx)
+                    views.setTextViewText(labelIds[slotIdx], slot?.label ?: "--")
+                    views.setTextViewText(timeIds[slotIdx], slot?.time ?: "--:--")
+                }
+            } else {
+                views.setViewVisibility(R.id.widget_slots_row, View.GONE)
+            }
 
             if (parsed.nextEpochMs != null && parsed.nextEpochMs > nowMs) {
                 val remainingMs = parsed.nextEpochMs - nowMs
@@ -112,13 +133,14 @@ class MikatPrayerWidgetProvider : HomeWidgetProvider() {
         }
     }
 
-    private fun parseNextPrayer(rawJson: String?, nowMs: Long): WidgetDisplayData {
+    private fun parseNextPrayers(rawJson: String?, nowMs: Long): WidgetDisplayData {
         if (rawJson.isNullOrBlank()) {
             return WidgetDisplayData(
                 city = "Mîkat",
                 prayerName = "--",
                 prayerTime = "--:--",
                 nextEpochMs = null,
+                slots = emptyList(),
             )
         }
 
@@ -128,40 +150,63 @@ class MikatPrayerWidgetProvider : HomeWidgetProvider() {
             val noLocation = root.optString("noLocationText", "Mîkat")
             val entries = root.optJSONArray("entries") ?: JSONArray()
 
+            val upcoming = mutableListOf<PrayerSlot>()
+            var firstEpochMs: Long? = null
+
             for (i in 0 until entries.length()) {
                 val entry = entries.getJSONObject(i)
                 val epochMs = entry.optLong("epochMs", 0L)
                 if (epochMs > nowMs) {
-                    return WidgetDisplayData(
-                        city = city,
-                        prayerName = entry.optString("label", "--"),
-                        prayerTime = entry.optString("timeText", "--:--"),
-                        nextEpochMs = epochMs,
+                    if (firstEpochMs == null) firstEpochMs = epochMs
+                    upcoming.add(
+                        PrayerSlot(
+                            label = entry.optString("label", "--"),
+                            time = entry.optString("timeText", "--:--"),
+                        )
                     )
+                    if (upcoming.size == 3) break
                 }
             }
 
-            WidgetDisplayData(
-                city = city,
-                prayerName = noLocation,
-                prayerTime = "--:--",
-                nextEpochMs = null,
-            )
+            if (upcoming.isNotEmpty()) {
+                WidgetDisplayData(
+                    city = city,
+                    prayerName = upcoming[0].label,
+                    prayerTime = upcoming[0].time,
+                    nextEpochMs = firstEpochMs,
+                    slots = upcoming,
+                )
+            } else {
+                WidgetDisplayData(
+                    city = city,
+                    prayerName = noLocation,
+                    prayerTime = "--:--",
+                    nextEpochMs = null,
+                    slots = emptyList(),
+                )
+            }
         } catch (_: Exception) {
             WidgetDisplayData(
                 city = "Mîkat",
                 prayerName = "--",
                 prayerTime = "--:--",
                 nextEpochMs = null,
+                slots = emptyList(),
             )
         }
     }
+
+    private data class PrayerSlot(
+        val label: String,
+        val time: String,
+    )
 
     private data class WidgetDisplayData(
         val city: String,
         val prayerName: String,
         val prayerTime: String,
         val nextEpochMs: Long?,
+        val slots: List<PrayerSlot>,
     )
 
     companion object {

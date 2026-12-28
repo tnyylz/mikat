@@ -93,6 +93,7 @@ class NotificationSettings {
     Map<PrayerName, PrayerNotificationRule>? rules,
     this.fridayReminder = const FridayReminderSettings(),
     this.ramadanRemindersEnabled = true,
+    this.lockScreenVerseEnabled = false,
   }) : rules = Map<PrayerName, PrayerNotificationRule>.unmodifiable(
           rules ?? defaultRules(),
         );
@@ -141,6 +142,8 @@ class NotificationSettings {
               FridayReminderSettings.defaultMinutesBeforeDhuhr;
       final ramadanRemindersEnabled =
           (map['ramadanRemindersEnabled'] as bool?) ?? true;
+      final lockScreenVerseEnabled =
+          (map['lockScreenVerseEnabled'] as bool?) ?? false;
 
       return NotificationSettings(
         rules: parsedRules,
@@ -149,6 +152,7 @@ class NotificationSettings {
           minutesBeforeDhuhr: fridayMinutes.clamp(15, 180),
         ),
         ramadanRemindersEnabled: ramadanRemindersEnabled,
+        lockScreenVerseEnabled: lockScreenVerseEnabled,
       );
     } on FormatException {
       return NotificationSettings();
@@ -160,6 +164,7 @@ class NotificationSettings {
   final Map<PrayerName, PrayerNotificationRule> rules;
   final FridayReminderSettings fridayReminder;
   final bool ramadanRemindersEnabled;
+  final bool lockScreenVerseEnabled;
 
   PrayerNotificationRule ruleFor(PrayerName prayer) {
     return rules[prayer] ??
@@ -176,6 +181,7 @@ class NotificationSettings {
       rules: updated,
       fridayReminder: fridayReminder,
       ramadanRemindersEnabled: ramadanRemindersEnabled,
+      lockScreenVerseEnabled: lockScreenVerseEnabled,
     );
   }
 
@@ -184,6 +190,7 @@ class NotificationSettings {
       rules: rules,
       fridayReminder: reminder,
       ramadanRemindersEnabled: ramadanRemindersEnabled,
+      lockScreenVerseEnabled: lockScreenVerseEnabled,
     );
   }
 
@@ -192,6 +199,16 @@ class NotificationSettings {
       rules: rules,
       fridayReminder: fridayReminder,
       ramadanRemindersEnabled: enabled,
+      lockScreenVerseEnabled: lockScreenVerseEnabled,
+    );
+  }
+
+  NotificationSettings withLockScreenVerseEnabled(bool enabled) {
+    return NotificationSettings(
+      rules: rules,
+      fridayReminder: fridayReminder,
+      ramadanRemindersEnabled: ramadanRemindersEnabled,
+      lockScreenVerseEnabled: enabled,
     );
   }
 
@@ -209,6 +226,7 @@ class NotificationSettings {
         'minutesBeforeDhuhr': fridayReminder.minutesBeforeDhuhr,
       },
       'ramadanRemindersEnabled': ramadanRemindersEnabled,
+      'lockScreenVerseEnabled': lockScreenVerseEnabled,
     });
   }
 }

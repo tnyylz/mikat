@@ -38,6 +38,26 @@ abstract final class QiblaCalculator {
     return normalizeDegrees(_toDegrees(bearingRadians));
   }
 
+  /// Great-circle distance in kilometers from ([latitude], [longitude]) to the Kaaba.
+  static double distanceToKaabaKm({
+    required double latitude,
+    required double longitude,
+  }) {
+    const earthRadiusKm = 6371.0;
+    final dLat = _toRadians(kaabaLatitude - latitude);
+    final dLon = _toRadians(kaabaLongitude - longitude);
+    final lat1 = _toRadians(latitude);
+    final lat2 = _toRadians(kaabaLatitude);
+
+    final a = math.sin(dLon / 2) *
+            math.sin(dLon / 2) *
+            math.cos(lat1) *
+            math.cos(lat2) +
+        math.sin(dLat / 2) * math.sin(dLat / 2);
+    final c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
+    return earthRadiusKm * c;
+  }
+
   /// Converts a magnetic north heading into a true north heading by adding
   /// the local magnetic declination (`east positive, west negative`).
   static double applyMagneticDeclination({

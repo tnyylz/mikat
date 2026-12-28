@@ -1168,6 +1168,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Open-Source Licenses'**
   String get sourcesViewOpenSourceLicenses;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Morning'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Afternoon'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Evening'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeSalam.
+  ///
+  /// In en, this message translates to:
+  /// **'As-salamu alaykum'**
+  String get homeSalam;
+
+  /// No description provided for @homeUntilPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {prayer}'**
+  String homeUntilPrayer(String prayer);
+
+  /// No description provided for @homeQuickAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Access'**
+  String get homeQuickAccessTitle;
+
+  /// No description provided for @homeAllPrayersAction.
+  ///
+  /// In en, this message translates to:
+  /// **'All Times'**
+  String get homeAllPrayersAction;
+
+  /// No description provided for @homeAllPrayersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule & Karahah'**
+  String get homeAllPrayersSubtitle;
+
+  /// No description provided for @homeTapForAllPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'View all prayer times'**
+  String get homeTapForAllPrayers;
+
+  /// No description provided for @prayerTimesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Prayer Times'**
+  String get prayerTimesTitle;
+
+  /// No description provided for @prayerNextBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get prayerNextBadge;
+
+  /// No description provided for @prayerPassedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get prayerPassedBadge;
+
+  /// No description provided for @prayerNextActiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Active Prayer'**
+  String get prayerNextActiveLabel;
+
+  /// No description provided for @kerahatLegendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Voluntary prayers are discouraged during the three solar transition windows marked below in Champagne Gold.'**
+  String get kerahatLegendBody;
+
+  /// No description provided for @kerahatAfterSunriseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Karahah • Post-Sunrise'**
+  String get kerahatAfterSunriseTitle;
+
+  /// No description provided for @kerahatAfterSunriseDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min after Sunrise'**
+  String kerahatAfterSunriseDesc(int minutes);
+
+  /// No description provided for @kerahatBeforeDhuhrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Karahah • Solar Zenith'**
+  String get kerahatBeforeDhuhrTitle;
+
+  /// No description provided for @kerahatBeforeDhuhrDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min before Dhuhr'**
+  String kerahatBeforeDhuhrDesc(int minutes);
+
+  /// No description provided for @kerahatBeforeMaghribTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Karahah • Pre-Maghrib'**
+  String get kerahatBeforeMaghribTitle;
+
+  /// No description provided for @kerahatBeforeMaghribDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min before Maghrib'**
+  String kerahatBeforeMaghribDesc(int minutes);
+
+  /// No description provided for @prayerInDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'in {duration}'**
+  String prayerInDuration(String duration);
+
+  /// No description provided for @notifLockScreenVerseToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Verse on Lock Screen'**
+  String get notifLockScreenVerseToggle;
+
+  /// No description provided for @notifLockScreenVerseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows today\'s verse via Android lock screen notification & widget'**
+  String get notifLockScreenVerseSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -52,6 +52,7 @@ class _MikatAppState extends ConsumerState<MikatApp> {
       ref
           .read(notificationControllerProvider.notifier)
           .rescheduleFromCurrentState();
+      ref.read(notificationControllerProvider.notifier).syncLockScreenVerse();
       ref.read(adConsentControllerProvider.notifier).initialize();
       _syncHomeWidget();
     });
@@ -93,6 +94,7 @@ class _MikatAppState extends ConsumerState<MikatApp> {
     ref.listen(settingsControllerProvider, (previous, next) {
       if (previous?.languagePreference != next.languagePreference) {
         _syncHomeWidget();
+        ref.read(notificationControllerProvider.notifier).syncLockScreenVerse();
       }
     });
 

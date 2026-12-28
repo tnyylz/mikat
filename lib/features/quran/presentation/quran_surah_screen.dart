@@ -98,39 +98,23 @@ class _QuranSurahScreenState extends ConsumerState<QuranSurahScreen> {
     return Scaffold(
       appBar: AppBar(
         title: surahAsync.maybeWhen(
-          data: (surah) => Text(
-            surah?.summary.localizedName(localeCode) ??
-                l10n.navQuran,
+          data: (surah) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                surah?.summary.localizedName(localeCode) ?? l10n.navQuran,
+              ),
+              if (surah != null)
+                Text(
+                  l10n.quranAyahCount(surah.ayahs.length.toString()),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: themeColors.mutedText,
+                  ),
+                ),
+            ],
           ),
           orElse: () => Text(l10n.navQuran),
         ),
-        actions: [
-          IconButton(
-            key: const Key('quran_font_decrease'),
-            onPressed: prefsController.decreaseFontSize,
-            tooltip: l10n.quranDecreaseFont,
-            icon: const Icon(Icons.text_decrease),
-          ),
-          IconButton(
-            key: const Key('quran_font_increase'),
-            onPressed: prefsController.increaseFontSize,
-            tooltip: l10n.quranIncreaseFont,
-            icon: const Icon(Icons.text_increase),
-          ),
-          IconButton(
-            key: const Key('quran_translation_toggle'),
-            onPressed: prefsController.toggleTranslation,
-            tooltip: l10n.quranToggleTranslation,
-            icon: Icon(
-              readerPrefs.showTranslation
-                  ? Icons.translate
-                  : Icons.translate_outlined,
-              color: readerPrefs.showTranslation
-                  ? theme.colorScheme.primary
-                  : themeColors.mutedText,
-            ),
-          ),
-        ],
       ),
       body: surahAsync.when(
         loading: () => const AppLoadingView(),
@@ -156,124 +140,224 @@ class _QuranSurahScreenState extends ConsumerState<QuranSurahScreen> {
             totalAyahs: surah.ayahs.length,
           );
 
-          return ListView.separated(
-            controller: _scrollController,
-            padding: const EdgeInsets.all(AppTokens.spaceMd),
-            itemCount: surah.ayahs.length,
-            separatorBuilder: (_, _) =>
-                const SizedBox(height: AppTokens.spaceSm),
-            itemBuilder: (context, index) {
-              final ayah = surah.ayahs[index];
-              final ayahKey = _ayahKeys.putIfAbsent(
-                ayah.ayahNumber,
-                GlobalKey.new,
-              );
-              final isBookmarked = readerPrefs.isBookmarked(
-                ayah.surahNumber,
-                ayah.ayahNumber,
-              );
-              final isLastRead =
-                  readerPrefs.lastReadAyahForSurah(ayah.surahNumber) ==
-                      ayah.ayahNumber;
-              final translation = ayah.translationForLocale(localeCode);
+          final showBismillah =
+              widget.surahNumber != 1 && widget.surahNumber != 9;
 
-              return KeyedSubtree(
-                key: ayahKey,
-                child: Card(
-                key: Key('quran_ayah_card_${ayah.ayahNumber}'),
-                clipBehavior: Clip.antiAlias,
-                shape: RoundedRectangleBorder(
-                  borderRadius: AppTokens.cardBorderRadius,
-                  side: isLastRead
-                      ? BorderSide(
-                          color: themeColors.accentOrnament,
-                          width: 2.0,
-                        )
-                      : BorderSide.none,
+          return Column(
+            children: [
+              // Stitch reader control bar (A- / A+ + Translation switch)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppTokens.spaceLg,
+                  AppTokens.spaceXs,
+                  AppTokens.spaceLg,
+                  AppTokens.spaceSm,
                 ),
-                child: InkWell(
-                  onTap: () => prefsController.saveLastRead(
-                    ayah.surahNumber,
-                    ayah.ayahNumber,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppTokens.spaceMd,
+                    vertical: 6,
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppTokens.spaceMd),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
+                  decoration: BoxDecoration(
+                    color: themeColors.card,
+                    borderRadius: AppTokens.pillBorderRadius,
+                    border: Border.all(color: themeColors.border),
+                    boxShadow: AppTokens.softShadow,
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.emerald.withValues(alpha: 0.14),
+                          borderRadius: AppTokens.pillBorderRadius,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppTokens.spaceSm,
-                                vertical: AppTokens.spaceXs,
-                              ),
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.primary
-                                    .withValues(alpha: 0.12),
-                                borderRadius: AppTokens.cardBorderRadius,
-                              ),
-                              child: Text(
-                                '${ayah.ayahNumber}',
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: theme.colorScheme.primary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                            const Spacer(),
                             IconButton(
-                              key: Key(
-                                'quran_bookmark_ayah_${ayah.ayahNumber}',
-                              ),
-                              onPressed: () => prefsController.toggleBookmark(
-                                ayah.surahNumber,
-                                ayah.ayahNumber,
-                              ),
-                              tooltip: l10n.quranBookmarkTooltip,
-                              icon: Icon(
-                                isBookmarked
-                                    ? Icons.bookmark
-                                    : Icons.bookmark_outline,
-                                color: isBookmarked
-                                    ? theme.colorScheme.primary
-                                    : themeColors.mutedText,
-                              ),
+                              key: const Key('quran_font_decrease'),
+                              onPressed: prefsController.decreaseFontSize,
+                              tooltip: l10n.quranDecreaseFont,
+                              icon: const Icon(Icons.text_decrease, size: 20),
+                            ),
+                            IconButton(
+                              key: const Key('quran_font_increase'),
+                              onPressed: prefsController.increaseFontSize,
+                              tooltip: l10n.quranIncreaseFont,
+                              icon: const Icon(Icons.text_increase, size: 20),
                             ),
                           ],
                         ),
-                        const SizedBox(height: AppTokens.spaceSm),
-                        Directionality(
+                      ),
+                      const Spacer(),
+                      Text(
+                        l10n.quranToggleTranslation,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: themeColors.mutedText,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: AppTokens.spaceSm),
+                      Switch(
+                        key: const Key('quran_translation_toggle'),
+                        value: readerPrefs.showTranslation,
+                        onChanged: (_) => prefsController.toggleTranslation(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: ListView.separated(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.fromLTRB(
+                    AppTokens.spaceLg,
+                    AppTokens.spaceSm,
+                    AppTokens.spaceLg,
+                    112,
+                  ),
+                  itemCount: surah.ayahs.length + (showBismillah ? 1 : 0),
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(height: AppTokens.gutter),
+                  itemBuilder: (context, rawIndex) {
+                    if (showBismillah && rawIndex == 0) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppTokens.spaceMd,
+                        ),
+                        child: Directionality(
                           textDirection: TextDirection.rtl,
                           child: Text(
-                            ayah.arabicText,
-                            key: Key('quran_arabic_${ayah.ayahNumber}'),
-                            textAlign: TextAlign.right,
+                            'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',
+                            textAlign: TextAlign.center,
                             style: AppTheme.arabicTextStyle(
                               fontSize: readerPrefs.arabicFontSize,
                               color: theme.colorScheme.onSurface,
                             ),
                           ),
                         ),
-                        if (readerPrefs.showTranslation &&
-                            translation != null &&
-                            translation.isNotEmpty) ...[
-                          const SizedBox(height: AppTokens.spaceMd),
-                          Text(
-                            translation,
-                            key: Key('quran_translation_${ayah.ayahNumber}'),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: themeColors.mutedText,
+                      );
+                    }
+
+                    final index = showBismillah ? rawIndex - 1 : rawIndex;
+                    final ayah = surah.ayahs[index];
+                    final ayahKey = _ayahKeys.putIfAbsent(
+                      ayah.ayahNumber,
+                      GlobalKey.new,
+                    );
+                    final isBookmarked = readerPrefs.isBookmarked(
+                      ayah.surahNumber,
+                      ayah.ayahNumber,
+                    );
+                    final isLastRead =
+                        readerPrefs.lastReadAyahForSurah(ayah.surahNumber) ==
+                            ayah.ayahNumber;
+                    final translation = ayah.translationForLocale(localeCode);
+
+                    return KeyedSubtree(
+                      key: ayahKey,
+                      child: Card(
+                        key: Key('quran_ayah_card_${ayah.ayahNumber}'),
+                        clipBehavior: Clip.antiAlias,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: AppTokens.cardBorderRadius,
+                          side: isLastRead
+                              ? const BorderSide(
+                                  color: AppColors.emerald,
+                                  width: 2.0,
+                                )
+                              : BorderSide(color: themeColors.border),
+                        ),
+                        child: InkWell(
+                          onTap: () => prefsController.saveLastRead(
+                            ayah.surahNumber,
+                            ayah.ayahNumber,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppTokens.spaceMd),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.emerald
+                                            .withValues(alpha: 0.16),
+                                        borderRadius:
+                                            AppTokens.pillBorderRadius,
+                                      ),
+                                      child: Text(
+                                        '${ayah.surahNumber}:${ayah.ayahNumber}',
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(
+                                          color: theme.colorScheme.primary,
+                                        ),
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    IconButton(
+                                      key: Key(
+                                        'quran_bookmark_ayah_${ayah.ayahNumber}',
+                                      ),
+                                      onPressed: () =>
+                                          prefsController.toggleBookmark(
+                                        ayah.surahNumber,
+                                        ayah.ayahNumber,
+                                      ),
+                                      tooltip: l10n.quranBookmarkTooltip,
+                                      icon: Icon(
+                                        isBookmarked
+                                            ? Icons.bookmark
+                                            : Icons.bookmark_outline,
+                                        color: isBookmarked
+                                            ? theme.colorScheme.primary
+                                            : themeColors.mutedText,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: AppTokens.spaceSm),
+                                Directionality(
+                                  textDirection: TextDirection.rtl,
+                                  child: Text(
+                                    ayah.arabicText,
+                                    key: Key('quran_arabic_${ayah.ayahNumber}'),
+                                    textAlign: TextAlign.right,
+                                    style: AppTheme.arabicTextStyle(
+                                      fontSize: readerPrefs.arabicFontSize,
+                                      color: theme.colorScheme.onSurface,
+                                    ),
+                                  ),
+                                ),
+                                if (readerPrefs.showTranslation &&
+                                    translation != null &&
+                                    translation.isNotEmpty) ...[
+                                  const SizedBox(height: AppTokens.spaceMd),
+                                  Text(
+                                    translation,
+                                    key: Key(
+                                      'quran_translation_${ayah.ayahNumber}',
+                                    ),
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: themeColors.mutedText,
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
                           ),
-                        ],
-                      ],
-                    ),
-                  ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
-              );
-            },
+            ],
           );
         },
       ),

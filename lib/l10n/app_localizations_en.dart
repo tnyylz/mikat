@@ -597,4 +597,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcesViewOpenSourceLicenses => 'View Open-Source Licenses';
+
+  @override
+  String get homeGreetingMorning => 'Good Morning';
+
+  @override
+  String get homeGreetingAfternoon => 'Good Afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good Evening';
+
+  @override
+  String get homeSalam => 'As-salamu alaykum';
+
+  @override
+  String homeUntilPrayer(String prayer) {
+    return 'Until $prayer';
+  }
+
+  @override
+  String get homeQuickAccessTitle => 'Quick Access';
+
+  @override
+  String get homeAllPrayersAction => 'All Times';
+
+  @override
+  String get homeAllPrayersSubtitle => 'Schedule & Karahah';
+
+  @override
+  String get homeTapForAllPrayers => 'View all prayer times';
+
+  @override
+  String get prayerTimesTitle => 'Daily Prayer Times';
+
+  @override
+  String get prayerNextBadge => 'Next';
+
+  @override
+  String get prayerPassedBadge => 'Passed';
+
+  @override
+  String get prayerNextActiveLabel => 'Next Active Prayer';
+
+  @override
+  String get kerahatLegendBody =>
+      'Voluntary prayers are discouraged during the three solar transition windows marked below in Champagne Gold.';
+
+  @override
+  String get kerahatAfterSunriseTitle => 'Karahah • Post-Sunrise';
+
+  @override
+  String kerahatAfterSunriseDesc(int minutes) {
+    return '$minutes min after Sunrise';
+  }
+
+  @override
+  String get kerahatBeforeDhuhrTitle => 'Karahah • Solar Zenith';
+
+  @override
+  String kerahatBeforeDhuhrDesc(int minutes) {
+    return '$minutes min before Dhuhr';
+  }
+
+  @override
+  String get kerahatBeforeMaghribTitle => 'Karahah • Pre-Maghrib';
+
+  @override
+  String kerahatBeforeMaghribDesc(int minutes) {
+    return '$minutes min before Maghrib';
+  }
+
+  @override
+  String prayerInDuration(String duration) {
+    return 'in $duration';
+  }
+
+  @override
+  String get notifLockScreenVerseToggle => 'Daily Verse on Lock Screen';
+
+  @override
+  String get notifLockScreenVerseSubtitle =>
+      'Shows today\'s verse via Android lock screen notification & widget';
 }

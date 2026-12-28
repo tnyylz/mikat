@@ -8,7 +8,7 @@ import 'package:mikat/core/widgets/app_state_views.dart';
 import 'package:mikat/features/calendar/data/holy_days_repository.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
-/// Displays verified religious days from `holy_days.json`.
+/// Stitch-styled religious days list loaded from `holy_days.json`.
 class HolyDaysScreen extends ConsumerWidget {
   const HolyDaysScreen({super.key});
 
@@ -41,10 +41,15 @@ class HolyDaysScreen extends ConsumerWidget {
           }
 
           return ListView.separated(
-            padding: const EdgeInsets.all(AppTokens.spaceMd),
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.spaceLg,
+              AppTokens.spaceSm,
+              AppTokens.spaceLg,
+              112,
+            ),
             itemCount: items.length,
             separatorBuilder: (_, _) =>
-                const SizedBox(height: AppTokens.spaceSm),
+                const SizedBox(height: AppTokens.gutter),
             itemBuilder: (context, index) {
               final item = items[index];
               final parsed = item.parsedDate;
@@ -54,6 +59,9 @@ class HolyDaysScreen extends ConsumerWidget {
                       parsed,
                       localeCode: localeCode,
                     );
+              final hijriDate = parsed == null
+                  ? ''
+                  : AppDateFormatters.formatHijriDate(parsed, l10n: l10n);
 
               return Card(
                 child: Padding(
@@ -61,26 +69,74 @@ class HolyDaysScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: AppColors.emerald.withValues(alpha: 0.14),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.nights_stay_outlined,
+                              size: 20,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                          const Spacer(),
+                          if (hijriDate.isNotEmpty)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: themeColors.champagneSurface,
+                                borderRadius: AppTokens.pillBorderRadius,
+                                border: Border.all(
+                                  color: themeColors.champagneBorder,
+                                ),
+                              ),
+                              child: Text(
+                                hijriDate,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: theme.colorScheme.onSurface,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppTokens.spaceSm),
                       Text(
                         item.localizedTitle(localeCode),
                         style: theme.textTheme.titleMedium,
                       ),
                       const SizedBox(height: AppTokens.spaceXs),
-                      Text(
-                        formattedDate,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: themeColors.mutedText,
-                        ),
-                      ),
-                      if (item.source.isNotEmpty) ...[
-                        const SizedBox(height: AppTokens.spaceXs),
-                        Text(
-                          item.source,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: themeColors.mutedText,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              formattedDate,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                          if (item.source.isNotEmpty)
+                            Flexible(
+                              child: Text(
+                                item.source,
+                                textAlign: TextAlign.right,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: themeColors.mutedText,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                     ],
                   ),
                 ),

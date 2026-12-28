@@ -1,11 +1,16 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:mikat/app/theme/app_colors.dart';
+import 'package:mikat/app/theme/app_tokens.dart';
 import 'package:mikat/features/calendar/presentation/holy_days_screen.dart';
 import 'package:mikat/features/calendar/presentation/monthly_schedule_screen.dart';
 import 'package:mikat/features/dhikr/presentation/dhikr_screen.dart';
 import 'package:mikat/features/home/presentation/home_screen.dart';
+import 'package:mikat/features/prayer_times/presentation/daily_prayer_times_screen.dart';
 import 'package:mikat/features/qibla/presentation/qibla_screen.dart';
 import 'package:mikat/features/quran/presentation/quran_screen.dart';
 import 'package:mikat/features/quran/presentation/quran_surah_screen.dart';
@@ -19,6 +24,7 @@ import 'package:mikat/l10n/app_localizations.dart';
 /// Top-level route paths for the 5-tab application shell.
 abstract final class AppRoutes {
   static const String home = '/home';
+  static const String homePrayerTimes = '/home/prayer-times';
   static const String qibla = '/qibla';
   static const String quran = '/quran';
   static const String tools = '/tools';
@@ -51,6 +57,13 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
               GoRoute(
                 path: AppRoutes.home,
                 builder: (context, state) => const HomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'prayer-times',
+                    builder: (context, state) =>
+                        const DailyPrayerTimesScreen(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -139,7 +152,7 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
   );
 }
 
-/// Bottom navigation scaffold matching `PROJE.md` Section 3 tab order.
+/// Bottom navigation scaffold with glassmorphic floating pill bar.
 class AppScaffoldShell extends StatelessWidget {
   const AppScaffoldShell({
     super.key,
@@ -151,44 +164,81 @@ class AppScaffoldShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final themeColors = theme.extension<AppThemeColors>()!;
+    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (index) {
-          navigationShell.goBranch(
-            index,
-            initialLocation: index == navigationShell.currentIndex,
-          );
-        },
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
-            label: l10n.navHome,
+      bottomNavigationBar: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.fromLTRB(
+          AppTokens.spaceLg,
+          0,
+          AppTokens.spaceLg,
+          AppTokens.spaceSm,
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: AppTokens.pillBorderRadius,
+            boxShadow: AppTokens.softShadow,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.explore_outlined),
-            selectedIcon: const Icon(Icons.explore),
-            label: l10n.navQibla,
+          child: ClipRRect(
+            borderRadius: AppTokens.pillBorderRadius,
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? themeColors.card.withValues(alpha: 0.85)
+                      : Colors.white.withValues(alpha: 0.82),
+                  borderRadius: AppTokens.pillBorderRadius,
+                  border: Border.all(
+                    color: isDark
+                        ? themeColors.border
+                        : Colors.white.withValues(alpha: 0.65),
+                  ),
+                ),
+                child: NavigationBar(
+                  selectedIndex: navigationShell.currentIndex,
+                  onDestinationSelected: (index) {
+                    navigationShell.goBranch(
+                      index,
+                      initialLocation: index == navigationShell.currentIndex,
+                    );
+                  },
+                  destinations: [
+                    NavigationDestination(
+                      icon: const Icon(Icons.home_outlined),
+                      selectedIcon: const Icon(Icons.home),
+                      label: l10n.navHome,
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.explore_outlined),
+                      selectedIcon: const Icon(Icons.explore),
+                      label: l10n.navQibla,
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.menu_book_outlined),
+                      selectedIcon: const Icon(Icons.menu_book),
+                      label: l10n.navQuran,
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.grid_view_outlined),
+                      selectedIcon: const Icon(Icons.grid_view),
+                      label: l10n.navTools,
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.settings_outlined),
+                      selectedIcon: const Icon(Icons.settings),
+                      label: l10n.navSettings,
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.menu_book_outlined),
-            selectedIcon: const Icon(Icons.menu_book),
-            label: l10n.navQuran,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.grid_view_outlined),
-            selectedIcon: const Icon(Icons.grid_view),
-            label: l10n.navTools,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings),
-            label: l10n.navSettings,
-          ),
-        ],
+        ),
       ),
     );
   }

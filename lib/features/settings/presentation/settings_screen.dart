@@ -46,7 +46,12 @@ class SettingsScreen extends ConsumerWidget {
         title: Text(l10n.navSettings),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppTokens.spaceMd),
+        padding: const EdgeInsets.fromLTRB(
+          AppTokens.spaceLg,
+          AppTokens.spaceSm,
+          AppTokens.spaceLg,
+          112,
+        ),
         children: [
           Padding(
             padding: const EdgeInsets.only(
@@ -335,9 +340,17 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   child: ListTile(
                     key: const Key('settings_privacy_policy_tile'),
-                    leading: Icon(
-                      Icons.privacy_tip_outlined,
-                      color: theme.colorScheme.primary,
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald.withValues(alpha: 0.14),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.privacy_tip_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
                     title: Text(l10n.privacyPolicyTitle),
                     subtitle: Text(l10n.privacyPolicySubtitle),
@@ -357,9 +370,17 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   child: ListTile(
                     key: const Key('settings_ad_consent_tile'),
-                    leading: Icon(
-                      Icons.ads_click_outlined,
-                      color: theme.colorScheme.primary,
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald.withValues(alpha: 0.14),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.ads_click_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
                     title: Text(l10n.adConsentTitle),
                     subtitle: Text(l10n.adConsentSubtitle),
@@ -390,9 +411,17 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   child: ListTile(
                     key: const Key('settings_sources_licenses_tile'),
-                    leading: Icon(
-                      Icons.info_outline,
-                      color: theme.colorScheme.primary,
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald.withValues(alpha: 0.14),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.info_outline,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
                     title: Text(l10n.sourcesLicensesTitle),
                     subtitle: Text(l10n.sourcesLicensesSubtitle),
@@ -401,6 +430,15 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceLg),
+          Center(
+            child: Text(
+              '${l10n.appTitle} • v1.0.0',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: themeColors.mutedText,
+              ),
             ),
           ),
         ],

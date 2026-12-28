@@ -7,7 +7,8 @@ import 'package:mikat/app/theme/app_tokens.dart';
 import 'package:mikat/core/services/ads/mikat_banner_ad.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
-/// Tools hub listing Dhikr counter, Monthly schedule, Holy Days, and Travel.
+/// Stitch-styled Tools hub listing Dhikr counter, Monthly schedule, Holy Days,
+/// and Travel, with bottom banner ad.
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
 
@@ -21,7 +22,7 @@ class ToolsScreen extends StatelessWidget {
       Key key,
       IconData icon,
       String label,
-      VoidCallback? onTap,
+      VoidCallback onTap,
     })>[
       (
         key: const Key('tool_card_dhikr'),
@@ -54,13 +55,15 @@ class ToolsScreen extends StatelessWidget {
         title: Text(l10n.navTools),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppTokens.spaceMd),
+        padding: const EdgeInsets.fromLTRB(
+          AppTokens.spaceLg,
+          AppTokens.spaceSm,
+          AppTokens.spaceLg,
+          112,
+        ),
         children: [
           Padding(
-            padding: const EdgeInsets.only(
-              left: AppTokens.spaceXs,
-              bottom: AppTokens.spaceMd,
-            ),
+            padding: const EdgeInsets.only(bottom: AppTokens.spaceMd),
             child: Text(
               l10n.toolsPlaceholderSubtitle,
               style: theme.textTheme.bodyMedium?.copyWith(
@@ -69,7 +72,7 @@ class ToolsScreen extends StatelessWidget {
             ),
           ),
           for (var i = 0; i < tools.length; i++) ...[
-            if (i > 0) const SizedBox(height: AppTokens.spaceSm),
+            if (i > 0) const SizedBox(height: AppTokens.gutter),
             Card(
               key: tools[i].key,
               clipBehavior: Clip.antiAlias,
@@ -78,22 +81,36 @@ class ToolsScreen extends StatelessWidget {
                   minHeight: AppTokens.minTouchTarget,
                 ),
                 child: ListTile(
-                  leading: Icon(
-                    tools[i].icon,
-                    color: theme.colorScheme.primary,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: AppTokens.spaceMd,
+                    vertical: 6,
+                  ),
+                  leading: Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: AppColors.emerald.withValues(alpha: 0.14),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      tools[i].icon,
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
                   title: Text(tools[i].label),
-                  trailing: tools[i].onTap != null
-                      ? const Icon(Icons.chevron_right)
-                      : null,
+                  trailing: Icon(
+                    Icons.chevron_right,
+                    color: themeColors.mutedText,
+                  ),
                   onTap: tools[i].onTap,
                 ),
               ),
             ),
           ],
+          const SizedBox(height: AppTokens.spaceLg),
+          const MikatBannerAd(),
         ],
       ),
-      bottomNavigationBar: const MikatBannerAd(),
     );
   }
 }

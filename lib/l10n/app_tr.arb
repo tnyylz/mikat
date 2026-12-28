@@ -254,5 +254,63 @@
   "sourcesQuranNoticeBody": "Kur'an Arapça metni: Tanzil Quran Text (v1.1, Copyright (C) 2007-2026 Tanzil Project, CC BY 3.0, https://tanzil.net — metin değiştirilmeden kullanılmıştır). Türkçe meal: Elmalılı Hamdi Yazır (Tanzil). İngilizce meal: Marmaduke Pickthall (1930, Tanzil).",
   "sourcesContactTitle": "İletişim",
   "sourcesContactBody": "Geri bildirim ve destek için Google Play mağaza sayfasındaki geliştirici iletişim e-postası yayın öncesi eklenecektir.",
-  "sourcesViewOpenSourceLicenses": "Açık Kaynak Lisanslarını Gör"
+  "sourcesViewOpenSourceLicenses": "Açık Kaynak Lisanslarını Gör",
+  "homeGreetingMorning": "Günaydın",
+  "homeGreetingAfternoon": "İyi Günler",
+  "homeGreetingEvening": "İyi Akşamlar",
+  "homeSalam": "Selamünaleyküm",
+  "homeUntilPrayer": "{prayer} vaktine kadar",
+  "@homeUntilPrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuickAccessTitle": "Hızlı Erişim",
+  "homeAllPrayersAction": "Tüm Vakitler",
+  "homeAllPrayersSubtitle": "Kerahat ve Bildirimler",
+  "homeTapForAllPrayers": "Tüm vakitleri gör",
+  "prayerTimesTitle": "Günlük Namaz Vakitleri",
+  "prayerNextBadge": "Sıradaki",
+  "prayerPassedBadge": "Geçti",
+  "prayerNextActiveLabel": "Sıradaki Aktif Vakit",
+  "kerahatLegendBody": "Aşağıda şampanya tonunda işaretlenen üç güneş geçiş aralığında nafile namaz kılmak mekruhtur.",
+  "kerahatAfterSunriseTitle": "Kerahat • İşrak Öncesi",
+  "kerahatAfterSunriseDesc": "Güneş doğuşundan sonra {minutes} dk",
+  "@kerahatAfterSunriseDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "kerahatBeforeDhuhrTitle": "Kerahat • İstiva (Zeval)",
+  "kerahatBeforeDhuhrDesc": "Öğle vaktinden {minutes} dk önce",
+  "@kerahatBeforeDhuhrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "kerahatBeforeMaghribTitle": "Kerahat • İsfirar",
+  "kerahatBeforeMaghribDesc": "Akşam vaktinden {minutes} dk önce",
+  "@kerahatBeforeMaghribDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerInDuration": "{duration} kaldı",
+  "@prayerInDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "notifLockScreenVerseToggle": "Kilit ekranında Günün Ayeti",
+  "notifLockScreenVerseSubtitle": "Android kilit ekranı bildirimi ve widget olarak günlük ayeti gösterir"
 }

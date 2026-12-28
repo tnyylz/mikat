@@ -135,62 +135,68 @@ class _MonthlyScheduleScreenState extends ConsumerState<MonthlyScheduleScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppTokens.spaceMd,
+              AppTokens.spaceLg,
               AppTokens.spaceSm,
+              AppTokens.spaceLg,
               AppTokens.spaceMd,
-              AppTokens.spaceSm,
             ),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppTokens.spaceSm,
-                  vertical: AppTokens.spaceXs,
-                ),
-                child: Row(
-                  children: [
-                    IconButton(
-                      key: const Key('schedule_prev_month'),
-                      onPressed: () => _shiftMonth(-1),
-                      icon: const Icon(Icons.chevron_left),
-                    ),
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            monthLabel,
-                            key: const Key('schedule_month_label'),
-                            style: theme.textTheme.titleMedium,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTokens.spaceSm,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: themeColors.card,
+                borderRadius: AppTokens.pillBorderRadius,
+                border: Border.all(color: themeColors.border),
+                boxShadow: AppTokens.softShadow,
+              ),
+              child: Row(
+                children: [
+                  IconButton(
+                    key: const Key('schedule_prev_month'),
+                    onPressed: () => _shiftMonth(-1),
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Text(
+                          monthLabel,
+                          key: const Key('schedule_month_label'),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        Text(
+                          '${location.cityName} • ${localizedMethodName(settings.effectiveMethod(countryCode: location.countryCode), l10n)}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: themeColors.mutedText,
                           ),
-                          Text(
-                            location.cityName,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: themeColors.mutedText,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    IconButton(
-                      key: const Key('schedule_next_month'),
-                      onPressed: () => _shiftMonth(1),
-                      icon: const Icon(Icons.chevron_right),
-                    ),
-                  ],
-                ),
+                  ),
+                  IconButton(
+                    key: const Key('schedule_next_month'),
+                    onPressed: () => _shiftMonth(1),
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
               ),
             ),
           ),
           Expanded(
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(
-                AppTokens.spaceMd,
+                AppTokens.spaceLg,
                 0,
-                AppTokens.spaceMd,
-                AppTokens.spaceMd,
+                AppTokens.spaceLg,
+                112,
               ),
               itemCount: days.length,
               separatorBuilder: (_, _) =>
-                  const SizedBox(height: AppTokens.spaceSm),
+                  const SizedBox(height: AppTokens.gutter),
               itemBuilder: (context, index) {
                 final dayTimes = days[index];
                 final isToday = dayTimes.year == todayInCity.year &&
@@ -204,14 +210,17 @@ class _MonthlyScheduleScreenState extends ConsumerState<MonthlyScheduleScreen> {
 
                 return Card(
                   key: Key('schedule_day_${dayTimes.day}'),
+                  color: isToday
+                      ? AppColors.emerald.withValues(alpha: 0.14)
+                      : themeColors.card,
                   shape: RoundedRectangleBorder(
                     borderRadius: AppTokens.cardBorderRadius,
                     side: isToday
-                        ? BorderSide(
-                            color: themeColors.accentOrnament,
+                        ? const BorderSide(
+                            color: AppColors.emerald,
                             width: 2.0,
                           )
-                        : BorderSide.none,
+                        : BorderSide(color: themeColors.border),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(AppTokens.spaceMd),
@@ -228,12 +237,26 @@ class _MonthlyScheduleScreenState extends ConsumerState<MonthlyScheduleScreen> {
                               ),
                             ),
                             const Spacer(),
-                            Text(
-                              hijri,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: themeColors.mutedText,
+                            if (hijri.isNotEmpty)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: themeColors.champagneSurface,
+                                  borderRadius: AppTokens.pillBorderRadius,
+                                  border: Border.all(
+                                    color: themeColors.champagneBorder,
+                                  ),
+                                ),
+                                child: Text(
+                                  hijri,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: theme.colorScheme.onSurface,
+                                  ),
+                                ),
                               ),
-                            ),
                           ],
                         ),
                         const SizedBox(height: AppTokens.spaceSm),
@@ -251,8 +274,9 @@ class _MonthlyScheduleScreenState extends ConsumerState<MonthlyScheduleScreen> {
                                   ),
                                   const SizedBox(height: AppTokens.spaceXs),
                                   Text(
-                                    AppDateFormatters.formatTime24(
+                                    AppDateFormatters.formatTime(
                                       dayTimes.timeFor(prayer),
+                                      localeCode: localeCode,
                                     ),
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       fontWeight: FontWeight.w600,

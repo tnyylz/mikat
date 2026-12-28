@@ -598,4 +598,85 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sourcesViewOpenSourceLicenses => 'Açık Kaynak Lisanslarını Gör';
+
+  @override
+  String get homeGreetingMorning => 'Günaydın';
+
+  @override
+  String get homeGreetingAfternoon => 'İyi Günler';
+
+  @override
+  String get homeGreetingEvening => 'İyi Akşamlar';
+
+  @override
+  String get homeSalam => 'Selamünaleyküm';
+
+  @override
+  String homeUntilPrayer(String prayer) {
+    return '$prayer vaktine kadar';
+  }
+
+  @override
+  String get homeQuickAccessTitle => 'Hızlı Erişim';
+
+  @override
+  String get homeAllPrayersAction => 'Tüm Vakitler';
+
+  @override
+  String get homeAllPrayersSubtitle => 'Kerahat ve Bildirimler';
+
+  @override
+  String get homeTapForAllPrayers => 'Tüm vakitleri gör';
+
+  @override
+  String get prayerTimesTitle => 'Günlük Namaz Vakitleri';
+
+  @override
+  String get prayerNextBadge => 'Sıradaki';
+
+  @override
+  String get prayerPassedBadge => 'Geçti';
+
+  @override
+  String get prayerNextActiveLabel => 'Sıradaki Aktif Vakit';
+
+  @override
+  String get kerahatLegendBody =>
+      'Aşağıda şampanya tonunda işaretlenen üç güneş geçiş aralığında nafile namaz kılmak mekruhtur.';
+
+  @override
+  String get kerahatAfterSunriseTitle => 'Kerahat • İşrak Öncesi';
+
+  @override
+  String kerahatAfterSunriseDesc(int minutes) {
+    return 'Güneş doğuşundan sonra $minutes dk';
+  }
+
+  @override
+  String get kerahatBeforeDhuhrTitle => 'Kerahat • İstiva (Zeval)';
+
+  @override
+  String kerahatBeforeDhuhrDesc(int minutes) {
+    return 'Öğle vaktinden $minutes dk önce';
+  }
+
+  @override
+  String get kerahatBeforeMaghribTitle => 'Kerahat • İsfirar';
+
+  @override
+  String kerahatBeforeMaghribDesc(int minutes) {
+    return 'Akşam vaktinden $minutes dk önce';
+  }
+
+  @override
+  String prayerInDuration(String duration) {
+    return '$duration kaldı';
+  }
+
+  @override
+  String get notifLockScreenVerseToggle => 'Kilit ekranında Günün Ayeti';
+
+  @override
+  String get notifLockScreenVerseSubtitle =>
+      'Android kilit ekranı bildirimi ve widget olarak günlük ayeti gösterir';
 }

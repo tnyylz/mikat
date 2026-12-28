@@ -9,8 +9,8 @@ import 'package:mikat/features/prayer_times/domain/prayer_name.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
-/// Settings screen for per-prayer notifications, Android permissions, and
-/// Friday reminder.
+/// Stitch-styled settings screen for per-prayer notifications, Android
+/// permissions, Friday Surah Al-Kahf reminder, and Ramadan reminders.
 class NotificationSettingsScreen extends ConsumerWidget {
   const NotificationSettingsScreen({super.key});
 
@@ -22,132 +22,77 @@ class NotificationSettingsScreen extends ConsumerWidget {
     final settings = ref.watch(notificationControllerProvider);
     final controller = ref.read(notificationControllerProvider.notifier);
     final permissionsAsync = ref.watch(notificationPermissionsProvider);
+    final activePrayerCount =
+        PrayerName.values.where((p) => settings.ruleFor(p).enabled).length;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.settingsNotifications),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppTokens.spaceMd),
+        padding: const EdgeInsets.fromLTRB(
+          AppTokens.spaceLg,
+          AppTokens.spaceSm,
+          AppTokens.spaceLg,
+          112,
+        ),
         children: [
-          permissionsAsync.when(
-            loading: () => const SizedBox.shrink(),
-            error: (_, _) => const SizedBox.shrink(),
-            data: (permissions) {
-              final allGranted = permissions.notificationsGranted &&
-                  permissions.exactAlarmsGranted;
-
-              return Card(
-                key: const Key('notif_permissions_card'),
-                shape: RoundedRectangleBorder(
-                  borderRadius: AppTokens.cardBorderRadius,
-                  side: BorderSide(
-                    color: allGranted
-                        ? theme.colorScheme.primary.withValues(alpha: 0.35)
-                        : themeColors.accentOrnament,
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(AppTokens.spaceMd),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        l10n.notifPermissionsTitle,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: AppTokens.spaceXs),
-                      if (!permissions.notificationsGranted)
-                        Text(
-                          l10n.notifPermissionNotificationsDenied,
-                          key: const Key('notif_denied_notice'),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: themeColors.mutedText,
-                          ),
-                        )
-                      else if (!permissions.exactAlarmsGranted)
-                        Text(
-                          l10n.notifPermissionExactDenied,
-                          key: const Key('exact_alarm_denied_notice'),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: themeColors.mutedText,
-                          ),
-                        )
-                      else
-                        Text(
-                          l10n.notifPermissionAllGranted,
-                          key: const Key('notif_all_granted_notice'),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: themeColors.mutedText,
-                          ),
-                        ),
-                      if (!allGranted) ...[
-                        const SizedBox(height: AppTokens.spaceMd),
-                        FilledButton.icon(
-                          key: const Key('notif_request_permissions_button'),
-                          onPressed: controller.requestPermissionsAndRefresh,
-                          icon: const Icon(Icons.notifications_active_outlined),
-                          label: Text(l10n.notifRequestPermissionsButton),
-                        ),
+          // Featured Friday Reminder card (Stitch hero card)
+          Container(
+            decoration: BoxDecoration(
+              color: themeColors.card,
+              gradient: theme.brightness == Brightness.dark
+                  ? null
+                  : LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        themeColors.champagneSurface,
+                        AppColors.emerald.withValues(alpha: 0.12),
                       ],
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: AppTokens.spaceLg),
-          _SectionTitle(label: l10n.notifPrayersSection),
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (var i = 0; i < PrayerName.values.length; i++) ...[
-                  if (i > 0)
-                    Divider(
-                      height: 1,
-                      indent: AppTokens.spaceMd,
-                      endIndent: AppTokens.spaceMd,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
                     ),
-                  _PrayerNotificationTile(
-                    prayer: PrayerName.values[i],
-                    rule: settings.ruleFor(PrayerName.values[i]),
-                    onToggle: (enabled) =>
-                        controller.setPrayerEnabled(PrayerName.values[i], enabled),
-                    onOffsetChanged: (offset) =>
-                        controller.setPrayerOffset(PrayerName.values[i], offset),
-                  ),
-                ],
-              ],
+              borderRadius: AppTokens.cardBorderRadiusLg,
+              border: Border.all(
+                color: AppColors.emerald.withValues(alpha: 0.35),
+              ),
+              boxShadow: AppTokens.softShadow,
             ),
-          ),
-          const SizedBox(height: AppTokens.spaceLg),
-          _SectionTitle(label: l10n.notifFridaySection),
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: AppTokens.minTouchTarget,
+            child: Material(
+              color: Colors.transparent,
+              child: Column(
+                children: [
+                  SwitchListTile(
+                  key: const Key('friday_reminder_switch'),
+                  secondary: Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: AppColors.emerald.withValues(alpha: 0.18),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.menu_book_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
-                  child: SwitchListTile(
-                    key: const Key('friday_reminder_switch'),
-                    title: Text(l10n.notifFridayToggle),
-                    value: settings.fridayReminder.enabled,
-                    onChanged: controller.setFridayReminderEnabled,
+                  title: Text(l10n.notifFridayToggle),
+                  subtitle: Text(
+                    l10n.notifFridayBody,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: themeColors.mutedText,
+                    ),
                   ),
+                  value: settings.fridayReminder.enabled,
+                  onChanged: controller.setFridayReminderEnabled,
                 ),
                 if (settings.fridayReminder.enabled) ...[
-                  Divider(
-                    height: 1,
-                    indent: AppTokens.spaceMd,
-                    endIndent: AppTokens.spaceMd,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
-                  ),
                   Padding(
-                    padding: const EdgeInsets.all(AppTokens.spaceMd),
+                    padding: const EdgeInsets.fromLTRB(
+                      AppTokens.spaceMd,
+                      0,
+                      AppTokens.spaceMd,
+                      AppTokens.spaceMd,
+                    ),
                     child: Wrap(
                       spacing: AppTokens.spaceSm,
                       runSpacing: AppTokens.spaceSm,
@@ -172,48 +117,192 @@ class NotificationSettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
+          ),
+
+          const SizedBox(height: AppTokens.spaceMd),
+
+          // Permissions card
+          permissionsAsync.when(
+            loading: () => const SizedBox.shrink(),
+            error: (_, _) => const SizedBox.shrink(),
+            data: (permissions) {
+              final allGranted = permissions.notificationsGranted &&
+                  permissions.exactAlarmsGranted;
+
+              return Container(
+                key: const Key('notif_permissions_card'),
+                padding: const EdgeInsets.all(AppTokens.spaceMd),
+                decoration: BoxDecoration(
+                  color: allGranted
+                      ? themeColors.card
+                      : themeColors.champagneSurface,
+                  borderRadius: AppTokens.cardBorderRadius,
+                  border: Border.all(
+                    color: allGranted
+                        ? AppColors.emerald.withValues(alpha: 0.4)
+                        : themeColors.champagneBorder,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          allGranted
+                              ? Icons.verified_user_outlined
+                              : Icons.notifications_paused_outlined,
+                          color: allGranted
+                              ? theme.colorScheme.primary
+                              : themeColors.champagneText,
+                        ),
+                        const SizedBox(width: AppTokens.spaceSm),
+                        Expanded(
+                          child: Text(
+                            l10n.notifPermissionsTitle,
+                            style: theme.textTheme.titleMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppTokens.spaceXs),
+                    if (!permissions.notificationsGranted)
+                      Text(
+                        l10n.notifPermissionNotificationsDenied,
+                        key: const Key('notif_denied_notice'),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: themeColors.mutedText,
+                        ),
+                      )
+                    else if (!permissions.exactAlarmsGranted)
+                      Text(
+                        l10n.notifPermissionExactDenied,
+                        key: const Key('exact_alarm_denied_notice'),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: themeColors.mutedText,
+                        ),
+                      )
+                    else
+                      Text(
+                        l10n.notifPermissionAllGranted,
+                        key: const Key('notif_all_granted_notice'),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: themeColors.mutedText,
+                        ),
+                      ),
+                    if (!allGranted) ...[
+                      const SizedBox(height: AppTokens.spaceMd),
+                      FilledButton.icon(
+                        key: const Key('notif_request_permissions_button'),
+                        onPressed: controller.requestPermissionsAndRefresh,
+                        icon: const Icon(Icons.notifications_active_outlined),
+                        label: Text(l10n.notifRequestPermissionsButton),
+                      ),
+                    ],
+                  ],
+                ),
+              );
+            },
+          ),
+
           const SizedBox(height: AppTokens.spaceLg),
-          _SectionTitle(label: l10n.ramadanModeTitle),
+
+          Row(
+            children: [
+              Text(
+                l10n.notifPrayersSection.toUpperCase(),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: themeColors.mutedText,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                '$activePrayerCount / ${PrayerName.values.length}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: themeColors.mutedText,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppTokens.spaceSm),
+
+          for (var i = 0; i < PrayerName.values.length; i++) ...[
+            if (i > 0) const SizedBox(height: AppTokens.gutter),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: _PrayerNotificationTile(
+                prayer: PrayerName.values[i],
+                rule: settings.ruleFor(PrayerName.values[i]),
+                onToggle: (enabled) => controller.setPrayerEnabled(
+                  PrayerName.values[i],
+                  enabled,
+                ),
+                onOffsetChanged: (offset) => controller.setPrayerOffset(
+                  PrayerName.values[i],
+                  offset,
+                ),
+              ),
+            ),
+          ],
+
+          const SizedBox(height: AppTokens.spaceLg),
+          Text(
+            l10n.ramadanModeTitle.toUpperCase(),
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: themeColors.mutedText,
+            ),
+          ),
+          const SizedBox(height: AppTokens.spaceSm),
           Card(
             clipBehavior: Clip.antiAlias,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minHeight: AppTokens.minTouchTarget,
+            child: SwitchListTile(
+              key: const Key('ramadan_reminders_switch'),
+              secondary: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppColors.emerald.withValues(alpha: 0.14),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.nights_stay_outlined,
+                  color: theme.colorScheme.primary,
+                ),
               ),
-              child: SwitchListTile(
-                key: const Key('ramadan_reminders_switch'),
-                title: Text(l10n.notifRamadanToggle),
-                value: settings.ramadanRemindersEnabled,
-                onChanged: controller.setRamadanRemindersEnabled,
+              title: Text(l10n.notifRamadanToggle),
+              value: settings.ramadanRemindersEnabled,
+              onChanged: controller.setRamadanRemindersEnabled,
+            ),
+          ),
+          const SizedBox(height: AppTokens.gutter),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: SwitchListTile(
+              key: const Key('lock_screen_verse_switch'),
+              secondary: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: themeColors.champagneSurface,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.lock_outline,
+                  color: themeColors.champagneText,
+                ),
               ),
+              title: Text(l10n.notifLockScreenVerseToggle),
+              subtitle: Text(
+                l10n.notifLockScreenVerseSubtitle,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: themeColors.mutedText,
+                ),
+              ),
+              value: settings.lockScreenVerseEnabled,
+              onChanged: controller.setLockScreenVerseEnabled,
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final themeColors = theme.extension<AppThemeColors>()!;
-
-    return Padding(
-      padding: const EdgeInsets.only(
-        left: AppTokens.spaceXs,
-        bottom: AppTokens.spaceSm,
-      ),
-      child: Text(
-        label,
-        style: theme.textTheme.labelLarge?.copyWith(
-          color: themeColors.mutedText,
-        ),
       ),
     );
   }
@@ -232,6 +321,23 @@ class _PrayerNotificationTile extends StatelessWidget {
   final ValueChanged<bool> onToggle;
   final ValueChanged<NotificationTimingOffset> onOffsetChanged;
 
+  IconData _iconFor(PrayerName prayer) {
+    switch (prayer) {
+      case PrayerName.fajr:
+        return Icons.wb_twilight;
+      case PrayerName.sunrise:
+        return Icons.wb_sunny_outlined;
+      case PrayerName.dhuhr:
+        return Icons.light_mode_outlined;
+      case PrayerName.asr:
+        return Icons.sunny;
+      case PrayerName.maghrib:
+        return Icons.nights_stay_outlined;
+      case PrayerName.isha:
+        return Icons.bedtime_outlined;
+    }
+  }
+
   String _offsetLabel(NotificationTimingOffset offset, AppLocalizations l10n) {
     switch (offset) {
       case NotificationTimingOffset.onTime:
@@ -246,18 +352,34 @@ class _PrayerNotificationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final themeColors = theme.extension<AppThemeColors>()!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppTokens.minTouchTarget),
-          child: SwitchListTile(
-            key: Key('notif_switch_${prayer.name}'),
-            title: Text(localizedPrayerName(prayer, l10n)),
-            value: rule.enabled,
-            onChanged: onToggle,
+        SwitchListTile(
+          key: Key('notif_switch_${prayer.name}'),
+          secondary: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: rule.enabled
+                  ? AppColors.emerald.withValues(alpha: 0.14)
+                  : themeColors.iconWell,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              _iconFor(prayer),
+              size: 20,
+              color: rule.enabled
+                  ? theme.colorScheme.primary
+                  : themeColors.mutedText,
+            ),
           ),
+          title: Text(localizedPrayerName(prayer, l10n)),
+          value: rule.enabled,
+          onChanged: onToggle,
         ),
         if (rule.enabled)
           Padding(
@@ -265,7 +387,7 @@ class _PrayerNotificationTile extends StatelessWidget {
               AppTokens.spaceMd,
               0,
               AppTokens.spaceMd,
-              AppTokens.spaceSm,
+              AppTokens.spaceMd,
             ),
             child: Wrap(
               spacing: AppTokens.spaceSm,

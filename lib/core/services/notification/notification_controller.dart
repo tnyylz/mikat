@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:mikat/core/services/location/location_controller.dart';
+import 'package:mikat/core/services/widget/daily_verse_lock_screen_service.dart';
 import 'package:mikat/features/prayer_times/domain/prayer_name.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_schedule_providers.dart';
 import 'package:mikat/features/prayer_times/presentation/prayer_settings_controller.dart';
+import 'package:mikat/features/quran/data/daily_ayah_repository.dart';
+import 'package:mikat/features/quran/domain/daily_ayah.dart';
 import 'package:mikat/features/settings/domain/app_preferences.dart';
 import 'package:mikat/features/settings/presentation/settings_controller.dart';
 import 'package:mikat/l10n/app_localizations.dart';
@@ -70,6 +73,34 @@ class NotificationController extends Notifier<NotificationSettings> {
     state = updated;
     await ref.read(notificationRepositoryProvider).saveSettings(updated);
     await rescheduleFromCurrentState();
+  }
+
+  Future<void> setLockScreenVerseEnabled(bool enabled) async {
+    final updated = state.withLockScreenVerseEnabled(enabled);
+    state = updated;
+    await ref.read(notificationRepositoryProvider).saveSettings(updated);
+    await syncLockScreenVerse();
+  }
+
+  Future<void> syncLockScreenVerse() async {
+    final l10n = _resolveActiveLocalizations();
+    final localeCode = l10n is AppLocalizationsEn ? 'en' : 'tr';
+    final ayahs = await ref.read(dailyAyahRepositoryProvider).loadAll();
+    final now = ref.read(clockProvider)();
+    final todayAyah = selectDailyAyah(ayahs, now);
+
+    final lockService = ref.read(dailyVerseLockScreenServiceProvider);
+    await lockService.syncWidget(
+      ayah: todayAyah,
+      l10n: l10n,
+      localeCode: localeCode,
+    );
+    await lockService.setLockScreenNotificationEnabled(
+      enabled: state.lockScreenVerseEnabled,
+      ayah: todayAyah,
+      l10n: l10n,
+      localeCode: localeCode,
+    );
   }
 
   Future<NotificationPermissionState> requestPermissionsAndRefresh() async {

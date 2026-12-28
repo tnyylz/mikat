@@ -90,7 +90,8 @@ Alt menü: **Ana Sayfa · Kur'an · + (Hızlı İşlemler) · Öğren · Profil*
 
 | Ekran | Yukarıdan aşağıya |
 |---|---|
-| Ana Sayfa | Şehir ve tarih (miladi, hicri) · geri sayım kartı · hızlı erişim (Kıble, Araçlar, Yakındaki camiler) · 6 vakit (sıradaki çerçeveli) · kerahat · günün ayeti · banner |
+| Ana Sayfa | Şehir/karşılama başlığı · halka geri sayım ve 3 noktalı zaman çizelgesi (dokununca Günlük Vakitler açılır) · günün ayeti · hızlı erişim · banner |
+| Günlük Vakitler | Şehir, tarih ve hesaplama çipi · sonraki aktif vakit ilerleme kartı · 6 vakit ve şampanya renkli kerahat aralıkları (vakit bazlı bildirim düğmeli) |
 | Kur'an | Devam et kartı · çoklu yer imleri · sure listesi → okuma ekranı (sure bazlı kaldığı ayetten devam) |
 | `+` (Hızlı İşlemler) | Zikirmatik, Kıble, Yakındaki camiler, Aylık çizelge, Dini günler ve Yolculuk için tek dokunuşluk menü |
 | Öğren | Abdest rehberi · Namaz rehberi (adım adım, internetsiz) |
@@ -100,17 +101,24 @@ Alt menü: **Ana Sayfa · Kur'an · + (Hızlı İşlemler) · Öğren · Profil*
 Her ekranda yükleniyor, hata, boş ve izin yok durumları tasarlanır.
 
 ## 4. Tasarım sistemi
+Stitch "Noor Sanctuary" tasarım sistemi esas alınır (sade + cam görünümü, tek zümrüt vurgu).
+
 | Rol | Açık | Koyu |
 |---|---|---|
-| Zemin | #F6F4EE | #101815 |
-| Kart | #FFFFFF | #1A2622 |
-| Ana renk | #1F5C4D | #2F7A66 |
-| Vurgu (süs, çerçeve) | #C9A25E | #D4B374 |
-| Metin | #1E2A26 | #ECEFEA |
+| Zemin | #FCFDFC | #101810 |
+| Kart | #FFFFFF | #1A241A |
+| Ana renk (yazı, ikon, düğme) | #006E01 | #13EC13 |
+| Zümrüt vurgu (yalnızca dolgu: halka, aktif nokta, `+` düğmesi, rozet) | #13EC13 | #13EC13 |
+| Metin | #0F172A | #E8F5DF |
+| İkincil metin | #64748B | #B5CCC1 |
+| Kerahat (şampanya) | #F3E5AB tonları | #F3E5AB tonları |
 
-- Altın rengi açık zeminde yazı için kullanılmaz. Metin kontrastı en az 4.5:1.
-- Yazı: Arayüz için Inter, Arapça için Amiri Quran (ikisi de uygulamaya gömülü).
-- Aralıklar 4/8/16/24; köşe yarıçapı 12; dokunma alanı en az 48 dp.
+- `#13EC13` ve `#0FA80F` açık zeminde yazı için kullanılmaz; yeşil yazı `#006E01`. Metin kontrastı en az 4.5:1.
+- Yazı: Arayüz için Inter, Arapça için Amiri Quran, meal/ayet vurgusu için Playfair Display İtalik (hepsi uygulamaya gömülü, OFL lisanslı).
+- Aralıklar 4/8/12/16/24/32; kart köşesi 16 (büyük kart 24); çip, düğme ve alt menü hap şeklinde; dokunma alanı en az 48 dp.
+- Yumuşak gölge (`0 4 20 -2 / %5`), ince kenarlık (`#F1F5F9`), cam görünümlü alt menü.
+- Marka adı her yerde **Mîkat**; Stitch'teki "Noor Sanctuary", avatar fotoğrafı ve örnek metinler kullanılmaz.
+- Saat: Türkçede 24 saat, İngilizcede AM/PM.
 - Sade, az animasyon; sağdan sola Arapça doğru hizalanır.
 
 ## 5. Mimari

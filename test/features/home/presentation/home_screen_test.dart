@@ -73,7 +73,7 @@ void main() {
   });
 
   testWidgets(
-      'HomeScreen renders city, dates, countdown, 6 prayers with gold next frame, and kerahat section',
+      'HomeScreen renders dashboard ring, Quick Access, and opens DailyPrayerTimesScreen with kerahat',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({
       SettingsRepository.languageKey: 'tr',
@@ -105,6 +105,10 @@ void main() {
     expect(find.byKey(const Key('home_countdown_card')), findsOneWidget);
     expect(find.byKey(const Key('home_countdown_text')), findsOneWidget);
 
+    // Tap circular countdown card -> opens DailyPrayerTimesScreen.
+    await tester.tap(find.byKey(const Key('home_countdown_card')));
+    await tester.pumpAndSettle();
+
     for (final prayer in ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']) {
       await tester.scrollUntilVisible(
         find.byKey(Key('prayer_row_$prayer')),
@@ -121,13 +125,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Dhuhr is the next prayer -> must have the gold accent border (width 2.0).
+    // Dhuhr is the next prayer -> must have the vibrant emerald border (width 2.0).
     final dhuhrCard = tester.widget<Card>(find.byKey(const Key('prayer_row_dhuhr')));
     final dhuhrShape = dhuhrCard.shape! as RoundedRectangleBorder;
-    expect(dhuhrShape.side.color, AppColors.lightAccent);
+    expect(dhuhrShape.side.color, AppColors.emerald);
     expect(dhuhrShape.side.width, 2.0);
 
-    // Non-next rows do not have a gold border.
+    // Non-next rows do not have the active emerald border.
     await tester.scrollUntilVisible(
       find.byKey(const Key('prayer_row_fajr')),
       -120,
@@ -136,19 +140,19 @@ void main() {
     await tester.pumpAndSettle();
     final fajrCard = tester.widget<Card>(find.byKey(const Key('prayer_row_fajr')));
     final fajrShape = fajrCard.shape! as RoundedRectangleBorder;
-    expect(fajrShape.side, BorderSide.none);
+    expect(fajrShape.side.width, 1.0);
 
-    // Kerahat section is visible with Diyanet durations enabled.
+    // Kerahat section is visible on DailyPrayerTimesScreen.
     await tester.scrollUntilVisible(
       find.byKey(const Key('kerahat_section')),
-      120,
+      -120,
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.byKey(const Key('kerahat_section')), findsOneWidget);
   });
 
   testWidgets(
-      'Calculation settings update Asr (Hanafi) and Dhuhr offset on HomeScreen',
+      'Calculation settings update Asr (Hanafi) and Dhuhr offset on DailyPrayerTimesScreen',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({
       SettingsRepository.languageKey: 'tr',
@@ -173,6 +177,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.tap(find.byKey(const Key('home_countdown_card')));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('prayer_time_dhuhr')),
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
     final initialDhuhr = tester
         .widget<Text>(find.byKey(const Key('prayer_time_dhuhr')))
         .data!;
@@ -186,12 +198,14 @@ void main() {
         .widget<Text>(find.byKey(const Key('prayer_time_asr')))
         .data!;
 
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Ayarlar'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byKey(const Key('settings_calculation_tile')),
       150,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.byType(Scrollable).last,
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('settings_calculation_tile')));
@@ -202,7 +216,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const Key('adjust_inc_dhuhr')),
       150,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.byType(Scrollable).last,
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('adjust_inc_dhuhr')));
@@ -212,10 +226,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ana Sayfa'));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('home_countdown_card')));
+    await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
       find.byKey(const Key('prayer_time_dhuhr')),
-      -120,
+      120,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
