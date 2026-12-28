@@ -30,6 +30,10 @@ class SourcesAndLicensesScreen extends StatelessWidget {
         body: l10n.sourcesLearnBody,
       ),
       (
+        title: l10n.sourcesTravelTitle,
+        body: l10n.sourcesTravelBody,
+      ),
+      (
         title: l10n.sourcesContactTitle,
         body: l10n.sourcesContactBody,
       ),

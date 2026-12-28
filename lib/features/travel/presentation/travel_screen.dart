@@ -84,10 +84,14 @@ class TravelScreen extends ConsumerWidget {
                                     color: theme.colorScheme.primary,
                                   ),
                                   const SizedBox(width: 4),
-                                  Text(
-                                    content.duas[i].localizedTitle(localeCode),
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: theme.colorScheme.primary,
+                                  Flexible(
+                                    child: Text(
+                                      content.duas[i]
+                                          .localizedTitle(localeCode),
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                        color: theme.colorScheme.primary,
+                                      ),
                                     ),
                                   ),
                                 ],

@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,12 +10,26 @@ import 'package:mikat/features/travel/presentation/travel_screen.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
 void main() {
-  test('bundled duas.json is empty until verified data is added', () async {
+  test('bundled duas.json contains verified Diyanet duas and seferilik notes',
+      () async {
     final repo = TravelRepository(
       assetLoader: (path) async => File(path).readAsStringSync(),
     );
     final content = await repo.loadContent();
-    expect(content.isEmpty, isTrue);
+
+    expect(content.duas, hasLength(4));
+    expect(content.seferilikNotes, hasLength(3));
+    for (final dua in content.duas) {
+      expect(dua.arabicText, isNotEmpty);
+      expect(dua.meaningTr, isNotEmpty);
+      expect(dua.meaningEn, isNotEmpty);
+      expect(dua.source, isNotEmpty);
+    }
+    for (final note in content.seferilikNotes) {
+      expect(note.madhabDifferencesTr, isNotEmpty);
+      expect(note.madhabDifferencesEn, isNotEmpty);
+      expect(note.source, contains('kurul.diyanet.gov.tr'));
+    }
   });
 
   testWidgets('TravelScreen shows empty state when data is empty', (
@@ -45,39 +58,16 @@ void main() {
     expect(find.byKey(const Key('travel_empty_state')), findsOneWidget);
   });
 
-  testWidgets('TravelScreen renders synthetic duas and seferilik notes', (
-    WidgetTester tester,
-  ) async {
-    final syntheticJson = jsonEncode({
-      'duas': [
-        {
-          'titleTr': 'TEST VERİSİ DUA BAŞLIK',
-          'titleEn': 'TEST DATA DUA TITLE',
-          'arabicText': 'TEST VERİSİ DUA ARAPÇA',
-          'transliteration': 'TEST VERİSİ OKUNUŞ',
-          'meaningTr': 'TEST VERİSİ DUA ANLAM',
-          'meaningEn': 'TEST DATA DUA MEANING',
-          'source': 'TEST VERİSİ DUA KAYNAK',
-        },
-      ],
-      'seferilikNotes': [
-        {
-          'titleTr': 'TEST VERİSİ SEFERİLİK',
-          'titleEn': 'TEST DATA SEFERILIK',
-          'bodyTr': 'TEST VERİSİ AÇIKLAMA',
-          'bodyEn': 'TEST DATA BODY',
-          'madhabDifferencesTr': 'TEST VERİSİ MEZHEP FARKI',
-          'madhabDifferencesEn': 'TEST DATA MADHAB DIFF',
-          'source': 'TEST VERİSİ SEFERİLİK KAYNAK',
-        },
-      ],
-    });
+  testWidgets(
+      'TravelScreen renders bundled Diyanet duas and expandable seferilik notes',
+      (WidgetTester tester) async {
+    final raw = File(TravelRepository.assetPath).readAsStringSync();
 
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           travelRepositoryProvider.overrideWithValue(
-            TravelRepository(assetLoader: (_) async => syntheticJson),
+            TravelRepository(assetLoader: (_) async => raw),
           ),
         ],
         child: MaterialApp(
@@ -91,9 +81,16 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('TEST VERİSİ DUA BAŞLIK'), findsOneWidget);
-    expect(find.text('TEST VERİSİ DUA ARAPÇA'), findsOneWidget);
-    expect(find.text('TEST VERİSİ SEFERİLİK'), findsOneWidget);
-    expect(find.text('TEST VERİSİ MEZHEP FARKI'), findsOneWidget);
+    expect(find.text('Binek / Taşıt Duası (Zuhruf, 43/13-14)'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Seferîliğin Başlangıcı ve Namazların Kısaltılması'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.text('Seferîliğin Başlangıcı ve Namazların Kısaltılması'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Hanefî mezhebine göre'), findsWidgets);
   });
 }

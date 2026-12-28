@@ -384,5 +384,7 @@
   "profileOpenAllSettings": "Tüm Ayarları Aç",
   "profileReplayOnboarding": "Başlangıç Kurulumunu Göster",
   "sourcesLearnTitle": "Abdest ve Namaz Rehberi",
-  "sourcesLearnBody": "Abdest, teyemmüm ve örnek namaz kılınışı metinleri T.C. Diyanet İşleri Başkanlığı Namaz Portalı (namaz.diyanet.gov.tr) kaynağından alınmıştır."
+  "sourcesLearnBody": "Abdest, teyemmüm ve örnek namaz kılınışı metinleri T.C. Diyanet İşleri Başkanlığı Namaz Portalı (namaz.diyanet.gov.tr) kaynağından alınmıştır.",
+  "sourcesTravelTitle": "Yolculuk Duaları ve Seferilik",
+  "sourcesTravelBody": "Yolculuk duaları Diyanet Hadislerle İslâm (C.7, s. 521) ve Kur'an-ı Kerim (Zuhruf 43/13-14); seferilik hükümleri ve mezhep farkları Din İşleri Yüksek Kurulu (kurul.diyanet.gov.tr) fetvalarından alınmıştır."
 }

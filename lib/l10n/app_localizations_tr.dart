@@ -856,4 +856,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get sourcesLearnBody =>
       'Abdest, teyemmüm ve örnek namaz kılınışı metinleri T.C. Diyanet İşleri Başkanlığı Namaz Portalı (namaz.diyanet.gov.tr) kaynağından alınmıştır.';
+
+  @override
+  String get sourcesTravelTitle => 'Yolculuk Duaları ve Seferilik';
+
+  @override
+  String get sourcesTravelBody =>
+      'Yolculuk duaları Diyanet Hadislerle İslâm (C.7, s. 521) ve Kur\'an-ı Kerim (Zuhruf 43/13-14); seferilik hükümleri ve mezhep farkları Din İşleri Yüksek Kurulu (kurul.diyanet.gov.tr) fetvalarından alınmıştır.';
 }

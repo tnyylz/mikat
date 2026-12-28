@@ -1630,6 +1630,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wudu, tayammum, and step-by-step prayer guide content is sourced from the Presidency of Religious Affairs of Türkiye Prayer Portal (namaz.diyanet.gov.tr), translated into English for convenience.'**
   String get sourcesLearnBody;
+
+  /// No description provided for @sourcesTravelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Duas & Seferilik Rulings'**
+  String get sourcesTravelTitle;
+
+  /// No description provided for @sourcesTravelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel duas are sourced from Diyanet Hadislerle Islam (Vol. 7, p. 521) and Quran (43:13-14); seferilik rulings and madhab differences are sourced from the High Council of Religious Affairs (kurul.diyanet.gov.tr), translated into English for convenience.'**
+  String get sourcesTravelBody;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,69 @@
 {
-  "duas": [],
-  "seferilikNotes": []
+  "duas": [
+    {
+      "titleTr": "Binek / Taşıt Duası (Zuhruf, 43/13-14)",
+      "titleEn": "Boarding & Vehicle Supplication (Az-Zukhruf 43:13-14)",
+      "arabicText": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ﴿١٣﴾ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ ﴿١٤﴾",
+      "transliteration": "Sübhânellezî sehhara lenâ hâzâ ve mâ künnâ lehû mukrinîn. Ve innâ ilâ rabbinâ lemünkalibûn.",
+      "meaningTr": "\"Bunları bizim hizmetimize veren Allah'ı tenzih ve tesbih ederiz. Yoksa bizim bunlara gücümüz yetmezdi. Gerçekten biz Rabbimize döneceğiz.\"",
+      "meaningEn": "\"Glorified be He Who hath subdued these unto us, and we were not capable (of subduing them); And lo! unto our Lord we surely are returning.\"",
+      "source": "Kur'an-ı Kerim (Zuhruf, 43/13-14) — Diyanet & Pickthall (EN)"
+    },
+    {
+      "titleTr": "Yolculuğa Çıkış Duası",
+      "titleEn": "Departure Supplication",
+      "arabicText": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ اللّٰهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هٰذَا الْبِرَّ وَالتَّقْوَىٰ وَمِنَ الْعَمَلِ مَا تَرْضَىٰ اللّٰهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هٰذَا وَاطْوِ عَنَّا بُعْدَهُ اللّٰهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+      "transliteration": "Allâhümme innâ nes’elüke fî seferinâ hâze’l-birra ve’t-takvâ ve mine’l-ameli mâ terdâ. Allâhümme hevvin aleynâ seferanâ hâzâ vatvi annâ bu’deh. Allâhümme ente’s-sâhibü fi’s-seferi ve’l-halîfetü fi’l-ehl. Allâhümme innî eûzü bike min va’sâi’s-seferi ve keâbeti’l-manzari ve sûi’l-münkalebi fi’l-mâli ve’l-ehl.",
+      "meaningTr": "“Bunu bizim hizmetimize vereni tesbih ve takdis ederiz, yoksa biz bunlara güç yetiremezdik. Biz elbette Rabbimize döneceğiz. Allah’ım, bu yolculuğumuzda bize iyilik ve takva vermeni, hoşnut olacağın işler yapmamızı nasip etmeni dileriz. Allah’ım, yolculuğumuzu kolaylaştır, uzağı yakınlaştır! Allah’ım, seyahatimizde bizim sahibimiz, gerideki ailemizin ve malımızın vekili de sensin! Allah’ım, yolculuğun yorgunluk ve sıkıntısından, üzüntülü görünüşten, aile ve malımızın kötü hâllere düşmesinden sana sığınırım.”",
+      "meaningEn": "\"Glorified be He Who subjected this to us, though we could not have subdued it ourselves; surely to our Lord we shall return. O Allah, we ask You in this journey of ours for righteousness, piety, and deeds pleasing to You. O Allah, make this journey easy for us and shorten its distance. O Allah, You are the Companion on the journey and the Guardian over the family. O Allah, I seek refuge in You from the hardship of travel, gloomy sights, and evil changes to property and family.\"",
+      "source": "T.C. Diyanet İşleri Başkanlığı — Hadislerle İslâm, C.7, s. 521 (Müslim, Hac, 425; Ebû Dâvûd, Cihâd, 72)"
+    },
+    {
+      "titleTr": "Konaklama / Gece Duası",
+      "titleEn": "Supplication When Stopping at Night",
+      "arabicText": "يَا أَرْضُ رَبِّي وَرَبُّكِ اللّٰهُ أَعُوذُ بِاللّٰهِ مِنْ شَرِّكِ وَشَرِّ مَا فِيكِ وَشَرِّ مَا خُلِقَ فِيكِ وَمِنْ شَرِّ مَا يَدِبُّ عَلَيْكِ وَأَعُوذُ بِاللّٰهِ مِنْ أَسَدٍ وَأَسْوَدَ وَمِنَ الْحَيَّةِ وَالْعَقْرَبِ وَمِنْ سَاكِنِ الْبَلَدِ وَمِنْ وَالِدٍ وَمَا وَلَدَ",
+      "transliteration": "Yâ erdu rabbî ve rabbükellâh, eûzü billâhi min şerriki ve şerri mâ fîki ve şerri mâ hulika fîki ve min şerri mâ yedibbü aleyk, ve eûzü billâhi min esedin ve esved ve mine’l-hayyeti ve’l-akrab ve min sâkini’l-beledi ve min vâlidin ve mâ veled.",
+      "meaningTr": "“Ey yeryüzü! Benim Rabbim de senin Rabbin de Allah’tır. Senin şerrinden, senin içindekilerin şerrinden, sende yaratılanların şerrinden ve üzerinde dolaşıp duranların şerrinden Allah’a sığınırım. Aslan, yılan ve akrebin şerrinden, burada yaşayanların, doğuran ve doğanların şerrinden Allah’a sığınırım.”",
+      "meaningEn": "\"O earth, my Lord and your Lord is Allah. I seek refuge in Allah from your evil, the evil within you, the evil of what was created in you, and the evil of what walks upon you; and I seek refuge in Allah from lion and serpent, from snake and scorpion, from the dwellers of the land, and from progenitor and offspring.\"",
+      "source": "T.C. Diyanet İşleri Başkanlığı — Hadislerle İslâm, C.7, s. 521 (Ebû Dâvûd, Cihâd, 75)"
+    },
+    {
+      "titleTr": "Yolculuktan Dönüş Duası",
+      "titleEn": "Supplication Upon Returning Home",
+      "arabicText": "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",
+      "transliteration": "Âyibûne inşâallâh, tâibûne âbidûne li-rabbinâ hâmidûn.",
+      "meaningTr": "“İnşallah Rabbimize tevbe ederek, O’na ibadet ederek ve hamdederek dönüyoruz.”",
+      "meaningEn": "\"Returning, repenting, worshipping, and praising our Lord.\"",
+      "source": "T.C. Diyanet İşleri Başkanlığı — Hadislerle İslâm, C.7, s. 521 (Tirmizî, Deavât, 46; Müslim, Hac, 425)"
+    }
+  ],
+  "seferilikNotes": [
+    {
+      "titleTr": "Seferîliğin Başlangıcı ve Namazların Kısaltılması",
+      "titleEn": "When Travel Begins & Shortening Prayers (Qasr)",
+      "bodyTr": "Dinen sefer sayılacak mesafedeki (en az 90 km) bir yere gitmek üzere yola çıkan kişi, yaşadığı yerleşim yerinin meskûn mahallinden çıkınca misafir (seferî) sayılır ve dört rek'atlı farz namazları iki rek'at olarak kılar. Büyükşehirlerde özel araçla çıkanlar ikamet ettikleri ilçenin belediye sınırlarını geçtikleri andan itibaren; otobüs, tren, uçak ve gemi gibi umumi vasıtalarda ise otogar, gar, havalimanı ve limanlar başlangıç noktası olarak esas alınabilir.",
+      "bodyEn": "A person setting out to travel at least the canonical travel distance (90 km) becomes a traveler (musafir) upon leaving the inhabited boundary of their city and shortens four-rak'ah obligatory prayers (Dhuhr, Asr, Isha) to two rak'ahs. In large metropolitan cities, drivers become travelers upon crossing their home district's municipal boundary; for public transit, bus terminals, train stations, airports, or ports may serve as the starting point.",
+      "madhabDifferencesTr": "Hanefî mezhebine göre seferde dört rek'atlı farz namazları iki rek'at kılmak azimet/vaciptir (sabah ve akşam namazları kısaltılmaz). Seferî kimse yerleşik (mukim) bir imama uyarsa namazı imam gibi tam kılar.",
+      "madhabDifferencesEn": "In the Hanafi school, shortening four-rak'ah fard prayers to two rak'ahs during travel is binding (Fajr and Maghrib are never shortened). When praying behind a resident imam, the traveler prays the full four rak'ahs.",
+      "source": "T.C. Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (kurul.diyanet.gov.tr)"
+    },
+    {
+      "titleTr": "Kalış Süresi: Vatan-ı Aslî, İkamet ve Süknâ",
+      "titleEn": "Length of Stay & Residence Rulings",
+      "bodyTr": "Vatan-ı aslî, kişinin doğup yaşadığı veya çalışıp yerleştiği yerdir; burada seferîlik olmaz. Aslî vatandan en az 90 km uzakta yerleşmek maksadı olmaksızın belirli bir süreden fazla kalmaya niyet edilen yer vatan-ı ikamet sayılır ve burada namazlar tam kılınır. Bundan daha kısa süre kalmak niyetiyle gidilen yer ise vatan-ı süknâdır ve kişi burada seferî hükümlerine tabi olur.",
+      "bodyEn": "One's permanent home (watan al-asli) is never governed by travel rules. A destination at least 90 km away where one intends to stay beyond the threshold becomes a temporary residence (watan al-iqamah), where prayers are performed in full; staying for less than that threshold keeps the person in traveler status (watan al-sukna).",
+      "madhabDifferencesTr": "Mezhep farkı: Hanefî mezhebine göre gidilen yerde 15 günden az kalmaya niyet edilirse kişi seferî sayılır; 15 gün veya daha fazla kalmaya niyet edilirse tam kılar. Şâfiî mezhebine göre ise giriş ve çıkış günleri hariç 4 günden az kalınacaksa seferîlik devam eder; 4 gün veya daha fazla kalmaya niyet edilirse seferîlik biter.",
+      "madhabDifferencesEn": "School difference: According to the Hanafi school, traveler status applies if intending to stay fewer than 15 days (15+ days ends shortening). According to the Shafi'i school, traveler status applies when intending to stay fewer than 4 days excluding arrival and departure days.",
+      "source": "T.C. Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (kurul.diyanet.gov.tr)"
+    },
+    {
+      "titleTr": "Yolculukta Namazların Birleştirilmesi (Cem)",
+      "titleEn": "Combining Prayers During Travel (Jam')",
+      "bodyTr": "Normal şartlarda her namaz kendi vaktinde kılınır. Ancak yolculukta veya önemli mazeret durumlarında öğle ile ikindi namazlarının öğle veya ikindi vaktinde; akşam ile yatsı namazlarının da akşam veya yatsı vaktinde peş peşe kılınması (cem-i takdim veya cem-i te'hir) gündeme gelebilir. İki farz arasına sünnet veya başka bir iş sokulmaz. Sabah namazı hiçbir namazla birleştirilemez.",
+      "bodyEn": "Ordinarily every prayer is performed in its own time window. Under travel or hardship concessions, Dhuhr and Asr may be combined in either time, and Maghrib and Isha in either time, consecutively without sunnah prayers or interruption in between. Fajr can never be combined with any other prayer.",
+      "madhabDifferencesTr": "Mezhep farkı: Hanefî mezhebinde cem yalnızca hacda Arafat ve Müzdelife'de uygulanır; diğer üç mezhepte (Şâfiî, Mâlikî, Hanbelî) sefer, yağmur vb. mazeretlerle öğle-ikindi veya akşam-yatsı cem edilebilir. Din İşleri Yüksek Kurulu'na göre seferde veya zaruret/ihtiyaç hâlinde Hanefî olan kişi de diğer mezhepleri taklit ederek cem yapabilir.",
+      "madhabDifferencesEn": "School difference: In the Hanafi school, combining prayers is normally limited to Arafat and Muzdalifah during Hajj; the Shafi'i, Maliki, and Hanbali schools permit combining Dhuhr/Asr and Maghrib/Isha due to travel or rain. Per Diyanet's High Council, a Hanafi facing travel difficulty or genuine necessity may follow the other schools' concession.",
+      "source": "T.C. Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu (kurul.diyanet.gov.tr)"
+    }
+  ]
 }
