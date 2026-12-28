@@ -1618,6 +1618,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replay Initial Setup'**
   String get profileReplayOnboarding;
+
+  /// No description provided for @sourcesLearnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu & Prayer Guide'**
+  String get sourcesLearnTitle;
+
+  /// No description provided for @sourcesLearnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu, tayammum, and step-by-step prayer guide content is sourced from the Presidency of Religious Affairs of Türkiye Prayer Portal (namaz.diyanet.gov.tr), translated into English for convenience.'**
+  String get sourcesLearnBody;
 }
 
 class _AppLocalizationsDelegate

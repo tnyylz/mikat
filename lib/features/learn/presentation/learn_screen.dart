@@ -19,9 +19,23 @@ class LearnScreen extends ConsumerStatefulWidget {
 }
 
 class _LearnScreenState extends ConsumerState<LearnScreen> {
+  final ScrollController _scrollController = ScrollController();
   LearnCategory? _categoryFilter;
   String? _selectedGuideId;
   int _stepIndex = 0;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _setStep(int nextIndex) {
+    setState(() => _stepIndex = nextIndex);
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +62,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
                   .toList(growable: false);
 
           return ListView(
+            controller: _scrollController,
             padding: const EdgeInsets.fromLTRB(
               AppTokens.spaceLg,
               AppTokens.spaceSm,
@@ -375,9 +390,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
           children: [
             TextButton(
               key: const Key('learn_previous_step_button'),
-              onPressed: safeIndex > 0
-                  ? () => setState(() => _stepIndex = safeIndex - 1)
-                  : null,
+              onPressed: safeIndex > 0 ? () => _setStep(safeIndex - 1) : null,
               child: Text(l10n.learnPreviousStep),
             ),
             Row(
@@ -402,9 +415,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
         const SizedBox(height: AppTokens.spaceMd),
         FilledButton.icon(
           key: const Key('learn_next_step_button'),
-          onPressed: hasNext
-              ? () => setState(() => _stepIndex = safeIndex + 1)
-              : () => setState(() => _stepIndex = 0),
+          onPressed: hasNext ? () => _setStep(safeIndex + 1) : () => _setStep(0),
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.emerald,
             foregroundColor: Colors.black,

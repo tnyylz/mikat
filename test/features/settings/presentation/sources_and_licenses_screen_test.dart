@@ -73,6 +73,15 @@ void main() {
 
     expect(find.byType(SourcesAndLicensesScreen), findsOneWidget);
     expect(find.text('Şehir Veritabanı (GeoNames)'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('İletişim'),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(SourcesAndLicensesScreen),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(find.text('Abdest ve Namaz Rehberi'), findsOneWidget);
     expect(find.text('İletişim'), findsOneWidget);
 
     final licensesButton =

@@ -57,7 +57,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('nav_tab_learn')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('learn_empty_state')), findsOneWidget);
+    expect(find.byKey(const Key('learn_filter_wudu')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('nav_tab_profile')));
     await tester.pumpAndSettle();

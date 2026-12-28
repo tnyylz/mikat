@@ -382,5 +382,7 @@
   "profileNoReadingYet": "None yet",
   "profileSettingsSection": "Settings & Preferences",
   "profileOpenAllSettings": "Open All Settings",
-  "profileReplayOnboarding": "Replay Initial Setup"
+  "profileReplayOnboarding": "Replay Initial Setup",
+  "sourcesLearnTitle": "Wudu & Prayer Guide",
+  "sourcesLearnBody": "Wudu, tayammum, and step-by-step prayer guide content is sourced from the Presidency of Religious Affairs of Türkiye Prayer Portal (namaz.diyanet.gov.tr), translated into English for convenience."
 }

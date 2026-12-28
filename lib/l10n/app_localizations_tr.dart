@@ -849,4 +849,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profileReplayOnboarding => 'Başlangıç Kurulumunu Göster';
+
+  @override
+  String get sourcesLearnTitle => 'Abdest ve Namaz Rehberi';
+
+  @override
+  String get sourcesLearnBody =>
+      'Abdest, teyemmüm ve örnek namaz kılınışı metinleri T.C. Diyanet İşleri Başkanlığı Namaz Portalı (namaz.diyanet.gov.tr) kaynağından alınmıştır.';
 }

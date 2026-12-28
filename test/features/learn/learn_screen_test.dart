@@ -11,17 +11,34 @@ import 'package:mikat/features/learn/presentation/learn_screen.dart';
 import 'package:mikat/l10n/app_localizations.dart';
 
 void main() {
-  test('bundled learn_guides.json intentionally has empty guides array until verified',
+  test('bundled learn_guides.json contains verified Diyanet guides in TR and EN',
       () {
     final file = File('assets/data/learn_guides.json');
     expect(file.existsSync(), isTrue);
     final map = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
-    expect(map['guides'], isEmpty);
+    final guides = (map['guides'] as List<dynamic>).cast<Map<String, dynamic>>();
+
+    expect(guides.length, 3);
+    expect(
+      guides.map((g) => g['id']),
+      ['diyanet_wudu', 'diyanet_tayammum', 'diyanet_fajr_fard'],
+    );
+    for (final guide in guides) {
+      expect(guide['sourceTr'].toString(), contains('namaz.diyanet.gov.tr'));
+      expect(guide['sourceEn'].toString(), contains('namaz.diyanet.gov.tr'));
+      final steps = guide['steps'] as List<dynamic>;
+      expect(steps, isNotEmpty);
+      for (final step in steps.cast<Map<String, dynamic>>()) {
+        expect(step['titleTr'].toString(), isNotEmpty);
+        expect(step['titleEn'].toString(), isNotEmpty);
+        expect(step['instructionTr'].toString(), isNotEmpty);
+        expect(step['instructionEn'].toString(), isNotEmpty);
+      }
+    }
   });
 
-  testWidgets('LearnScreen shows empty state when guides list is empty', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('LearnScreen renders empty state when repository returns empty',
+      (WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -43,59 +60,16 @@ void main() {
     expect(find.byKey(const Key('learn_empty_state')), findsOneWidget);
   });
 
-  testWidgets('LearnScreen filters categories and steps through test guide', (
-    WidgetTester tester,
-  ) async {
-    final fakeJson = jsonEncode({
-      'guides': [
-        {
-          'id': 'test_wudu',
-          'category': 'wudu',
-          'titleTr': 'TEST VERİSİ Abdest',
-          'titleEn': 'TEST DATA Wudu',
-          'sourceTr': 'TEST VERİSİ Kaynak',
-          'sourceEn': 'TEST DATA Source',
-          'steps': [
-            {
-              'stepNumber': 1,
-              'titleTr': 'TEST VERİSİ Adım 1',
-              'titleEn': 'TEST DATA Step 1',
-              'instructionTr': 'TEST VERİSİ Açıklama 1',
-              'instructionEn': 'TEST DATA Instruction 1',
-            },
-            {
-              'stepNumber': 2,
-              'titleTr': 'TEST VERİSİ Adım 2',
-              'titleEn': 'TEST DATA Step 2',
-              'instructionTr': 'TEST VERİSİ Açıklama 2',
-              'instructionEn': 'TEST DATA Instruction 2',
-            },
-          ],
-        },
-        {
-          'id': 'test_prayer',
-          'category': 'prayer',
-          'titleTr': 'TEST VERİSİ Namaz',
-          'titleEn': 'TEST DATA Prayer',
-          'sourceTr': 'TEST VERİSİ Kaynak',
-          'sourceEn': 'TEST DATA Source',
-          'steps': [
-            {
-              'stepNumber': 1,
-              'titleTr': 'TEST VERİSİ Namaz Adım 1',
-              'titleEn': 'TEST DATA Prayer Step 1',
-              'transliteration': 'TEST VERİSİ OKUNUŞ',
-            },
-          ],
-        },
-      ],
-    });
+  testWidgets(
+      'LearnScreen steps through bundled Diyanet Wudu and Prayer guides',
+      (WidgetTester tester) async {
+    final jsonContent = File('assets/data/learn_guides.json').readAsStringSync();
 
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           learnRepositoryProvider.overrideWithValue(
-            LearnRepository(assetLoader: (_) async => fakeJson),
+            LearnRepository(assetLoader: (_) async => jsonContent),
           ),
         ],
         child: MaterialApp(
@@ -109,20 +83,50 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('TEST VERİSİ Adım 1'), findsOneWidget);
-    expect(find.text('%50 Tamamlandı'), findsOneWidget);
+    expect(find.text('Niyet ve Besmele'), findsOneWidget);
+    expect(find.text('Adım 1 / 12'), findsOneWidget);
 
-    await tester.drag(find.byType(ListView), const Offset(0, -250));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('learn_next_step_button')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('learn_next_step_button')));
     await tester.pumpAndSettle();
-    expect(find.text('TEST VERİSİ Adım 2'), findsOneWidget);
-    expect(find.text('%100 Tamamlandı'), findsOneWidget);
+    expect(find.text('Elleri Yıkamak'), findsOneWidget);
+    expect(find.text('Adım 2 / 12'), findsOneWidget);
 
-    await tester.drag(find.byType(ListView), const Offset(0, 250));
-    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('learn_filter_prayer')));
     await tester.pumpAndSettle();
-    expect(find.text('TEST VERİSİ Namaz Adım 1'), findsOneWidget);
+    expect(find.text('Kıbleye Yönelme ve Niyet'), findsOneWidget);
+    expect(find.text('Adım 1 / 10'), findsOneWidget);
+  });
+
+  testWidgets('LearnScreen renders English translation when locale is en', (
+    WidgetTester tester,
+  ) async {
+    final jsonContent = File('assets/data/learn_guides.json').readAsStringSync();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          learnRepositoryProvider.overrideWithValue(
+            LearnRepository(assetLoader: (_) async => jsonContent),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: const [Locale('tr'), Locale('en')],
+          home: const LearnScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Intention & Bismillah'), findsOneWidget);
+    expect(find.text('Step 1 of 12'), findsOneWidget);
   });
 }

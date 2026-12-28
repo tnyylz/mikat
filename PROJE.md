@@ -180,7 +180,7 @@ Her faz bitince telefonda çalışan bir şey olmalı. Kabul koşulu sağlanmada
 
 ### Yayın öncesi kontrol listesi
 - Kerahat süreleri Diyanet Din İşleri Yüksek Kurulu esas alınarak güncellendi (`45 / 10 / 45 dk`); il bazlı doğrulamalar yayın öncesi kontrol edilir.
-- Öğren (abdest ve namaz rehberi) metinleri Diyanet kaynağından doğrulanacak.
+- Öğren (abdest, teyemmüm ve örnek namaz rehberi) metinleri T.C. Diyanet İşleri Başkanlığı (`namaz.diyanet.gov.tr`) kaynağından doğrulanarak eklendi; diğer vakit namazı özetleri ve yolculuk duaları yayın öncesi genişletilebilir.
 
 ## 9. Proje yönetimi ve Git
 - GitHub Projects sütunları: Backlog → Yapılacak → Yapılıyor → Test → Bitti. Her faz bir Milestone, her iş bir Issue.

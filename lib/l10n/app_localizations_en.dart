@@ -847,4 +847,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileReplayOnboarding => 'Replay Initial Setup';
+
+  @override
+  String get sourcesLearnTitle => 'Wudu & Prayer Guide';
+
+  @override
+  String get sourcesLearnBody =>
+      'Wudu, tayammum, and step-by-step prayer guide content is sourced from the Presidency of Religious Affairs of Türkiye Prayer Portal (namaz.diyanet.gov.tr), translated into English for convenience.';
 }
